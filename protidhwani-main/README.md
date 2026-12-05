@@ -1,137 +1,113 @@
-# Protidhwani (குடிமக்கள் குரல்)
+# Protidhwani — People Connect for Tamil Nadu
 
->Protidhwani — குடிமக்கள் குரல் is a citizen-powered civic network built for Tamil Nadu, designed to turn everyday people into active guardians of their own communities. Unlike conventional social media, which is built for entertainment and algorithmic engagement, Protidhwani is a purpose-driven civic operating system where citizens can report incidents, verify information, request emergency help, organize communities, and protect their rights — all in a Bangla-first, bilingual interface. At its core lies a community safety intelligence map that visualizes risk at division, district, area, and even street level, helping people make informed decisions about the routes they take and the places they visit. When danger strikes, a one-tap SOS broadcasts the caller’s live location to nearby community members and emergency responders, while blood alerts connect those in urgent need with nearby donors. The platform also includes a structured verification pipeline where claims are submitted with sources and reviewed through a transparent status timeline, so information is judged by evidence rather than virality. Community feeds are scoped by real geography — district, upazila, and union — ensuring that what people see reflects what is actually happening around them, not what an opaque algorithm wants them to see. With built-in friend connections, direct messaging, public profiles, legal rights resources, protest coordination with offline resilience, and even agent integrations through secure MCP access, Protidhwani offers a fair, transparent, and functional alternative to traditional social networks: one built not for scrolling, but for safety, accountability, and collective civic action.
+**குடிமக்கள் குரல் · Citizens connected, communities safer**
 
-Submitted to **July Hackathon 2026**.
+Protidhwani is a bilingual civic community application for Tamil Nadu. It helps people share local updates, report public-safety concerns, discover community information, and reach emergency support. The interface supports **Tamil and English**.
 
----
-## Overview
+> **Project repository:** [github.com/Selvakumar-CSE/people_connect](https://github.com/Selvakumar-CSE/people_connect)
 
-Bangladesh faces a major challenge during emergencies, civic unrest, disasters, and local safety incidents: information is scattered across social media, messaging platforms, and informal networks. Rumors often spread faster than verified facts, emergency assistance is difficult to coordinate, and citizens lack a trusted source to understand what is happening around them.
+## About the project
 
-**Protidhwani (প্রতিধ্বনি)** aims to transform scattered citizen reports into reliable, actionable community intelligence.
+Local safety and civic information can be difficult to find when it is spread across group chats, social networks, and public notices. Protidhwani brings these community activities together in one place, with area-based feeds and tools for sharing and checking reports.
 
-Inspired by the spirit of citizen participation and collective responsibility, Protidhwani provides a unified civic safety network where people can report incidents, verify information, request help, and collaborate with their communities.
+The application is designed around local communities in Tamil Nadu. Its location data and sample content include Chennai, Coimbatore, Madurai, Tiruchirappalli, Salem, Tirunelveli, Vellore, and Erode. A language switch lets users choose Tamil or English.
 
-The platform is designed **Bangla-first**, making civic technology more accessible for everyday citizens across Bangladesh.
+## Features
 
----
+- **Community feed:** Browse local reports, discussions, alerts, and events; create posts, add media, comment, and support posts.
+- **Safety map:** Explore area-level safety information, map layers, service locations, and route comparisons.
+- **Emergency support:** Create an SOS alert, share location, view community alerts, and access emergency contact links.
+- **Information verification:** Submit claims with sources and follow their review status.
+- **Civic rights and public information:** Find rights resources, guidance, and community information.
+- **Community connections:** Profiles, friend requests, and direct messages.
+- **Vehicle safety reports:** Look up sample vehicle records and submit public-safety reports.
+- **Tamil and English:** Switch languages from the language control; the selection is saved in the browser.
 
-## Problem
+## Important note about sample data
 
-Civic information in Bangladesh is fragmented and unverifiable. Incidents are reported on Facebook groups where rumours outrun facts, emergency help depends on knowing the right phone number, and there is no shared map of where an area is actually unsafe. Most tooling is English-first, which excludes the majority of users.
+The project includes sample/demo content so screens can be explored without a configured backend. Demo locations, incident counts, user profiles, vehicle records, and alerts are illustrative and are **not live or official information**. Do not rely on demo data to make emergency or safety decisions. In India, call **112** for an emergency.
 
-## Solution
+Live authentication, data persistence, media storage, and realtime features require a configured Supabase project and the database setup below.
 
-Protidhwani is one Bangla-first civic operating system:
+## Technology
 
-- Citizens **report incidents** with photo, category, and location.
-- Reports feed a **community safety intelligence map** with micro-area (union / upazila / street) heat.
-- Claims go through a **verification workflow** with sources and a public status timeline.
-- **SOS + blood alerts** broadcast to the user's own area with live location tracking.
-- A **community feed** scoped to your area, plus a nationwide **explore** feed.
+- React 19 and TypeScript
+- TanStack Start and TanStack Router
+- Vite 8 and Tailwind CSS 4
+- MapLibre GL for maps
+- Supabase for authentication, Postgres, realtime updates, and storage
 
-Every string is bilingual: Bangla dominant, English beneath.
+## Run locally
 
-## Key features
+### Requirements
 
-| Area | What it does |
-| --- | --- |
-| Safety map | MapLibre heatmap, micro-area precision, district selector, layer toggles, route comparison |
-| Emergency | 5-second countdown SOS, live pings, area-wide broadcast, blood alerts, hotline dialling |
-| Incident reporting | Multi-step composer with media upload, category, geolocation, confirmation |
-| Verify information | Claim submission, source attachments, status timeline |
-| Community | Area-scoped feed, composer, comments, supports, realtime updates |
-| Explore | Nationwide feed, filters, post detail pages, infinite scroll |
-| Social | Friend requests, direct messages, public profiles |
-| Vehicle verification | Registration lookup with public safety reports |
-| Protest mode | Verified updates, safe routes, offline message queue |
-| Rights & legal | Community legal help, timeline-based case tracking |
-| Agent access | MCP server with OAuth consent for AI agents |
+- Node.js (current LTS recommended)
+- npm
+- A Supabase project (optional for exploring demo mode)
 
-## Architecture
+### Install and start
 
-```
-Browser (React 19 + TanStack Router, Bangla-first UI)
-        │  supabase-js (RLS enforced as the signed-in user)
-        ▼
-Supabase — Postgres + Auth + Realtime + Storage
-        ▲
-        │  server functions / server routes (TanStack Start, edge runtime)
-Netlify (SSR + static assets)
-```
-
-- File-based routing in `src/routes`, shared shell in `src/routes/__root.tsx` and `src/components/AppShell.tsx`.
-- Data access is isolated in `src/services/*`; every table is protected by row-level security.
-- Demo fallbacks in `src/data/*` keep every screen presentable without a database.
-- MCP tools live in `src/lib/mcp/tools`.
-
-## Tech stack
-
-React 19 · TypeScript · TanStack Start / Router v1 · Vite 7 · Tailwind CSS v4 · shadcn/ui · MapLibre GL · Supabase (Postgres, Auth, Realtime, Storage) · Netlify
-
-## Getting started
-
-```sh
-git clone <this-repository-url>
-cd protidhwani
+```bash
+git clone https://github.com/Selvakumar-CSE/people_connect.git
+cd people_connect/protidhwani-main
 npm install
-cp .env.example .env    # fill in your Supabase values
-npm run dev             # http://localhost:8080
+npm run dev
 ```
 
-### Environment variables
+Open the local address printed by Vite (normally [http://localhost:8080](http://localhost:8080)).
 
-| Variable | Description |
-| --- | --- |
-| `VITE_SUPABASE_URL` | Supabase project URL (Project Settings → API) |
-| `VITE_SUPABASE_ANON_KEY` | Publishable / anon key — safe for the browser |
+### Supabase configuration
 
-No service-role key is used anywhere in this project.
+Copy `.env.example` to `.env` and add the project URL and publishable/anon key from **Supabase → Project Settings → API**:
 
-### Database setup
+```dotenv
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-or-publishable-key
+```
 
-Run the SQL files in the Supabase SQL editor, in this order:
+Never put a Supabase service-role key in browser environment variables.
 
-1. `supabase/schema.sql` — profiles, categories, complaints, votes, comments, notifications
-2. `supabase/community.sql` — posts, supports, comments, flags
-3. `supabase/social.sql` — friend requests, messages
-4. `supabase/emergency.sql` — SOS alerts, pings, responses
-5. `supabase/verify.sql` — verification claims, sources, status events
-6. `supabase/protest.sql` — protest updates, confirmations
-7. `supabase/vehicles.sql` — vehicles, vehicle reports
+To enable the database-backed features, run the SQL files in the Supabase SQL editor:
 
-Each file creates tables, grants, RLS policies, and triggers.
+1. `supabase/schema.sql`
+2. `supabase/community.sql`
+3. `supabase/social.sql`
+4. `supabase/emergency.sql`
+5. `supabase/verify.sql`
+6. `supabase/protest.sql`
+7. `supabase/vehicles.sql`
 
-### Storage buckets
+These scripts configure the project tables and their access policies. Check the relevant SQL file before applying it to an existing database.
 
-Created by the SQL above; verify they exist and are public:
+## Useful commands
 
-- `avatars`
-- `complaint-images`
-- `community-images`
+```bash
+npm run dev       # Start the development server
+npm run build     # Create a production build
+npm run preview   # Preview the production build
+npm run lint      # Run ESLint
+```
 
-## Screenshots
+## Project layout
 
-| Home | Safety map | Emergency |
-| --- | --- | --- |
-| _add `docs/screenshots/home.png`_ | _add `docs/screenshots/map.png`_ | _add `docs/screenshots/emergency.png`_ |
+```text
+src/
+  components/   Shared UI and feature components
+  data/         Demo and seeded location data
+  hooks/        React hooks, including auth and language selection
+  integrations/ Supabase client and generated database types
+  lib/          Shared application helpers
+  routes/       File-based TanStack routes
+  services/     Data access and feature services
+supabase/       SQL schemas and row-level security policies
+public/         Static assets
+```
 
-| Community | Verify | Founder |
-| --- | --- | --- |
-| _add `docs/screenshots/community.png`_ | _add `docs/screenshots/verify.png`_ | _add `docs/screenshots/founder.png`_ |
+## Links
 
-## Live Website
-Live: [[https://protidhwani.ragibabid.me](https://protidhwani.ragibabid.me/)]
-
-## Team
-
-| Name | Role | Contact |
-| --- | --- | --- |
-| Ragib Abid | Founder, product & engineering | ragibkuet@gmail.com |
-
-All generated code was reviewed, adapted, and tested by the team.
+- **GitHub repository:** [Selvakumar-CSE/people_connect](https://github.com/Selvakumar-CSE/people_connect)
+- **Issues and suggestions:** [Open a GitHub issue](https://github.com/Selvakumar-CSE/people_connect/issues)
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+This project is distributed under the MIT License. See [LICENSE](./LICENSE).
