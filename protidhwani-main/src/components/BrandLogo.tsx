@@ -2,9 +2,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * Protidhwani brand mark. Served from `public/logo.png` so it resolves on any
- * static host (Lovable, Netlify, custom domains) without bundler rewrites.
+ * static host without bundler rewrites.
  */
-export const LOGO_SRC = "/logo.png";
+export const LOGO_SRC = "/logo.svg";
 
 export function BrandLogo({
   className,

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Tamil Nadu civic community logo</title>
+  <defs>
+    <linearGradient id="background" x1="18" y1="12" x2="109" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14877C"/>
+      <stop offset="1" stop-color="#07564F"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="61" fill="url(#background)"/>
+  <circle cx="64" cy="64" r="55" stroke="#D8B66A" stroke-opacity=".8" stroke-width="2"/>
+  <path d="M64 20 73 31H55l9-11Z" fill="#F4D88C"/>
+  <path d="M50 34h28l8 9H42l8-9Zm-6 12h40l7 9H37l7-9Zm-6 12h52l7 9H31l7-9Z" fill="#FFF9E9"/>
+  <path d="M36 67h56v8H36zm5 11h46v8H41zm5 11h36v8H46z" fill="#FFF9E9"/>
+  <path d="M52 97V82a12 12 0 0 1 24 0v15H52Z" fill="#07564F"/>
+  <path d="M58 97V82a6 6 0 0 1 12 0v15" stroke="#D8B66A" stroke-width="2"/>
+  <circle cx="29" cy="84" r="4" fill="#F4D88C"/>
+  <circle cx="99" cy="84" r="4" fill="#F4D88C"/>
+  <path d="M32 84h8m48 0h8M37 77l6 4m48-4-6 4" stroke="#F4D88C" stroke-linecap="round" stroke-width="2"/>
+</svg>
