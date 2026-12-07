@@ -74,8 +74,10 @@ and password while username sign-in is not configured.
 
 New accounts choose a unique username at signup and can use it with their password to sign in.
 Existing accounts can still sign in with their email until they set a username in their profile.
-Re-run `supabase/schema.sql` in the Supabase SQL Editor so the signup trigger saves new usernames and
-Tamil category labels are applied. Re-run `supabase/vehicles.sql` to refresh the Tamil demo vehicles.
+Run `supabase/schema.sql` in the Supabase SQL Editor so the `profiles.username` column, signup
+trigger, grants, RLS policies and Tamil category labels are installed. If signup reports `PGRST205`,
+open Supabase **Integrations → Data API** and verify the Data API is enabled and `public` is listed
+under exposed schemas. Re-run `supabase/vehicles.sql` to refresh the Tamil demo vehicles.
 
 To enable the database-backed features, run the SQL files in the Supabase SQL editor:
 

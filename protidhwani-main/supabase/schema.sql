@@ -23,6 +23,9 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+-- Keep existing projects compatible when this schema is re-run.
+alter table public.profiles add column if not exists username text;
+create unique index if not exists profiles_username_key on public.profiles (username);
 grant select, insert, update, delete on public.profiles to authenticated;
 grant select on public.profiles to anon;
 grant all on public.profiles to service_role;
