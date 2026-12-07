@@ -8,7 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
-import { getErrorMessage, supabase } from "@/integrations/supabase/client";
+import {
+  getErrorMessage,
+  isSupabaseConfigured,
+  SUPABASE_CONFIG_ERROR,
+  supabase,
+} from "@/integrations/supabase/client";
 
 const searchSchema = z.object({
   redirect: z.string().optional(),
@@ -19,12 +24,12 @@ export const Route = createFileRoute("/auth/login")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "লগইন Login — Protidhwani" },
+      { title: "Login — Protidhwani" },
       {
         name: "description",
         content: "Sign in to Protidhwani to report civic issues, vote and organise your community.",
       },
-      { property: "og:title", content: "লগইন Login — Protidhwani" },
+      { property: "og:title", content: "Login — Protidhwani" },
       {
         property: "og:description",
         content: "Sign in to Protidhwani, the citizen-powered civic network for Bangladesh.",
@@ -52,6 +57,10 @@ function LoginPage() {
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
+    if (!isSupabaseConfigured) {
+      setError(SUPABASE_CONFIG_ERROR);
+      return;
+    }
     setSubmitting(true);
     const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
     setSubmitting(false);
@@ -63,13 +72,16 @@ function LoginPage() {
   }
 
   return (
-    <AuthCard bn="আবার স্বাগতম" en="Welcome back" subtitle="ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন">
+    <AuthCard
+      bn="আবার স্বাগতম"
+      en="Welcome back"
+      subtitle="Sign in with your email and password."
+      englishOnly
+    >
       {error ? <FormAlert tone="error" message={error} /> : null}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <Label htmlFor="email">
-            <span lang="ta">ইমেইল</span> <span className="text-muted-foreground">Email</span>
-          </Label>
+          <Label htmlFor="email">Email</Label>
           <Input
             id="email"
             type="email"
@@ -82,15 +94,12 @@ function LoginPage() {
         </div>
         <div>
           <div className="flex items-center justify-between">
-            <Label htmlFor="password">
-              <span lang="ta">পাসওয়ার্ড</span>{" "}
-              <span className="text-muted-foreground">Password</span>
-            </Label>
+            <Label htmlFor="password">Password</Label>
             <Link
               to="/auth/forgot-password"
               className="text-xs font-medium text-primary hover:underline"
             >
-              ভুলে গেছেন? Forgot?
+              Forgot password?
             </Link>
           </div>
           <Input
@@ -106,14 +115,14 @@ function LoginPage() {
         </div>
         <Button type="submit" disabled={submitting} className="w-full">
           {submitting ? <Loader2 className="size-4 animate-spin" /> : null}
-          <span lang="ta">লগইন</span> <span className="opacity-70">Login</span>
+          Login
         </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
-        <span lang="ta">অ্যাকাউন্ট নেই?</span> No account?{" "}
+        No account?{" "}
         <Link to="/auth/signup" className="font-semibold text-primary hover:underline">
-          সাইন আপ Sign up
+          Sign up
         </Link>
       </p>
     </AuthCard>

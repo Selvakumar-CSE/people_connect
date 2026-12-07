@@ -6,7 +6,12 @@ import { AuthCard, FormAlert } from "@/components/auth/AuthCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getErrorMessage, supabase } from "@/integrations/supabase/client";
+import {
+  getErrorMessage,
+  isSupabaseConfigured,
+  SUPABASE_CONFIG_ERROR,
+  supabase,
+} from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth/forgot-password")({
   ssr: false,
@@ -33,6 +38,10 @@ function ForgotPasswordPage() {
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
+    if (!isSupabaseConfigured) {
+      setError(SUPABASE_CONFIG_ERROR);
+      return;
+    }
     setSubmitting(true);
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/reset-password`,

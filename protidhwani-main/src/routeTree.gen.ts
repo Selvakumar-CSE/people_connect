@@ -27,6 +27,7 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ProtestRouteImport } from './routes/protest'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RightsRouteImport } from './routes/rights'
+import { Route as TodosRouteImport } from './routes/todos'
 import { Route as TrustSafetyRouteImport } from './routes/trust-safety'
 import { Route as VehicleRouteImport } from './routes/vehicle'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -133,6 +134,11 @@ const RightsRoute = RightsRouteImport.update({
   path: '/rights',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TodosRoute = TodosRouteImport.update({
+  id: '/todos',
+  path: '/todos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrustSafetyRoute = TrustSafetyRouteImport.update({
   id: '/trust-safety',
   path: '/trust-safety',
@@ -235,6 +241,7 @@ export interface FileRoutesByFullPath {
   '/protest': typeof ProtestRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rights': typeof RightsRoute
+  '/todos': typeof TodosRoute
   '/trust-safety': typeof TrustSafetyRoute
   '/vehicle': typeof VehicleRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -270,6 +277,7 @@ export interface FileRoutesByTo {
   '/protest': typeof ProtestRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rights': typeof RightsRoute
+  '/todos': typeof TodosRoute
   '/trust-safety': typeof TrustSafetyRoute
   '/vehicle': typeof VehicleRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -307,6 +315,7 @@ export interface FileRoutesById {
   '/protest': typeof ProtestRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rights': typeof RightsRoute
+  '/todos': typeof TodosRoute
   '/trust-safety': typeof TrustSafetyRoute
   '/vehicle': typeof VehicleRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -344,6 +353,7 @@ export interface FileRouteTypes {
     | '/protest'
     | '/reset-password'
     | '/rights'
+    | '/todos'
     | '/trust-safety'
     | '/vehicle'
     | '/.mcp/list-tools'
@@ -379,6 +389,7 @@ export interface FileRouteTypes {
     | '/protest'
     | '/reset-password'
     | '/rights'
+    | '/todos'
     | '/trust-safety'
     | '/vehicle'
     | '/.mcp/list-tools'
@@ -415,6 +426,7 @@ export interface FileRouteTypes {
     | '/protest'
     | '/reset-password'
     | '/rights'
+    | '/todos'
     | '/trust-safety'
     | '/vehicle'
     | '/.mcp/list-tools'
@@ -452,6 +464,7 @@ export interface RootRouteChildren {
   ProtestRoute: typeof ProtestRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RightsRoute: typeof RightsRoute
+  TodosRoute: typeof TodosRoute
   TrustSafetyRoute: typeof TrustSafetyRoute
   VehicleRoute: typeof VehicleRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -592,6 +605,13 @@ declare module '@tanstack/react-router' {
       path: '/rights'
       fullPath: '/rights'
       preLoaderRoute: typeof RightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/todos': {
+      id: '/todos'
+      path: '/todos'
+      fullPath: '/todos'
+      preLoaderRoute: typeof TodosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trust-safety': {
@@ -745,6 +765,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProtestRoute: ProtestRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RightsRoute: RightsRoute,
+  TodosRoute: TodosRoute,
   TrustSafetyRoute: TrustSafetyRoute,
   VehicleRoute: VehicleRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,

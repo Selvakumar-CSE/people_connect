@@ -16,6 +16,7 @@ import {
   LogOut,
   UserPlus,
   MessageCircle,
+  ListTodo,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -36,6 +37,7 @@ const ICONS: Record<string, LucideIcon> = {
   "/complaints": FileWarning,
   "/friends": UserPlus,
   "/messages": MessageCircle,
+  "/todos": ListTodo,
   "/account": Settings,
 };
 

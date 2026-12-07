@@ -6,13 +6,7 @@ import { cn } from "@/lib/utils";
  */
 export const LOGO_SRC = "/logo.svg";
 
-export function BrandLogo({
-  className,
-  size = 36,
-}: {
-  className?: string;
-  size?: number;
-}) {
+export function BrandLogo({ className, size = 36 }: { className?: string; size?: number }) {
   return (
     <img
       src={LOGO_SRC}
@@ -20,7 +14,7 @@ export function BrandLogo({
       height={size}
       loading="eager"
       decoding="async"
-      alt="குடிமக்கள் குரல் · Protidhwani logo"
+      alt="Protidhwani logo"
       className={cn("object-contain", className)}
       style={{ width: size, height: size }}
     />

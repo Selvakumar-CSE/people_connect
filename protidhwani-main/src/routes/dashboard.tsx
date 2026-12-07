@@ -3,6 +3,7 @@ import { Search, TrendingUp } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { PostCard } from "@/components/PostCard";
 import { QuickActionsBar } from "@/components/QuickActionsBar";
+import { TodosPanel } from "@/components/TodosPanel";
 import { posts } from "@/lib/civic";
 
 
@@ -67,6 +68,9 @@ function Home() {
 
       <QuickActionsBar />
 
+      <div className="mt-6">
+        <TodosPanel compact />
+      </div>
 
       <section className="mt-8">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">

@@ -71,14 +71,7 @@ export interface Notification {
 
 /** Community feed */
 export type CommunityPostKind =
-  | "report"
-  | "emergency"
-  | "verified"
-  | "discussion"
-  | "rights"
-  | "missing"
-  | "poll"
-  | "event";
+  "report" | "emergency" | "verified" | "discussion" | "rights" | "missing" | "poll" | "event";
 export type CommunityPostStatus = "pending" | "verified" | "disputed";
 export type CommunityPostLevel = "critical" | "high" | "moderate";
 
@@ -125,6 +118,13 @@ export interface PostFlag {
   created_at: string;
 }
 
+export interface Todo {
+  id: string;
+  user_id: string;
+  name: string;
+  created_at: string;
+}
+
 type Row<T> = { Row: T; Insert: Partial<T>; Update: Partial<T>; Relationships: [] };
 
 export interface Database {
@@ -140,6 +140,7 @@ export interface Database {
       post_supports: Row<PostSupport>;
       post_comments: Row<PostComment>;
       post_flags: Row<PostFlag>;
+      todos: Row<Todo>;
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
@@ -152,4 +153,3 @@ export interface Database {
     CompositeTypes: Record<string, never>;
   };
 }
-

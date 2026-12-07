@@ -28,6 +28,7 @@ export const TOOLS_NAV = [
   { to: "/protest", bn: "பாதுகாப்பு முறை", en: "Safety Mode" },
   { to: "/friends", bn: "நண்பர்கள்", en: "Friends" },
   { to: "/messages", bn: "செய்திகள்", en: "Messages" },
+  { to: "/todos", bn: "பணிகள்", en: "Todos" },
   { to: "/vehicle", bn: "வாகனம் சரிபார்ப்பு", en: "Verify Vehicle" },
   { to: "/complaints", bn: "புகார்கள்", en: "Complaints" },
   { to: "/account", bn: "கணக்கு", en: "Account" },

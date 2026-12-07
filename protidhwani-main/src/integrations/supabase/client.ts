@@ -3,6 +3,14 @@ import { createClient } from "@supabase/supabase-js";
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
+export const isSupabaseConfigured = Boolean(
+  supabaseUrl &&
+  supabaseAnonKey &&
+  !/your-project-ref|your-anon-or-publishable-key/i.test(`${supabaseUrl} ${supabaseAnonKey}`),
+);
+export const SUPABASE_CONFIG_ERROR =
+  "Supabase is not configured. Set your project URL and anon/publishable key in .env, then restart the dev server.";
+
 if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error(
     "Missing Supabase environment variables. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your .env file.",

@@ -6,18 +6,24 @@ import { AuthCard, FormAlert } from "@/components/auth/AuthCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getErrorMessage, supabase } from "@/integrations/supabase/client";
+import {
+  getErrorMessage,
+  isSupabaseConfigured,
+  SUPABASE_CONFIG_ERROR,
+  supabase,
+} from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth/signup")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "সাইন আপ Sign up — Protidhwani" },
+      { title: "Sign up — Protidhwani" },
       {
         name: "description",
-        content: "Create a Protidhwani account to report incidents and organise with your community.",
+        content:
+          "Create a Protidhwani account to report incidents and organise with your community.",
       },
-      { property: "og:title", content: "সাইন আপ Sign up — Protidhwani" },
+      { property: "og:title", content: "Sign up — Protidhwani" },
       {
         property: "og:description",
         content: "Join the citizen-powered civic network for Bangladesh.",
@@ -42,7 +48,11 @@ function SignUpPage() {
     setError(null);
     setNotice(null);
     if (password !== confirm) {
-      setError("পাসওয়ার্ড মিলছে না — Passwords do not match.");
+      setError("Passwords do not match.");
+      return;
+    }
+    if (!isSupabaseConfigured) {
+      setError(SUPABASE_CONFIG_ERROR);
       return;
     }
     setSubmitting(true);
@@ -77,22 +87,21 @@ function SignUpPage() {
       navigate({ to: "/account", replace: true });
       return;
     }
-    setError(
-      getErrorMessage(signInError) ??
-        "সাইন আপ সম্পূর্ণ হয়নি — Sign up could not be completed. Please try again.",
-    );
-
+    setError(getErrorMessage(signInError) ?? "Sign up could not be completed. Please try again.");
   }
 
   return (
-    <AuthCard bn="অ্যাকাউন্ট খুলুন" en="Create your account" subtitle="নাগরিক নেটওয়ার্কে যোগ দিন">
+    <AuthCard
+      bn="অ্যাকাউন্ট খুলুন"
+      en="Create your account"
+      subtitle="Join the civic network."
+      englishOnly
+    >
       {error ? <FormAlert tone="error" message={error} /> : null}
       {notice ? <FormAlert tone="success" message={notice} /> : null}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <Label htmlFor="fullName">
-            <span lang="ta">পুরো নাম</span> <span className="text-muted-foreground">Full name</span>
-          </Label>
+          <Label htmlFor="fullName">Full name</Label>
           <Input
             id="fullName"
             required
@@ -102,9 +111,7 @@ function SignUpPage() {
           />
         </div>
         <div>
-          <Label htmlFor="email">
-            <span lang="ta">ইমেইল</span> <span className="text-muted-foreground">Email</span>
-          </Label>
+          <Label htmlFor="email">Email</Label>
           <Input
             id="email"
             type="email"
@@ -116,9 +123,7 @@ function SignUpPage() {
           />
         </div>
         <div>
-          <Label htmlFor="password">
-            <span lang="ta">পাসওয়ার্ড</span> <span className="text-muted-foreground">Password</span>
-          </Label>
+          <Label htmlFor="password">Password</Label>
           <Input
             id="password"
             type="password"
@@ -129,13 +134,10 @@ function SignUpPage() {
             onChange={(e) => setPassword(e.target.value)}
             className="mt-1.5"
           />
-          <p className="mt-1 text-xs text-muted-foreground">কমপক্ষে ৮ অক্ষর — minimum 8 characters</p>
+          <p className="mt-1 text-xs text-muted-foreground">Minimum 8 characters</p>
         </div>
         <div>
-          <Label htmlFor="confirm">
-            <span lang="ta">পাসওয়ার্ড নিশ্চিত করুন</span>{" "}
-            <span className="text-muted-foreground">Confirm</span>
-          </Label>
+          <Label htmlFor="confirm">Confirm password</Label>
           <Input
             id="confirm"
             type="password"
@@ -149,14 +151,14 @@ function SignUpPage() {
         </div>
         <Button type="submit" disabled={submitting} className="w-full">
           {submitting ? <Loader2 className="size-4 animate-spin" /> : null}
-          <span lang="ta">সাইন আপ</span> <span className="opacity-70">Sign up</span>
+          Sign up
         </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
-        <span lang="ta">অ্যাকাউন্ট আছে?</span> Already registered?{" "}
+        Already registered?{" "}
         <Link to="/auth/login" className="font-semibold text-primary hover:underline">
-          লগইন Login
+          Log in
         </Link>
       </p>
     </AuthCard>

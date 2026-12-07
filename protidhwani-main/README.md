@@ -72,10 +72,11 @@ To enable the database-backed features, run the SQL files in the Supabase SQL ed
 1. `supabase/schema.sql`
 2. `supabase/community.sql`
 3. `supabase/social.sql`
-4. `supabase/emergency.sql`
-5. `supabase/verify.sql`
-6. `supabase/protest.sql`
-7. `supabase/vehicles.sql`
+4. `supabase/todos.sql` — user-owned todos with row-level security
+5. `supabase/emergency.sql`
+6. `supabase/verify.sql`
+7. `supabase/protest.sql`
+8. `supabase/vehicles.sql`
 
 These scripts configure the project tables and their access policies. Check the relevant SQL file before applying it to an existing database.
 
