@@ -71,7 +71,14 @@ function SignUpPage() {
         .maybeSingle();
 
       if (usernameCheckError) {
-        setError("Could not check username availability. Please try again.");
+        console.error("Username availability check failed", usernameCheckError);
+        if (usernameCheckError.code === "PGRST205" || usernameCheckError.code === "42P01") {
+          setError(
+            "Supabase cannot find public.profiles. Run supabase/schema.sql in the SQL Editor and ensure the Data API is enabled with the public schema exposed · Supabase-ல் supabase/schema.sql இயக்கி Data API-யில் public schema-வைச் சேர்க்கவும்.",
+          );
+        } else {
+          setError(`Could not check username availability: ${getErrorMessage(usernameCheckError)}`);
+        }
         return;
       }
       if (existingUser) {
