@@ -63,9 +63,17 @@ Copy `.env.example` to `.env` and add the project URL and publishable/anon key f
 ```dotenv
 VITE_SUPABASE_URL=https://your-project-ref.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-or-publishable-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 ```
 
-Never put a Supabase service-role key in browser environment variables.
+The service-role key is required for username sign-in and is server-only. Never prefix it with
+`VITE_`, expose it to browser code, commit its value, or share it in chat. Add it as a server
+environment variable in Vercel and in your local `.env`.
+
+New accounts choose a unique username at signup and can use it with their password to sign in.
+Existing accounts can still sign in with their email until they set a username in their profile.
+Re-run `supabase/schema.sql` in the Supabase SQL Editor so the signup trigger saves new usernames and
+Tamil category labels are applied. Re-run `supabase/vehicles.sql` to refresh the Tamil demo vehicles.
 
 To enable the database-backed features, run the SQL files in the Supabase SQL editor:
 

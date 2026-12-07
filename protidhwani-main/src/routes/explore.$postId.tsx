@@ -13,9 +13,9 @@ const toneClass = {
 };
 
 const statusLabel = {
-  verified: { bn: "যাচাইকৃত", en: "Verified", cls: "bg-verified-soft text-verified" },
-  pending: { bn: "যাচাই চলছে", en: "Under review", cls: "bg-warning-soft text-warning" },
-  disputed: { bn: "বিতর্কিত", en: "Disputed", cls: "bg-emergency-soft text-emergency" },
+  verified: { bn: "சரிபார்க்கப்பட்டது", en: "Verified", cls: "bg-verified-soft text-verified" },
+  pending: { bn: "சரிபார்க்கப்படுகிறது", en: "Under review", cls: "bg-warning-soft text-warning" },
+  disputed: { bn: "சர்ச்சைக்குரியது", en: "Disputed", cls: "bg-emergency-soft text-emergency" },
 };
 
 export const Route = createFileRoute("/explore/$postId")({
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/explore/$postId")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "পাওয়া যায়নি · Not found — Protidhwani" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "காணப்படவில்லை · Not found — Protidhwani" }, { name: "robots", content: "noindex" }],
       };
     }
     const { post } = loaderData;
@@ -49,9 +49,9 @@ export const Route = createFileRoute("/explore/$postId")({
 
 function PostNotFound() {
   return (
-    <AppShell title={{ bn: "পাওয়া যায়নি", en: "Not found" }} showBack hideComposer>
+    <AppShell title={{ bn: "காணப்படவில்லை", en: "Not found" }} showBack hideComposer>
       <div className="rounded-[2rem] border border-dashed border-border bg-card px-6 py-12 text-center">
-        <p lang="ta" className="text-base font-bold">এই পোস্টটি আর নেই</p>
+        <p lang="ta" className="text-base font-bold">இந்தப் பதிவு இனி இல்லை</p>
         <p lang="en" className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">
           This post is unavailable
         </p>
@@ -59,7 +59,7 @@ function PostNotFound() {
           to="/explore"
           className="mt-5 inline-block rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
         >
-          <span lang="ta">অন্বেষণে ফিরুন</span> <span lang="en" className="opacity-80">· Back to Explore</span>
+          <span lang="ta">ஆராய்ச்சிக்குத் திரும்பு</span> <span lang="en" className="opacity-80">· Back to Explore</span>
         </Link>
       </div>
     </AppShell>
@@ -94,8 +94,8 @@ function PostDetail() {
       ...prev,
       {
         id: `local-${Date.now()}`,
-        author: { bn: "আপনি", en: "You", initials: "আপ" },
-        time: { bn: "এইমাত্র", en: "just now" },
+        author: { bn: "நீங்கள்", en: "You", initials: "நீ" },
+        time: { bn: "இப்போதுதான்", en: "just now" },
         body: { bn: body, en: body },
       },
     ]);
@@ -115,7 +115,7 @@ function PostDetail() {
   }
 
   return (
-    <AppShell title={{ bn: "পোস্ট বিস্তারিত", en: "Post detail" }} showBack hideComposer showSearch={false}>
+    <AppShell title={{ bn: "பதிவு விவரம்", en: "Post detail" }} showBack hideComposer showSearch={false}>
       <article className="rounded-[1.75rem] border border-border bg-card p-5 shadow-card">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
           <div className="flex min-w-0 items-center gap-3">
@@ -193,12 +193,12 @@ function PostDetail() {
 
         <div className="mt-4 grid grid-cols-2 gap-2">
           <div className="rounded-2xl bg-surface px-4 py-3">
-            <span lang="ta" className="block text-lg font-bold tabular-nums">{supportCount.toLocaleString("bn-BD")}</span>
-            <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">Supports · সমর্থন</span>
+            <span lang="ta" className="block text-lg font-bold tabular-nums">{supportCount.toLocaleString("ta-IN")}</span>
+            <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">Supports · ஆதரவு</span>
           </div>
           <div className="rounded-2xl bg-surface px-4 py-3">
-            <span lang="ta" className="block text-lg font-bold tabular-nums">{commentCount.toLocaleString("bn-BD")}</span>
-            <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">Comments · মন্তব্য</span>
+            <span lang="ta" className="block text-lg font-bold tabular-nums">{commentCount.toLocaleString("ta-IN")}</span>
+            <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">Comments · கருத்துகள்</span>
           </div>
         </div>
 
@@ -213,7 +213,7 @@ function PostDetail() {
             )}
           >
             <Heart className={cn("size-4", supported && "fill-current")} />
-            <span lang="ta" className="font-semibold">সমর্থন</span>
+            <span lang="ta" className="font-semibold">ஆதரவு</span>
             <span lang="en" className="text-[10px] uppercase tracking-wider opacity-70">Support</span>
           </button>
           <button
@@ -222,7 +222,7 @@ function PostDetail() {
             className="flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:bg-brand-soft hover:text-primary"
           >
             <Share2 className="size-4" />
-            <span lang="ta" className="font-semibold">{shared ? "লিংক কপি হয়েছে" : "শেয়ার"}</span>
+            <span lang="ta" className="font-semibold">{shared ? "இணைப்பு நகலெடுக்கப்பட்டது" : "பகிர்"}</span>
             <span lang="en" className="text-[10px] uppercase tracking-wider opacity-70">{shared ? "Copied" : "Share"}</span>
           </button>
           <span className={cn("ml-auto flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold", status.cls)}>
@@ -236,7 +236,7 @@ function PostDetail() {
       <section className="mt-5 rounded-[1.75rem] border border-border bg-card p-5 shadow-card">
         <h3 lang="ta" className="flex items-center gap-2 text-base font-bold">
           <MessageCircle className="size-4 text-primary" />
-          মন্তব্য ({commentCount.toLocaleString("bn-BD")})
+          கருத்துகள் ({commentCount.toLocaleString("ta-IN")})
         </h3>
         <p lang="en" className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Comments</p>
 
@@ -244,13 +244,13 @@ function PostDetail() {
           <input
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder="মন্তব্য লিখুন · Write a comment"
+            placeholder="கருத்தை எழுதுங்கள் · Write a comment"
             className="min-w-0 flex-1 rounded-full border border-border bg-surface px-4 py-3 text-sm outline-none focus:border-primary"
           />
           <button
             type="submit"
             disabled={!draft.trim()}
-            aria-label="মন্তব্য পাঠান / Send comment"
+            aria-label="கருத்தை அனுப்பு / Send comment"
             className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:opacity-40"
           >
             <Send className="size-4" />
@@ -278,7 +278,7 @@ function PostDetail() {
           ))}
           {thread.length === 0 && (
             <p className="rounded-2xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-              <span lang="ta" className="font-semibold">প্রথম মন্তব্যটি করুন</span>
+              <span lang="ta" className="font-semibold">முதல் கருத்தை எழுதுங்கள்</span>
               <span lang="en" className="ml-1">· Be the first to comment</span>
             </p>
           )}

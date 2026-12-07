@@ -29,7 +29,7 @@ export function NotificationsBell() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label="বিজ্ঞপ্তি / Notifications"
+        aria-label="அறிவிப்புகள் / Notifications"
         className="relative grid size-11 place-items-center rounded-2xl border border-border bg-card text-muted-foreground transition-colors hover:text-primary"
       >
         <Bell className="size-5" />
@@ -42,7 +42,7 @@ export function NotificationsBell() {
       <DropdownMenuContent align="end" className="max-h-96 w-80 overflow-y-auto p-2">
         <p className="px-2 py-1.5">
           <span lang="ta" className="block text-sm font-bold">
-            বিজ্ঞপ্তি
+            அறிவிப்புகள்
           </span>
           <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">
             Notifications
@@ -53,19 +53,19 @@ export function NotificationsBell() {
             to="/auth/login"
             className="mt-1 block rounded-xl bg-brand-soft px-3 py-3 text-center text-xs font-bold text-primary"
           >
-            <span lang="ta">সাইন ইন করুন</span> ·{" "}
+            <span lang="ta">உள்நுழைக</span> ·{" "}
             <span lang="en" className="font-normal">
               Sign in
             </span>
           </Link>
         ) : isLoading ? (
           <p className="flex items-center gap-2 px-2 py-4 text-xs text-muted-foreground">
-            <Loader2 className="size-3.5 animate-spin" /> লোড হচ্ছে…
+            <Loader2 className="size-3.5 animate-spin" /> ஏற்றுகிறது…
           </p>
         ) : items.length === 0 ? (
           <p className="px-2 py-6 text-center text-xs text-muted-foreground">
             <span lang="ta" className="block font-bold">
-              নতুন কিছু নেই
+              புதிய அறிவிப்புகள் இல்லை
             </span>
             <span lang="en">Nothing new</span>
           </p>

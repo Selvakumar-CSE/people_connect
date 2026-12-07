@@ -9,13 +9,13 @@ export interface TimeWindowChipsProps {
 
 /**
  * Segmented timeline control rendered as one floating pill, as in the
- * reference UI. Bangla labels are dominant; the active segment fills green.
+ * reference UI. Tamil labels are dominant; the active segment fills green.
  */
 export function TimeWindowChips({ value, onChange }: TimeWindowChipsProps) {
   return (
     <div
       role="tablist"
-      aria-label="সময়সীমা / Time window"
+      aria-label="காலப்பகுதி / Time window"
       className="flex flex-wrap items-center gap-1 rounded-3xl border border-border bg-card p-1 shadow-card"
     >
 

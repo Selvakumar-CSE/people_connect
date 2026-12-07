@@ -34,13 +34,13 @@ import { createComplaint, listCategories, uploadComplaintImage } from "@/service
 export const Route = createFileRoute("/_authenticated/report")({
   head: () => ({
     meta: [
-      { title: "ঘটনা রিপোর্ট Report an incident — Protidhwani" },
+      { title: "சம்பவத்தைப் புகாரளி Report an incident — Protidhwani" },
       {
         name: "description",
         content:
           "Report a civic incident in Bangladesh with a photo, precise location and category — reviewed by your community and local desks.",
       },
-      { property: "og:title", content: "ঘটনা রিপোর্ট Report an incident — Protidhwani" },
+      { property: "og:title", content: "சம்பவத்தைப் புகாரளி Report an incident — Protidhwani" },
       {
         property: "og:description",
         content: "Photo, location and category in three steps. Your neighbourhood sees it instantly.",
@@ -60,9 +60,9 @@ interface GeoPoint {
 }
 
 const STEPS = [
-  { bn: "ধরন", en: "Category" },
-  { bn: "বিবরণ", en: "Details" },
-  { bn: "নিশ্চিতকরণ", en: "Confirm" },
+  { bn: "வகை", en: "Category" },
+  { bn: "விவரங்கள்", en: "Details" },
+  { bn: "உறுதிப்படுத்து", en: "Confirm" },
 ];
 
 const MAX_IMAGE_MB = 5;
@@ -94,7 +94,7 @@ function ReportPage() {
 
   function captureLocation() {
     if (typeof navigator === "undefined" || !navigator.geolocation) {
-      toast.error("এই ডিভাইসে লোকেশন নেই · Location unavailable on this device");
+      toast.error("இந்தச் சாதனத்தில் இருப்பிடத் தகவல் இல்லை · Location unavailable on this device");
       return;
     }
     setLocating(true);
@@ -109,12 +109,12 @@ function ReportPage() {
           area: near?.union.en ?? null,
         });
         setLocating(false);
-        toast.success("লোকেশন যুক্ত হয়েছে · Location attached");
+        toast.success("இருப்பிடம் சேர்க்கப்பட்டது · Location attached");
       },
       () => {
         setLocating(false);
         toast.error(
-          "লোকেশন পাওয়া যায়নি — এলাকার নাম লিখুন · Location denied, type the area instead",
+          "இருப்பிடத்தைக் கண்டறிய முடியவில்லை — பகுதியின் பெயரை உள்ளிடுங்கள் · Location denied, type the area instead",
         );
       },
       { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 },
@@ -126,11 +126,11 @@ function ReportPage() {
     event.target.value = "";
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      toast.error("শুধু ছবি আপলোড করুন · Images only");
+      toast.error("படங்களை மட்டும் பதிவேற்றவும் · Images only");
       return;
     }
     if (file.size > MAX_IMAGE_MB * 1024 * 1024) {
-      toast.error(`ছবি ${MAX_IMAGE_MB} এমবি-র কম হতে হবে · Image must be under ${MAX_IMAGE_MB} MB`);
+      toast.error(`படம் ${MAX_IMAGE_MB} எம்பிக்குக் குறைவாக இருக்க வேண்டும் · Image must be under ${MAX_IMAGE_MB} MB`);
       return;
     }
     if (preview) URL.revokeObjectURL(preview);
@@ -190,20 +190,20 @@ function ReportPage() {
 
   if (reference) {
     return (
-      <AppShell title={{ bn: "রিপোর্ট জমা হয়েছে", en: "Report submitted" }} hideComposer showBack>
+      <AppShell title={{ bn: "புகார் சமர்ப்பிக்கப்பட்டது", en: "Report submitted" }} hideComposer showBack>
         <section className="rounded-3xl border border-border bg-card p-6 text-center shadow-card">
           <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary">
             <CheckCircle2 className="size-7" />
           </span>
           <BiText
             as="h2"
-            bn="আপনার রিপোর্ট গ্রহণ করা হয়েছে"
+            bn="உங்கள் புகார் பெறப்பட்டது"
             en="Your report has been received"
             className="mt-4 text-xl"
           />
           <p className="mt-3 text-sm text-muted-foreground">
             <span lang="ta" className="block">
-              আপনার এলাকার প্রতিবেশী ও যাচাই ডেস্ক এটি দেখতে পাবে।
+              உங்கள் பகுதி அண்டைவர்கள் மற்றும் சரிபார்ப்புக் குழு இதைப் பார்க்க முடியும்.
             </span>
             <span lang="en" className="block text-xs">
               Neighbours in your area and the verification desk can now see it.
@@ -222,10 +222,10 @@ function ReportPage() {
           ) : null}
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
             <Button asChild variant="outline" className="rounded-2xl">
-              <Link to="/complaints">অভিযোগ দেখুন · View reports</Link>
+              <Link to="/complaints">புகார்களைக் காண்க · View reports</Link>
             </Button>
             <Button className="rounded-2xl" onClick={resetAll}>
-              আরেকটি রিপোর্ট · Report another
+              மற்றொரு புகார் · Report another
             </Button>
           </div>
         </section>
@@ -234,7 +234,7 @@ function ReportPage() {
   }
 
   return (
-    <AppShell title={{ bn: "ঘটনা রিপোর্ট", en: "Report an incident" }} hideComposer showBack>
+    <AppShell title={{ bn: "சம்பவத்தைப் புகாரளி", en: "Report an incident" }} hideComposer showBack>
       <ol className="mb-5 flex items-center gap-2">
         {STEPS.map((s, index) => (
           <li key={s.en} className="flex flex-1 items-center gap-2">
@@ -260,7 +260,7 @@ function ReportPage() {
 
       {step === 0 ? (
         <section className="rounded-3xl border border-border bg-card p-5 shadow-card">
-          <BiText bn="ঘটনার ধরন বেছে নিন" en="Choose the incident type" className="text-lg" />
+          <BiText bn="சம்பவ வகையைத் தேர்ந்தெடுக்கவும்" en="Choose the incident type" className="text-lg" />
           <div className="mt-4 grid grid-cols-2 gap-3">
             {REPORT_CATEGORIES.map((item) => {
               const Icon = item.icon;
@@ -291,28 +291,28 @@ function ReportPage() {
       {step === 1 && category ? (
         <section className="space-y-4">
           <div className="rounded-3xl border border-border bg-card p-5 shadow-card">
-            <BiText bn="কী ঘটেছে?" en="What happened?" className="text-lg" />
+            <BiText bn="என்ன நடந்தது?" en="What happened?" className="text-lg" />
             <div className="mt-4 space-y-4">
               <div>
-                <Label htmlFor="report-title">শিরোনাম · Title</Label>
+                <Label htmlFor="report-title">தலைப்பு · Title</Label>
                 <Input
                   id="report-title"
                   value={title}
                   maxLength={200}
                   onChange={(event) => setTitle(event.target.value)}
-                  placeholder="সংক্ষেপে লিখুন · Short summary"
+                  placeholder="சுருக்கமாக எழுதுங்கள் · Short summary"
                   className="mt-1.5 rounded-2xl"
                 />
               </div>
               <div>
-                <Label htmlFor="report-body">বিস্তারিত · Description</Label>
+                <Label htmlFor="report-body">விவரங்கள் · Description</Label>
                 <Textarea
                   id="report-body"
                   value={description}
                   maxLength={5000}
                   rows={5}
                   onChange={(event) => setDescription(event.target.value)}
-                  placeholder="কখন, কোথায় এবং কী দেখলেন · When, where and what you saw"
+                  placeholder="எப்போது, எங்கு, என்ன பார்த்தீர்கள் · When, where and what you saw"
                   className="mt-1.5 rounded-2xl"
                 />
               </div>
@@ -320,7 +320,7 @@ function ReportPage() {
           </div>
 
           <div className="rounded-3xl border border-border bg-card p-5 shadow-card">
-            <BiText bn="ছবি যুক্ত করুন" en="Add a photo" className="text-lg" />
+            <BiText bn="புகைப்படம் சேர்" en="Add a photo" className="text-lg" />
             <input
               ref={fileInput}
               type="file"
@@ -339,7 +339,7 @@ function ReportPage() {
                 <button
                   type="button"
                   onClick={clearPhoto}
-                  aria-label="ছবি সরান / Remove photo"
+                  aria-label="புகைப்படத்தை நீக்கு / Remove photo"
                   className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-background/90 text-foreground shadow"
                 >
                   <X className="size-4" />
@@ -358,7 +358,7 @@ function ReportPage() {
               >
                 <Camera className="size-6" />
                 <BiText
-                  bn="ছবি তুলুন বা আপলোড করুন"
+                  bn="புகைப்படம் எடுக்கவும் அல்லது பதிவேற்றவும்"
                   en={`Take or upload a photo (max ${MAX_IMAGE_MB} MB)`}
                   className="text-sm"
                 />
@@ -367,7 +367,7 @@ function ReportPage() {
           </div>
 
           <div className="rounded-3xl border border-border bg-card p-5 shadow-card">
-            <BiText bn="অবস্থান" en="Location" className="text-lg" />
+            <BiText bn="இருப்பிடம்" en="Location" className="text-lg" />
             <Button
               type="button"
               variant="outline"
@@ -380,7 +380,7 @@ function ReportPage() {
               ) : (
                 <Crosshair className="mr-2 size-4" />
               )}
-              বর্তমান অবস্থান · Use my location
+              தற்போதைய இருப்பிடம் · Use my location
             </Button>
             {geo ? (
               <p className="mt-3 flex items-start gap-2 rounded-2xl bg-muted/40 p-3 text-xs text-muted-foreground">
@@ -392,12 +392,12 @@ function ReportPage() {
               </p>
             ) : null}
             <div className="mt-4">
-              <Label htmlFor="report-place">এলাকা / রাস্তা · Area or street</Label>
+              <Label htmlFor="report-place">பகுதி / சாலை · Area or street</Label>
               <Input
                 id="report-place"
                 value={manualPlace}
                 onChange={(event) => setManualPlace(event.target.value)}
-                placeholder="যেমন: মিরপুর ১০, ঢাকা · e.g. Mirpur 10, Dhaka"
+                placeholder="எடுத்துக்காட்டு: மிர்பூர் 10, டாக்கா · e.g. Mirpur 10, Dhaka"
                 className="mt-1.5 rounded-2xl"
               />
             </div>
@@ -405,14 +405,14 @@ function ReportPage() {
 
           <div className="flex gap-2">
             <Button variant="outline" className="rounded-2xl" onClick={() => setStep(0)}>
-              <ChevronLeft className="mr-1 size-4" /> পেছনে · Back
+              <ChevronLeft className="mr-1 size-4" /> பின்னால் · Back
             </Button>
             <Button
               className="flex-1 rounded-2xl"
               disabled={!detailsValid || uploading}
               onClick={() => setStep(2)}
             >
-              পর্যালোচনা · Review
+              மதிப்பாய்வு · Review
             </Button>
           </div>
         </section>
@@ -421,23 +421,23 @@ function ReportPage() {
       {step === 2 && category ? (
         <section className="space-y-4">
           <div className="rounded-3xl border border-border bg-card p-5 shadow-card">
-            <BiText bn="জমা দেওয়ার আগে দেখে নিন" en="Check before you submit" className="text-lg" />
+            <BiText bn="சமர்ப்பிக்கும் முன் சரிபார்க்கவும்" en="Check before you submit" className="text-lg" />
             <dl className="mt-4 space-y-3 text-sm">
-              <Row bn="ধরন" en="Category" value={`${category.bn} · ${category.en}`} />
-              <Row bn="শিরোনাম" en="Title" value={title.trim()} />
-              <Row bn="বিবরণ" en="Description" value={description.trim()} />
+              <Row bn="வகை" en="Category" value={`${category.bn} · ${category.en}`} />
+              <Row bn="தலைப்பு" en="Title" value={title.trim()} />
+              <Row bn="விளக்கம்" en="Description" value={description.trim()} />
               <Row
-                bn="অবস্থান"
+                bn="இருப்பிடம்"
                 en="Location"
                 value={
                   [locationLabel, geo ? `${geo.lat}, ${geo.lng}` : ""].filter(Boolean).join(" · ") ||
-                  "যোগ করা হয়নি · Not added"
+                  "சேர்க்கப்படவில்லை · Not added"
                 }
               />
               <Row
-                bn="ছবি"
+                bn="புகைப்படம்"
                 en="Photo"
-                value={imageUrl ? "যুক্ত আছে · Attached" : "নেই · None"}
+                value={imageUrl ? "இணைக்கப்பட்டுள்ளது · Attached" : "இல்லை · None"}
               />
             </dl>
             {preview ? (
@@ -449,7 +449,7 @@ function ReportPage() {
             ) : null}
             <p className="mt-4 rounded-2xl bg-amber-500/10 p-3 text-xs text-muted-foreground">
               <span lang="ta" className="block font-semibold text-foreground">
-                সত্য তথ্য দিন
+                உண்மையான தகவல்களை வழங்குங்கள்
               </span>
               Reports are visible to your community and reviewed by verification desks.
             </p>
@@ -461,7 +461,7 @@ function ReportPage() {
               onClick={() => setStep(1)}
               disabled={submit.isPending}
             >
-              <ChevronLeft className="mr-1 size-4" /> সম্পাদনা · Edit
+              <ChevronLeft className="mr-1 size-4" /> திருத்து · Edit
             </Button>
             <Button
               className="flex-1 rounded-2xl"
@@ -473,7 +473,7 @@ function ReportPage() {
               ) : (
                 <Send className="mr-2 size-4" />
               )}
-              রিপোর্ট জমা দিন · Submit report
+              புகாரைச் சமர்ப்பி · Submit report
             </Button>
           </div>
         </section>

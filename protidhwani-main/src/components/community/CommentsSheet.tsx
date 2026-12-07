@@ -59,7 +59,7 @@ export function CommentsSheet({
           <SheetTitle asChild>
             <span className="block">
               <span lang="ta" className="block text-base font-bold">
-                মন্তব্য ({toBnNumber(comments.length)})
+                கருத்துகள் ({toBnNumber(comments.length)})
               </span>
               <span
                 lang="en"
@@ -75,12 +75,12 @@ export function CommentsSheet({
           {loading ? (
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <Loader2 className="size-4 animate-spin" />
-              <span lang="ta">লোড হচ্ছে…</span>
+              <span lang="ta">ஏற்றுகிறது…</span>
             </p>
           ) : comments.length === 0 ? (
             <p className="rounded-2xl bg-surface px-4 py-6 text-center">
               <span lang="ta" className="block text-sm font-bold">
-                এখনও কোনো মন্তব্য নেই
+                இதுவரை கருத்துகள் இல்லை
               </span>
               <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">
                 No comments yet
@@ -108,7 +108,7 @@ export function CommentsSheet({
                   <div className="min-w-0 flex-1 rounded-2xl bg-surface px-4 py-3">
                     <span className="flex items-center gap-2">
                       <span lang="ta" className="truncate text-xs font-bold">
-                        {c.author?.full_name_bn || c.author?.full_name || "নাগরিক"}
+                        {c.author?.full_name_bn || c.author?.full_name || "குடிமகன்"}
                       </span>
                       <span lang="ta" className="shrink-0 text-[10px] text-muted-foreground">
                         {time.bn}
@@ -117,7 +117,7 @@ export function CommentsSheet({
                         <button
                           type="button"
                           onClick={() => onDelete(c)}
-                          aria-label="মন্তব্য মুছুন / Delete comment"
+                          aria-label="கருத்தை நீக்கு / Delete comment"
                           className="ml-auto shrink-0 text-muted-foreground transition-colors hover:text-emergency"
                         >
                           <Trash2 className="size-3.5" />
@@ -141,13 +141,13 @@ export function CommentsSheet({
               rows={1}
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              placeholder="আপনার মন্তব্য লিখুন · Write a comment"
+              placeholder="உங்கள் கருத்தை எழுதுங்கள் · Write a comment"
               className="max-h-28 min-h-11 flex-1 resize-y rounded-2xl border border-border bg-surface px-4 py-3 text-sm outline-none focus:border-primary/60"
             />
             <button
               type="submit"
               disabled={posting || !body.trim()}
-              aria-label="মন্তব্য পাঠান / Send comment"
+              aria-label="கருத்தை அனுப்பு / Send comment"
               className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform active:scale-95 disabled:opacity-50"
             >
               {posting ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
@@ -160,7 +160,7 @@ export function CommentsSheet({
               onClick={onSignIn}
               className="w-full rounded-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground"
             >
-              <span lang="ta">মন্তব্য করতে সাইন ইন করুন</span>{" "}
+              <span lang="ta">கருத்திட உள்நுழைக</span>{" "}
               <span lang="en" className="text-[10px] uppercase tracking-wider opacity-80">
                 Sign in to comment
               </span>

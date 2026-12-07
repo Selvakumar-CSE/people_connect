@@ -12,9 +12,9 @@ export const Route = createFileRoute("/reset-password")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "নতুন পাসওয়ার্ড New password — Protidhwani" },
+      { title: "New password — Protidhwani" },
       { name: "description", content: "Set a new password for your Protidhwani account." },
-      { property: "og:title", content: "নতুন পাসওয়ার্ড New password — Protidhwani" },
+      { property: "og:title", content: "New password — Protidhwani" },
       { property: "og:description", content: "Choose a new password to secure your account." },
     ],
   }),
@@ -38,7 +38,7 @@ function ResetPasswordPage() {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) setReady(true);
       else if (!window.location.hash.includes("type=recovery")) {
-        setError("রিকভারি লিংক অবৈধ — This reset link is invalid or has expired.");
+        setError("Recovery link is invalid or expired · மீட்டமைப்பு இணைப்பு தவறானது அல்லது காலாவதியானது.");
       }
     });
     return () => sub.subscription.unsubscribe();
@@ -48,7 +48,7 @@ function ResetPasswordPage() {
     event.preventDefault();
     setError(null);
     if (password !== confirm) {
-      setError("পাসওয়ার্ড মিলছে না — Passwords do not match.");
+      setError("Passwords do not match · கடவுச்சொற்கள் பொருந்தவில்லை.");
       return;
     }
     setSubmitting(true);
@@ -63,17 +63,32 @@ function ResetPasswordPage() {
   }
 
   return (
-    <AuthCard bn="নতুন পাসওয়ার্ড দিন" en="Set a new password" subtitle="কমপক্ষে ৮ অক্ষর ব্যবহার করুন">
+    <AuthCard
+      ta="புதிய கடவுச்சொல்லை அமைக்கவும்"
+      en="Set a new password"
+      subtitle={{
+        ta: "குறைந்தது 8 எழுத்துகள் பயன்படுத்தவும்.",
+        en: "Use at least 8 characters.",
+      }}
+    >
       {error ? <FormAlert tone="error" message={error} /> : null}
       {done ? (
-        <FormAlert tone="success" message="পাসওয়ার্ড হালনাগাদ হয়েছে — Password updated." />
+        <FormAlert
+          tone="success"
+          message={
+            <>
+              <span lang="ta">கடவுச்சொல் புதுப்பிக்கப்பட்டது.</span>
+              <span lang="en">Password updated.</span>
+            </>
+          }
+        />
       ) : null}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <Label htmlFor="password">
-            <span lang="ta">নতুন পাসওয়ার্ড</span>{" "}
-            <span className="text-muted-foreground">New password</span>
+            <span lang="ta">புதிய கடவுச்சொல்</span>
+            <span lang="en">New password</span>
           </Label>
           <Input
             id="password"
@@ -88,7 +103,8 @@ function ResetPasswordPage() {
         </div>
         <div>
           <Label htmlFor="confirm">
-            <span lang="ta">নিশ্চিত করুন</span> <span className="text-muted-foreground">Confirm</span>
+            <span lang="ta">கடவுச்சொல்லை உறுதிப்படுத்தவும்</span>
+            <span lang="en">Confirm password</span>
           </Label>
           <Input
             id="confirm"
@@ -103,7 +119,8 @@ function ResetPasswordPage() {
         </div>
         <Button type="submit" disabled={submitting || !ready} className="w-full">
           {submitting ? <Loader2 className="size-4 animate-spin" /> : null}
-          <span lang="ta">সংরক্ষণ করুন</span> <span className="opacity-70">Save password</span>
+          <span lang="ta">கடவுச்சொல்லைச் சேமிக்கவும்</span>
+          <span lang="en">Save password</span>
         </Button>
       </form>
     </AuthCard>

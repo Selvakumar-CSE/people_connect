@@ -20,7 +20,7 @@ export function QuickActionsBar() {
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
           <h2 lang="ta" className="text-base font-bold">
-            দ্রুত পদক্ষেপ
+            விரைவுச் செயல்கள்
           </h2>
           <p lang="en" className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
             Quick Actions

@@ -32,8 +32,7 @@ const BN_DIGITS: Record<string, string> = {
 };
 
 /**
- * Normalises a plate so Bangla/English digits, dashes, and spacing all match:
- * "ঢাকা মেট্রো-গ ১১-২৩৪৫" → "ঢাকামেট্রোগ112345".
+ * Normalises a plate so Tamil/English digits, dashes, and spacing all match.
  */
 export function normalizePlate(input: string): string {
   return input
@@ -50,7 +49,7 @@ export const DEMO_VEHICLES: VehicleRecord[] = [
     registered: true,
     typeBn: "தனியார் கார்",
     typeEn: "Private car",
-    modelBn: "টয়োটা এক্সিও ২০১৬",
+    modelBn: "டொயோட்டா ஆக்ஸியோ 2016",
     modelEn: "Toyota Axio 2016",
     registrationExpiry: "2027",
     fitnessValid: true,
@@ -59,7 +58,7 @@ export const DEMO_VEHICLES: VehicleRecord[] = [
       {
         id: "d1",
         kind: "reckless",
-        noteBn: "বেপরোয়া চালনার অভিযোগ",
+        noteBn: "அலட்சியமாக வாகனம் ஓட்டியதாகப் புகார்",
         noteEn: "Reckless driving report",
         createdAtISO: "2026-04-10T09:00:00Z",
         verified: true,
@@ -67,7 +66,7 @@ export const DEMO_VEHICLES: VehicleRecord[] = [
       {
         id: "d2",
         kind: "other",
-        noteBn: "মালিকানা হস্তান্তর",
+        noteBn: "உரிமை மாற்றம்",
         noteEn: "Ownership transfer",
         createdAtISO: "2026-01-02T09:00:00Z",
         verified: true,
@@ -78,9 +77,9 @@ export const DEMO_VEHICLES: VehicleRecord[] = [
     plate: "TN 38 BH 7702",
     ownerVerified: false,
     registered: true,
-    typeBn: "সিএনজি অটোরিকশা",
+    typeBn: "சிஎன்ஜி ஆட்டோ",
     typeEn: "CNG auto-rickshaw",
-    modelBn: "বাজাজ ২০১৯",
+    modelBn: "பஜாஜ் 2019",
     modelEn: "Bajaj 2019",
     registrationExpiry: "2026",
     fitnessValid: false,
@@ -89,7 +88,7 @@ export const DEMO_VEHICLES: VehicleRecord[] = [
       {
         id: "d3",
         kind: "harassment",
-        noteBn: "অতিরিক্ত ভাড়া ও দুর্ব্যবহার",
+        noteBn: "அதிக கட்டணம் மற்றும் தவறான நடத்தை",
         noteEn: "Overcharging and misbehaviour",
         createdAtISO: "2026-06-21T14:30:00Z",
         verified: false,
@@ -100,9 +99,9 @@ export const DEMO_VEHICLES: VehicleRecord[] = [
     plate: "TN 67 AC 0456",
     ownerVerified: true,
     registered: false,
-    typeBn: "পিকআপ ভ্যান",
+    typeBn: "பிக்கப் வேன்",
     typeEn: "Pickup van",
-    modelBn: "মাহিন্দ্রা ২০১৪",
+    modelBn: "மஹிந்திரா 2014",
     modelEn: "Mahindra 2014",
     registrationExpiry: "2023",
     fitnessValid: false,
@@ -111,7 +110,7 @@ export const DEMO_VEHICLES: VehicleRecord[] = [
       {
         id: "d4",
         kind: "fake_plate",
-        noteBn: "ভুয়া নম্বরপ্লেট সন্দেহ",
+        noteBn: "போலி பதிவு எண் பலகை எனச் சந்தேகம்",
         noteEn: "Suspected fake plate",
         createdAtISO: "2026-05-02T08:10:00Z",
         verified: true,
@@ -127,9 +126,9 @@ export function findDemoVehicle(query: string): VehicleRecord | null {
 }
 
 export const REPORT_KINDS = [
-  { value: "reckless", bn: "বেপরোয়া চালনা", en: "Reckless driving" },
-  { value: "harassment", bn: "হয়রানি / অতিরিক্ত ভাড়া", en: "Harassment / overcharging" },
-  { value: "fake_plate", bn: "ভুয়া নম্বরপ্লেট", en: "Fake plate" },
-  { value: "accident", bn: "দুর্ঘটনা", en: "Accident" },
-  { value: "other", bn: "অন্যান্য", en: "Other" },
+  { value: "reckless", bn: "அலட்சியமாக வாகனம் ஓட்டுதல்", en: "Reckless driving" },
+  { value: "harassment", bn: "துன்புறுத்தல் / அதிக கட்டணம்", en: "Harassment / overcharging" },
+  { value: "fake_plate", bn: "போலி பதிவு எண் பலகை", en: "Fake plate" },
+  { value: "accident", bn: "விபத்து", en: "Accident" },
+  { value: "other", bn: "மற்றவை", en: "Other" },
 ] as const;

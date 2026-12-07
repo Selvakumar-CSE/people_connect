@@ -47,7 +47,7 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
     <main className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-lg font-semibold text-foreground">
-          <span lang="ta">অনুরোধটি লোড করা যায়নি</span>{" "}
+          <span lang="ta">கோரிக்கையை ஏற்ற முடியவில்லை</span>{" "}
           <span className="text-muted-foreground">Could not load this request</span>
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -63,7 +63,7 @@ function ConsentPage() {
   const { authorization_id } = Route.useSearch();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const clientName = details?.client?.name ?? "একটি অ্যাপ · an app";
+  const clientName = details?.client?.name ?? "ஒரு செயலி · an app";
 
   async function decide(approve: boolean) {
     setBusy(true);
@@ -90,19 +90,18 @@ function ConsentPage() {
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-sm">
         <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-          <span lang="ta">সংযোগের অনুমতি</span>{" "}
+          <span lang="ta">இணைப்புக்கு அனுமதி</span>{" "}
           <span className="text-muted-foreground">Connection request</span>
         </p>
         <h1 className="mt-3 text-xl font-semibold leading-snug text-foreground">
-          <span lang="ta">{clientName} আপনার প্রতিধ্বনি অ্যাকাউন্টে যুক্ত হতে চায়</span>
+          <span lang="ta">{clientName} உங்கள் பிரதித்வனி கணக்குடன் இணைக்க விரும்புகிறது</span>
           <span className="mt-1 block text-base font-medium text-muted-foreground">
             {clientName} wants to connect to your Protidhwani account
           </span>
         </h1>
         <p className="mt-4 text-sm text-muted-foreground">
           <span lang="ta">
-            অনুমতি দিলে এই অ্যাপটি আপনার হয়ে পোস্ট, মন্তব্য, সমর্থন ও অভিযোগ পড়তে ও তৈরি করতে
-            পারবে।
+            அனுமதி அளித்தால், இந்தச் செயலி உங்கள் சார்பாக பதிவுகள், கருத்துகள், ஆதரவுகள் மற்றும் புகார்களைப் படிக்கவும் உருவாக்கவும் முடியும்.
           </span>{" "}
           It will read and create posts, comments, supports and complaints as you.
         </p>
@@ -113,7 +112,7 @@ function ConsentPage() {
         ) : null}
         <div className="mt-6 flex gap-3">
           <Button className="flex-1" disabled={busy} onClick={() => decide(true)}>
-            <span lang="ta">অনুমতি দিন</span> <span className="opacity-70">Approve</span>
+            <span lang="ta">அனுமதி அளி</span> <span className="opacity-70">Approve</span>
           </Button>
           <Button
             variant="outline"
@@ -121,7 +120,7 @@ function ConsentPage() {
             disabled={busy}
             onClick={() => decide(false)}
           >
-            <span lang="ta">বাতিল</span> <span className="opacity-70">Deny</span>
+            <span lang="ta">மறு</span> <span className="opacity-70">Deny</span>
           </Button>
         </div>
       </div>

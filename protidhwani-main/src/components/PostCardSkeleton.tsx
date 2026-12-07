@@ -41,7 +41,7 @@ export function PostCardSkeletonList({ count }: { count: number }) {
       role="status"
       aria-live="polite"
       aria-busy="true"
-      aria-label="আরও পোস্ট লোড হচ্ছে · Loading more posts"
+      aria-label="மேலும் பதிவுகள் ஏற்றப்படுகின்றன · Loading more posts"
       className="space-y-4"
     >
       {Array.from({ length: Math.max(1, count) }, (_, i) => (

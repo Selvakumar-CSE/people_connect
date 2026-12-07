@@ -20,7 +20,7 @@ export function MapControls({
       <div className="overflow-hidden rounded-2xl border border-border bg-card/95 shadow-lift backdrop-blur">
         <button
           onClick={onZoomIn}
-          aria-label="জুম ইন / Zoom in"
+          aria-label="பெரிதாக்கு / Zoom in"
           className="grid size-12 place-items-center text-foreground transition-colors hover:bg-secondary active:scale-95"
         >
           <Plus className="size-5" strokeWidth={2.2} />
@@ -28,7 +28,7 @@ export function MapControls({
         <span className="block h-px w-full bg-border" aria-hidden />
         <button
           onClick={onZoomOut}
-          aria-label="জুম আউট / Zoom out"
+          aria-label="சிறிதாக்கு / Zoom out"
           className="grid size-12 place-items-center text-foreground transition-colors hover:bg-secondary active:scale-95"
         >
           <Minus className="size-5" strokeWidth={2.2} />
@@ -37,7 +37,7 @@ export function MapControls({
 
       <button
         onClick={onLocate}
-        aria-label="আমার অবস্থান / My location"
+        aria-label="எனது இருப்பிடம் / My location"
         className="grid size-12 place-items-center rounded-2xl border border-border bg-card/95 text-primary shadow-lift backdrop-blur transition-transform active:scale-95"
       >
         <Crosshair className="size-5" />

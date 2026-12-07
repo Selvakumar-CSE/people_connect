@@ -13,9 +13,9 @@ const toneClass = {
 };
 
 const levelLabel = {
-  critical: { bn: "অতি জরুরি", en: "Critical" },
-  high: { bn: "উচ্চ", en: "High" },
-  moderate: { bn: "মাঝারি", en: "Moderate" },
+  critical: { bn: "மிகவும் அவசரம்", en: "Critical" },
+  high: { bn: "அதிகம்", en: "High" },
+  moderate: { bn: "மிதமானது", en: "Moderate" },
 };
 
 export function PostCard({ post }: { post: Post }) {
@@ -98,7 +98,7 @@ export function PostCard({ post }: { post: Post }) {
           <ShieldAlert className="size-4 shrink-0 text-emergency" />
           <span className="min-w-0">
             <span lang="ta" className="block text-xs font-bold text-emergency">
-              জরুরি মাত্রা: {levelLabel[post.level].bn}
+              அவசர நிலை: {levelLabel[post.level].bn}
             </span>
             <span lang="en" className="block text-[10px] uppercase tracking-wider text-emergency/70">
               Emergency level: {levelLabel[post.level].en}
@@ -175,7 +175,7 @@ export function PostCard({ post }: { post: Post }) {
         {post.evidence ? (
           <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-[11px] text-muted-foreground">
             <Paperclip className="size-3" />
-            <span lang="ta" className="font-semibold">{post.evidence}টি প্রমাণ</span>
+            <span lang="ta" className="font-semibold">{post.evidence} ஆதாரங்கள்</span>
             <span lang="en">Evidence</span>
           </span>
         ) : null}
@@ -193,8 +193,8 @@ export function PostCard({ post }: { post: Post }) {
             )}
           >
             <Heart className={cn("size-4", supported && "fill-current")} />
-            <span className="font-semibold tabular-nums">{(post.support + (supported ? 1 : 0)).toLocaleString("bn-BD")}</span>
-            <span lang="ta" className="text-xs text-muted-foreground">সমর্থন</span>
+            <span className="font-semibold tabular-nums">{(post.support + (supported ? 1 : 0)).toLocaleString("ta-IN")}</span>
+            <span lang="ta" className="text-xs text-muted-foreground">ஆதரவு</span>
           </button>
           <Link
             to="/explore/$postId"
@@ -202,8 +202,8 @@ export function PostCard({ post }: { post: Post }) {
             className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm transition-colors hover:bg-brand-soft hover:text-primary"
           >
             <MessageCircle className="size-4" />
-            <span className="font-semibold tabular-nums">{post.comments.toLocaleString("bn-BD")}</span>
-            <span lang="ta" className="text-xs text-muted-foreground">মন্তব্য</span>
+            <span className="font-semibold tabular-nums">{post.comments.toLocaleString("ta-IN")}</span>
+            <span lang="ta" className="text-xs text-muted-foreground">கருத்துகள்</span>
           </Link>
         </div>
         <span
@@ -220,7 +220,7 @@ export function PostCard({ post }: { post: Post }) {
             <ShieldQuestion className="size-3.5" />
           )}
           <span lang="ta">
-            {post.status === "verified" ? "যাচাইকৃত" : post.status === "pending" ? "যাচাই চলছে" : "বিতর্কিত"}
+            {post.status === "verified" ? "சரிபார்க்கப்பட்டது" : post.status === "pending" ? "சரிபார்க்கப்படுகிறது" : "சர்ச்சைக்குரியது"}
           </span>
         </span>
       </div>

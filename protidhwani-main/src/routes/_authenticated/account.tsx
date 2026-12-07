@@ -12,14 +12,15 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { getErrorMessage, supabase } from "@/integrations/supabase/client";
+import { isValidUsername, normalizeUsername } from "@/lib/username";
 import { getProfile, uploadAvatar, upsertProfile } from "@/services/profiles";
 
 export const Route = createFileRoute("/_authenticated/account")({
   head: () => ({
     meta: [
-      { title: "আমার প্রোফাইল My profile — Protidhwani" },
+      { title: "எனது சுயவிவரம் My profile — Protidhwani" },
       { name: "description", content: "Manage your Protidhwani profile, avatar and district." },
-      { property: "og:title", content: "আমার প্রোফাইল My profile — Protidhwani" },
+      { property: "og:title", content: "எனது சுயவிவரம் My profile — Protidhwani" },
       { property: "og:description", content: "Update your civic identity on Protidhwani." },
     ],
   }),
@@ -64,18 +65,25 @@ function AccountPage() {
   }, [profileQuery.data]);
 
   const saveMutation = useMutation({
-    mutationFn: () =>
-      upsertProfile(userId, {
+    mutationFn: () => {
+      const username = normalizeUsername(form.username);
+      if (username && !isValidUsername(username)) {
+        throw new Error(
+          "Username must be 3–30 characters using letters, numbers, dots, underscores or hyphens · பயனர்பெயர் 3–30 எழுத்துகள் இருக்க வேண்டும்.",
+        );
+      }
+      return upsertProfile(userId, {
         full_name_bn: form.full_name_bn || null,
         full_name: form.full_name || null,
-        username: form.username || null,
+        username: username || null,
         phone: form.phone || null,
         district: form.district || null,
         bio: form.bio || null,
         avatar_url: form.avatar_url || null,
-      }),
+      });
+    },
     onSuccess: () => {
-      toast.success("প্রোফাইল সংরক্ষিত — Profile saved");
+      toast.success("சுயவிவரம் சேமிக்கப்பட்டது — Profile saved");
       queryClient.invalidateQueries({ queryKey: ["profile", userId] });
     },
     onError: (error) => toast.error(getErrorMessage(error)),
@@ -88,16 +96,15 @@ function AccountPage() {
     try {
       const url = await uploadAvatar(userId, file);
       setForm((prev) => ({ ...prev, avatar_url: url }));
-      toast.success("ছবি আপলোড হয়েছে — Image uploaded");
+      toast.success("புகைப்படம் பதிவேற்றப்பட்டது — Image uploaded");
     } catch (error) {
       const message = getErrorMessage(error);
       toast.error(
         /bucket not found/i.test(message)
-          ? "ছবি স্টোরেজ প্রস্তুত নয় · Image storage is not set up yet (avatars bucket missing)"
+          ? "புகைப்படச் சேமிப்பிடம் அமைக்கப்படவில்லை · Image storage is not set up yet (avatars bucket missing)"
           : message,
       );
     } finally {
-
       setUploading(false);
       event.target.value = "";
     }
@@ -112,7 +119,7 @@ function AccountPage() {
 
   return (
     <AppShell
-      title={{ bn: "আমার প্রোফাইল", en: "My account" }}
+      title={{ bn: "எனது சுயவிவரம்", en: "My account" }}
       subtitle={user?.email ?? undefined}
       showSearch={false}
       hideComposer
@@ -121,13 +128,13 @@ function AccountPage() {
       <header className="mb-6 flex items-start justify-end gap-4">
         <Button variant="outline" size="sm" onClick={handleSignOut}>
           <LogOut className="size-4" />
-          <span lang="ta">লগআউট</span>
+          <span lang="ta">வெளியேறு</span>
         </Button>
       </header>
 
       {profileQuery.isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" /> লোড হচ্ছে — Loading profile…
+          <Loader2 className="size-4 animate-spin" /> ஏற்றுகிறது — Loading profile…
         </div>
       ) : profileQuery.isError ? (
         <div
@@ -161,7 +168,7 @@ function AccountPage() {
               ) : (
                 <Upload className="size-4" />
               )}
-              <span lang="ta">ছবি আপলোড</span> <span className="opacity-70">Upload</span>
+              <span lang="ta">புகைப்படத்தைப் பதிவேற்று</span> <span className="opacity-70">Upload</span>
               <input
                 type="file"
                 accept="image/*"
@@ -175,8 +182,8 @@ function AccountPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="full_name_bn">
-                <span lang="ta">নাম (বাংলা)</span>{" "}
-                <span className="text-muted-foreground">Name (Bangla)</span>
+                <span lang="ta">பெயர் (தமிழ்)</span>{" "}
+                <span className="text-muted-foreground">Name (Tamil)</span>
               </Label>
               <Input
                 id="full_name_bn"
@@ -188,7 +195,7 @@ function AccountPage() {
             </div>
             <div>
               <Label htmlFor="full_name">
-                <span lang="ta">নাম (ইংরেজি)</span>{" "}
+                <span lang="ta">பெயர் (ஆங்கிலம்)</span>{" "}
                 <span className="text-muted-foreground">Name (English)</span>
               </Label>
               <Input
@@ -200,19 +207,24 @@ function AccountPage() {
             </div>
             <div>
               <Label htmlFor="username">
-                <span lang="ta">ইউজারনেম</span>{" "}
+                <span lang="ta">பயனர்பெயர்</span>{" "}
                 <span className="text-muted-foreground">Username</span>
               </Label>
               <Input
                 id="username"
+                autoComplete="username"
+                autoCapitalize="none"
+                minLength={3}
+                maxLength={30}
+                pattern="[a-zA-Z0-9._-]{3,30}"
                 value={form.username}
-                onChange={(e) => setForm({ ...form, username: e.target.value })}
+                onChange={(e) => setForm({ ...form, username: e.target.value.toLowerCase() })}
                 className="mt-1.5"
               />
             </div>
             <div>
               <Label htmlFor="phone">
-                <span lang="ta">মোবাইল</span> <span className="text-muted-foreground">Phone</span>
+                <span lang="ta">கைபேசி</span> <span className="text-muted-foreground">Phone</span>
               </Label>
               <Input
                 id="phone"
@@ -223,7 +235,8 @@ function AccountPage() {
             </div>
             <div className="sm:col-span-2">
               <Label htmlFor="district">
-                <span lang="ta">জেলা</span> <span className="text-muted-foreground">District</span>
+                <span lang="ta">மாவட்டம்</span>{" "}
+                <span className="text-muted-foreground">District</span>
               </Label>
               <Input
                 id="district"
@@ -234,7 +247,8 @@ function AccountPage() {
             </div>
             <div className="sm:col-span-2">
               <Label htmlFor="bio">
-                <span lang="ta">পরিচিতি</span> <span className="text-muted-foreground">Bio</span>
+                <span lang="ta">சுய அறிமுகம்</span>{" "}
+                <span className="text-muted-foreground">Bio</span>
               </Label>
               <Textarea
                 id="bio"
@@ -249,13 +263,10 @@ function AccountPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Button type="submit" disabled={saveMutation.isPending}>
               {saveMutation.isPending ? <Loader2 className="size-4 animate-spin" /> : null}
-              <span lang="ta">সংরক্ষণ</span> <span className="opacity-70">Save</span>
+              <span lang="ta">சேமி</span> <span className="opacity-70">Save</span>
             </Button>
-            <Link
-              to="/complaints"
-              className="text-sm font-semibold text-primary hover:underline"
-            >
-              আমার অভিযোগ My complaints →
+            <Link to="/complaints" className="text-sm font-semibold text-primary hover:underline">
+              எனது புகார்கள் My complaints →
             </Link>
           </div>
         </form>

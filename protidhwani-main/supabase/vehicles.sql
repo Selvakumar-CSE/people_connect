@@ -70,7 +70,17 @@ create policy "users delete own reports"
 insert into public.vehicles
   (plate, plate_normalized, registered, owner_verified, type_bn, type_en, model_bn, model_en, registration_expiry, fitness_valid, tax_token_valid)
 values
-  ('ঢাকা মেট্রো-গ ১১-২৩৪৫', 'ঢাকামেট্রোগ112345', true, true, 'প্রাইভেট কার', 'Private car', 'টয়োটা এক্সিও ২০১৬', 'Toyota Axio 2016', '2027', true, true),
-  ('ঢাকা মেট্রো-খ ১৯-৭৭০২', 'ঢাকামেট্রোখ197702', true, false, 'সিএনজি অটোরিকশা', 'CNG auto-rickshaw', 'বাজাজ ২০১৯', 'Bajaj 2019', '2026', false, true),
-  ('চট্ট মেট্রো-ল ১৩-০৪৫৬', 'চট্টমেট্রোল130456', false, true, 'পিকআপ ভ্যান', 'Pickup van', 'মাহিন্দ্রা ২০১৪', 'Mahindra 2014', '2023', false, false)
-on conflict (plate_normalized) do nothing;
+  ('TN 09 CD 2345', 'TN09CD2345', true, true, 'தனியார் கார்', 'Private car', 'டொயோட்டா ஆக்ஸியோ 2016', 'Toyota Axio 2016', '2027', true, true),
+  ('TN 38 BH 7702', 'TN38BH7702', true, false, 'சிஎன்ஜி ஆட்டோ', 'CNG auto-rickshaw', 'பஜாஜ் 2019', 'Bajaj 2019', '2026', false, true),
+  ('TN 67 AC 0456', 'TN67AC0456', false, true, 'பிக்கப் வேன்', 'Pickup van', 'மஹிந்திரா 2014', 'Mahindra 2014', '2023', false, false)
+on conflict (plate_normalized) do update
+set plate = excluded.plate,
+    registered = excluded.registered,
+    owner_verified = excluded.owner_verified,
+    type_bn = excluded.type_bn,
+    type_en = excluded.type_en,
+    model_bn = excluded.model_bn,
+    model_en = excluded.model_en,
+    registration_expiry = excluded.registration_expiry,
+    fitness_valid = excluded.fitness_valid,
+    tax_token_valid = excluded.tax_token_valid;

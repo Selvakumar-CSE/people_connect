@@ -66,7 +66,7 @@ export function CommunityPostCard({
   const status = STATUS_LABEL[post.status];
   const time = relativeTime(post.created_at);
   const [lightbox, setLightbox] = useState<string | null>(null);
-  const authorBn = post.author?.full_name_bn || post.author?.full_name || "নাগরিক";
+  const authorBn = post.author?.full_name_bn || post.author?.full_name || "குடிமகன்";
   const authorEn = post.author?.full_name || post.author?.username || "Citizen";
 
   return (
@@ -123,7 +123,7 @@ export function CommunityPostCard({
           </span>
           <DropdownMenu>
             <DropdownMenuTrigger
-              aria-label="পোস্ট অপশন / Post options"
+              aria-label="பதிவு விருப்பங்கள் / Post options"
               className="grid size-9 place-items-center rounded-full border border-border bg-surface text-muted-foreground transition-colors hover:text-primary"
             >
               <MoreHorizontal className="size-4" />
@@ -131,7 +131,7 @@ export function CommunityPostCard({
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuItem onSelect={() => onShare(post)}>
                 <Share2 className="size-4" />
-                <span lang="ta">শেয়ার</span>
+                <span lang="ta">பகிர்</span>
                 <span lang="en" className="ml-auto text-[10px] text-muted-foreground">
                   Share
                 </span>
@@ -140,7 +140,7 @@ export function CommunityPostCard({
                 <>
                   <DropdownMenuItem onSelect={() => onEdit(post)}>
                     <Pencil className="size-4" />
-                    <span lang="ta">সম্পাদনা</span>
+                    <span lang="ta">திருத்து</span>
                     <span lang="en" className="ml-auto text-[10px] text-muted-foreground">
                       Edit
                     </span>
@@ -150,7 +150,7 @@ export function CommunityPostCard({
                     className="text-emergency focus:text-emergency"
                   >
                     <Trash2 className="size-4" />
-                    <span lang="ta">মুছে ফেলুন</span>
+                    <span lang="ta">நீக்கு</span>
                     <span lang="en" className="ml-auto text-[10px] opacity-70">
                       Delete
                     </span>
@@ -159,7 +159,7 @@ export function CommunityPostCard({
               ) : (
                 <DropdownMenuItem onSelect={() => onFlag(post)}>
                   <Flag className={cn("size-4", flagged && "text-emergency")} />
-                  <span lang="ta">{flagged ? "রিপোর্ট করা হয়েছে" : "ভুল তথ্য রিপোর্ট"}</span>
+                  <span lang="ta">{flagged ? "புகாரளிக்கப்பட்டது" : "தவறான தகவலைப் புகாரளி"}</span>
                   <span lang="en" className="ml-auto text-[10px] text-muted-foreground">
                     Flag
                   </span>
@@ -218,7 +218,7 @@ export function CommunityPostCard({
           <ShieldAlert className="size-4 shrink-0 text-emergency" />
           <span className="min-w-0">
             <span lang="ta" className="block text-xs font-bold text-emergency">
-              জরুরি মাত্রা: {LEVEL_LABEL[post.level].bn}
+              அவசர நிலை: {LEVEL_LABEL[post.level].bn}
             </span>
             <span lang="en" className="block text-[10px] uppercase tracking-wider text-emergency/70">
               Emergency level: {LEVEL_LABEL[post.level].en}
@@ -249,7 +249,7 @@ export function CommunityPostCard({
                 key={url}
                 type="button"
                 onClick={() => setLightbox(url)}
-                aria-label="বড় করে দেখুন / Open media"
+                aria-label="பெரிதாகப் பார்க்க / Open media"
                 className={`relative overflow-hidden border border-border ${
                   single ? "aspect-square w-full rounded-2xl" : `${span} rounded-xl`
                 }`}
@@ -311,7 +311,7 @@ export function CommunityPostCard({
             disabled={busy}
             onClick={() => onSupport(post)}
             aria-pressed={supported}
-            aria-label="সমর্থন / Support"
+            aria-label="ஆதரவு / Support"
             className={cn(
               "flex items-center gap-1.5 rounded-full px-3 py-2 text-sm transition-colors hover:bg-brand-soft hover:text-primary disabled:opacity-60",
               supported && "bg-brand-soft text-primary",
@@ -324,26 +324,26 @@ export function CommunityPostCard({
             )}
             <span className="font-semibold tabular-nums">{toBnNumber(post.support_count)}</span>
             <span lang="ta" className="text-xs text-muted-foreground">
-              সমর্থন
+              ஆதரவு
             </span>
           </button>
           <button
             type="button"
             data-testid="comment-button"
             onClick={() => onComment(post)}
-            aria-label="মন্তব্য / Comments"
+            aria-label="கருத்துகள் / Comments"
             className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm transition-colors hover:bg-brand-soft hover:text-primary"
           >
             <MessageCircle className="size-4" />
             <span className="font-semibold tabular-nums">{toBnNumber(post.comment_count)}</span>
             <span lang="ta" className="text-xs text-muted-foreground">
-              মন্তব্য
+              கருத்துகள்
             </span>
           </button>
           <button
             type="button"
             onClick={() => onShare(post)}
-            aria-label="শেয়ার / Share"
+            aria-label="பகிர் / Share"
             className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-brand-soft hover:text-primary"
           >
             <Share2 className="size-4" />

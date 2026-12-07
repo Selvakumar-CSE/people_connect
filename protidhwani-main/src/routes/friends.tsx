@@ -24,12 +24,12 @@ import {
 export const Route = createFileRoute("/friends")({
   head: () => ({
     meta: [
-      { title: "বন্ধুরা Friends — Protidhwani" },
+      { title: "நண்பர்கள் Friends — Protidhwani" },
       {
         name: "description",
         content: "Find neighbours, send friend requests and grow your civic network on Protidhwani.",
       },
-      { property: "og:title", content: "বন্ধুরা Friends — Protidhwani" },
+      { property: "og:title", content: "நண்பர்கள் Friends — Protidhwani" },
       {
         property: "og:description",
         content: "Send and accept friend requests across the Protidhwani civic network.",
@@ -89,7 +89,7 @@ function FriendsPage() {
   const addMutation = useMutation({
     mutationFn: (peerId: string) => sendFriendRequest(meId, peerId),
     onSuccess: () => {
-      toast.success("অনুরোধ পাঠানো হয়েছে · Friend request sent");
+      toast.success("நண்பர் கோரிக்கை அனுப்பப்பட்டது · Friend request sent");
       invalidate();
     },
     onError: (e) => toast.error(getErrorMessage(e)),
@@ -101,8 +101,8 @@ function FriendsPage() {
     onSuccess: (_d, v) => {
       toast.success(
         v.status === "accepted"
-          ? "বন্ধু হিসেবে যুক্ত · Friend added"
-          : "অনুরোধ বাতিল · Request declined",
+          ? "நண்பராகச் சேர்க்கப்பட்டார் · Friend added"
+          : "கோரிக்கை நிராகரிக்கப்பட்டது · Request declined",
       );
       invalidate();
     },
@@ -112,7 +112,7 @@ function FriendsPage() {
   const removeMutation = useMutation({
     mutationFn: (id: string) => removeLink(id, meId),
     onSuccess: () => {
-      toast.success("সংযোগ সরানো হয়েছে · Connection removed");
+      toast.success("இணைப்பு நீக்கப்பட்டது · Connection removed");
       invalidate();
     },
     onError: (e) => toast.error(getErrorMessage(e)),
@@ -129,19 +129,19 @@ function FriendsPage() {
   }, [searchQuery.data, graph, meId]);
 
   const tabs: { id: Tab; bn: string; en: string; count?: number }[] = [
-    { id: "friends", bn: "বন্ধুরা", en: "Friends", count: graph?.friends.length },
+    { id: "friends", bn: "நண்பர்கள்", en: "Friends", count: graph?.friends.length },
     {
       id: "requests",
-      bn: "অনুরোধ",
+      bn: "கோரிக்கைகள்",
       en: "Requests",
       count: (graph?.incoming.length ?? 0) + (graph?.outgoing.length ?? 0),
     },
-    { id: "discover", bn: "খুঁজুন", en: "Discover" },
+    { id: "discover", bn: "தேடுக", en: "Discover" },
   ];
 
   return (
     <AppShell
-      title={{ bn: "বন্ধুরা", en: "Friends" }}
+      title={{ bn: "நண்பர்கள்", en: "Friends" }}
       subtitle="Civic network"
       hideComposer
       showSearch={false}
@@ -173,7 +173,7 @@ function FriendsPage() {
 
         {graphQuery.isLoading ? (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" /> লোড হচ্ছে · Loading
+            <Loader2 className="size-4 animate-spin" /> ஏற்றுகிறது · Loading
           </p>
         ) : null}
 
@@ -189,7 +189,7 @@ function FriendsPage() {
                       <Button asChild size="sm" variant="secondary">
                         <Link to="/messages" search={{ peer: f.id }}>
                           <MessageCircle className="size-4" />
-                          <span className="sr-only">বার্তা Message</span>
+                          <span className="sr-only">செய்தி Message</span>
                         </Link>
                       </Button>
                       <Button
@@ -197,7 +197,7 @@ function FriendsPage() {
                         variant="ghost"
                         disabled={busy}
                         onClick={() => f.link && removeMutation.mutate(f.link.id)}
-                        aria-label="বন্ধু সরান · Unfriend"
+                        aria-label="நண்பரை நீக்கு · Unfriend"
                       >
                         <UserMinus className="size-4" />
                       </Button>
@@ -207,7 +207,7 @@ function FriendsPage() {
               ))
             ) : (
               <EmptyState
-                bn="এখনো কোনো বন্ধু নেই"
+                bn="இதுவரை நண்பர்கள் இல்லை"
                 en="No friends yet — use Discover to find people."
               />
             )}
@@ -217,7 +217,7 @@ function FriendsPage() {
         {!schemaMissing && tab === "requests" ? (
           <section className="space-y-4">
             <div className="space-y-2">
-              <SectionTitle bn="আসা অনুরোধ" en="Incoming requests" />
+              <SectionTitle bn="வந்துள்ள கோரிக்கைகள்" en="Incoming requests" />
               {graph?.incoming.length ? (
                 graph.incoming.map((p) => (
                   <PersonRow
@@ -233,7 +233,7 @@ function FriendsPage() {
                             respondMutation.mutate({ id: p.link.id, status: "accepted" })
                           }
                         >
-                          <Check className="size-4" /> গ্রহণ
+                          <Check className="size-4" /> ஏற்றுக்கொள்
                         </Button>
                         <Button
                           size="sm"
@@ -243,7 +243,7 @@ function FriendsPage() {
                             p.link &&
                             respondMutation.mutate({ id: p.link.id, status: "declined" })
                           }
-                          aria-label="বাতিল · Decline"
+                          aria-label="நிராகரி · Decline"
                         >
                           <X className="size-4" />
                         </Button>
@@ -252,17 +252,17 @@ function FriendsPage() {
                   />
                 ))
               ) : (
-                <EmptyState bn="নতুন অনুরোধ নেই" en="No incoming requests." />
+                <EmptyState bn="புதிய கோரிக்கைகள் இல்லை" en="No incoming requests." />
               )}
             </div>
             <div className="space-y-2">
-              <SectionTitle bn="পাঠানো অনুরোধ" en="Sent requests" />
+              <SectionTitle bn="அனுப்பிய கோரிக்கைகள்" en="Sent requests" />
               {graph?.outgoing.length ? (
                 graph.outgoing.map((p) => (
                   <PersonRow
                     key={p.id}
                     person={p}
-                    meta={<span lang="en">Pending · অপেক্ষমাণ</span>}
+                    meta={<><span lang="en">Pending · </span><span lang="ta">காத்திருக்கிறது</span></>}
                     actions={
                       <Button
                         size="sm"
@@ -270,13 +270,13 @@ function FriendsPage() {
                         disabled={busy}
                         onClick={() => p.link && removeMutation.mutate(p.link.id)}
                       >
-                        বাতিল Cancel
+                        ரத்து செய் Cancel
                       </Button>
                     }
                   />
                 ))
               ) : (
-                <EmptyState bn="কোনো অনুরোধ পাঠানো হয়নি" en="You have not sent any requests." />
+                <EmptyState bn="நீங்கள் எந்தக் கோரிக்கையும் அனுப்பவில்லை" en="You have not sent any requests." />
               )}
             </div>
           </section>
@@ -289,12 +289,12 @@ function FriendsPage() {
               <Input
                 value={term}
                 onChange={(e) => setTerm(e.target.value)}
-                placeholder="নাম বা এলাকা খুঁজুন · Search name, username or district"
+                placeholder="பெயர் அல்லது பகுதியைத் தேடுக · Search name, username or district"
                 className="pl-9"
               />
             </div>
             {searchQuery.isLoading ? (
-              <p className="text-sm text-muted-foreground">খোঁজা হচ্ছে · Searching…</p>
+              <p className="text-sm text-muted-foreground">தேடுகிறது · Searching…</p>
             ) : null}
             {results.length ? (
               results.map(({ person, link, state }) => (
@@ -305,12 +305,12 @@ function FriendsPage() {
                     state === "friends" ? (
                       <Button asChild size="sm" variant="secondary">
                         <Link to="/messages" search={{ peer: person.id }}>
-                          <MessageCircle className="size-4" /> বার্তা
+                          <MessageCircle className="size-4" /> செய்தி
                         </Link>
                       </Button>
                     ) : state === "outgoing" ? (
                       <Button size="sm" variant="ghost" disabled>
-                        অপেক্ষমাণ Pending
+                        காத்திருக்கிறது Pending
                       </Button>
                     ) : state === "incoming" ? (
                       <Button
@@ -320,7 +320,7 @@ function FriendsPage() {
                           link && respondMutation.mutate({ id: link.id, status: "accepted" })
                         }
                       >
-                        <Check className="size-4" /> গ্রহণ Accept
+                        <Check className="size-4" /> ஏற்றுக்கொள் Accept
                       </Button>
                     ) : (
                       <Button
@@ -328,14 +328,14 @@ function FriendsPage() {
                         disabled={busy}
                         onClick={() => addMutation.mutate(person.id)}
                       >
-                        <UserPlus className="size-4" /> যোগ Add
+                        <UserPlus className="size-4" /> சேர் Add
                       </Button>
                     )
                   }
                 />
               ))
             ) : searchQuery.isSuccess ? (
-              <EmptyState bn="কাউকে পাওয়া যায়নি" en="No people matched that search." />
+              <EmptyState bn="யாரும் கிடைக்கவில்லை" en="No people matched that search." />
             ) : null}
           </section>
         ) : null}

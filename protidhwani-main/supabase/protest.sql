@@ -1,6 +1,6 @@
 -- ============================================================
 -- Protidhwani — Protest Mode
--- প্রতিবাদ মোড · verified safe routes, crowd updates, announcements
+-- பாதுகாப்பு முறை · verified safe routes, crowd updates, announcements
 -- Run AFTER supabase/schema.sql in Supabase Dashboard → SQL Editor
 -- ============================================================
 

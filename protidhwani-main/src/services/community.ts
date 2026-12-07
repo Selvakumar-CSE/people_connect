@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { containsBengaliScript } from "@/lib/language";
 import type {
   CommunityPost,
   CommunityPostKind,
@@ -19,6 +20,11 @@ export type PostWithAuthor = CommunityPost & { author: PostAuthor | null };
 export type CommentWithAuthor = PostComment & { author: PostAuthor | null };
 
 const AUTHOR_SELECT = "id, full_name, full_name_bn, username, avatar_url";
+
+function withoutBengaliAuthorName(author: PostAuthor | null): PostAuthor | null {
+  if (!author?.full_name_bn || !containsBengaliScript(author.full_name_bn)) return author;
+  return { ...author, full_name_bn: author.full_name };
+}
 
 export type FeedSort = "recent" | "top" | "discussed";
 
@@ -55,7 +61,10 @@ export async function listPosts(filters: FeedFilters = {}): Promise<PostWithAuth
 
   const { data, error } = await query;
   if (error) throw error;
-  return (data ?? []) as unknown as PostWithAuthor[];
+  return ((data ?? []) as unknown as PostWithAuthor[]).map((post) => ({
+    ...post,
+    author: withoutBengaliAuthorName(post.author),
+  }));
 }
 
 export interface PostInput {
@@ -106,19 +115,19 @@ export function isVideoUrl(url: string): boolean {
   return VIDEO_EXT.test(url);
 }
 
-/** Turn raw storage errors into actionable bilingual messages. */
+/** Turn raw storage errors into actionable Tamil and English messages. */
 function explainStorageError(message: string, isVideo: boolean): string {
   const m = message.toLowerCase();
   if (m.includes("mime") || m.includes("content type") || m.includes("not supported")) {
     return isVideo
-      ? "স্টোরেজ বাকেট ভিডিও গ্রহণ করছে না · The community-images bucket does not allow video MIME types. Allow video/mp4, video/webm, video/quicktime (or clear the allowed list) in Storage settings."
-      : "স্টোরেজ বাকেট এই ফাইল টাইপ গ্রহণ করছে না · This file type is not allowed by the community-images bucket.";
+      ? "சமூகப் படங்கள் சேமிப்பகத்தில் வீடியோ அனுமதிக்கப்படவில்லை · The community-images bucket does not allow video MIME types. Allow video/mp4, video/webm, video/quicktime (or clear the allowed list) in Storage settings."
+      : "இந்தக் கோப்பு வகையை சமூகப் படங்கள் சேமிப்பகம் அனுமதிக்கவில்லை · This file type is not allowed by the community-images bucket.";
   }
   if (m.includes("bucket not found")) {
-    return "স্টোরেজ বাকেট পাওয়া যায়নি · Storage bucket `community-images` is missing. Create it (public) in Supabase Storage.";
+    return "சமூகப் படங்கள் சேமிப்பகத் தொகுப்பு இல்லை · Storage bucket `community-images` is missing. Create it (public) in Supabase Storage.";
   }
   if (m.includes("exceeded") || m.includes("maximum allowed size")) {
-    return "ফাইলটি বাকেটের সাইজ লিমিট ছাড়িয়েছে · File exceeds the bucket's file size limit (raise it to 50 MB for video).";
+    return "கோப்பு சேமிப்பக வரம்பை மீறுகிறது · File exceeds the bucket's file size limit (raise it to 50 MB for video).";
   }
   return message;
 }
@@ -144,8 +153,8 @@ async function uploadOne(
   if (file.size > limit) {
     throw new Error(
       isVideo
-        ? "ভিডিও ৫০ এমবি-র কম হতে হবে · Video must be under 50 MB"
-        : "ছবি ৫ এমবি-র কম হতে হবে · Image must be under 5 MB",
+        ? "வீடியோ 50 MB-க்கு குறைவாக இருக்க வேண்டும் · Video must be under 50 MB"
+        : "படம் 5 MB-க்கு குறைவாக இருக்க வேண்டும் · Image must be under 5 MB",
     );
   }
   const ext = file.name.split(".").pop()?.toLowerCase() || (isVideo ? "mp4" : "jpg");
@@ -164,7 +173,7 @@ async function uploadOne(
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
     };
-    xhr.onerror = () => reject(new Error("নেটওয়ার্ক সমস্যা · Network error while uploading"));
+    xhr.onerror = () => reject(new Error("பதிவேற்றும்போது பிணையப் பிழை · Network error while uploading"));
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) return resolve();
       let message = `Upload failed (${xhr.status})`;
@@ -202,7 +211,7 @@ export async function uploadPostMedia(
 
   const { data: sessionData } = await supabase.auth.getSession();
   const token = sessionData.session?.access_token;
-  if (!token) throw new Error("লগইন প্রয়োজন · You must be signed in to upload");
+  if (!token) throw new Error("பதிவேற்ற உள்நுழைய வேண்டும் · You must be signed in to upload");
 
   const failures: string[] = [];
   for (let i = 0; i < files.length; i += 1) {
@@ -269,7 +278,10 @@ export async function listPostComments(postId: string): Promise<CommentWithAutho
     .eq("post_id", postId)
     .order("created_at", { ascending: true });
   if (error) throw error;
-  return (data ?? []) as unknown as CommentWithAuthor[];
+  return ((data ?? []) as unknown as CommentWithAuthor[]).map((comment) => ({
+    ...comment,
+    author: withoutBengaliAuthorName(comment.author),
+  }));
 }
 
 export async function addPostComment(

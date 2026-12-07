@@ -118,7 +118,7 @@ export function PostComposerModal({
       (f) => f.type.startsWith("image/") || f.type.startsWith("video/"),
     );
     if (picked.length === 0) {
-      setError("শুধু ছবি বা ভিডিও দিন · Only photos or videos are supported");
+      setError("புகைப்படங்கள் அல்லது வீடியோக்களை மட்டும் தேர்ந்தெடுக்கவும் · Only photos or videos are supported");
       return;
     }
     const tooBig = picked.find((f) =>
@@ -126,7 +126,7 @@ export function PostComposerModal({
     );
     if (tooBig) {
       setError(
-        "ছবি সর্বোচ্চ ৫ এমবি, ভিডিও সর্বোচ্চ ৫০ এমবি · Photos up to 5 MB, videos up to 50 MB",
+        "புகைப்படங்கள் அதிகபட்சம் 5 எம்பி, வீடியோக்கள் 50 எம்பி வரை · Photos up to 5 MB, videos up to 50 MB",
       );
       return;
     }
@@ -139,11 +139,11 @@ export function PostComposerModal({
     const title = form.title.trim();
     const body = form.body.trim();
     if (title.length < 3 || title.length > 200) {
-      setError("শিরোনাম ৩–২০০ অক্ষরের হতে হবে · Title must be 3–200 characters");
+      setError("தலைப்பு 3–200 எழுத்துகளுக்குள் இருக்க வேண்டும் · Title must be 3–200 characters");
       return;
     }
     if (body.length < 5 || body.length > 5000) {
-      setError("বিবরণ কমপক্ষে ৫ অক্ষর (সর্বোচ্চ ৫০০০) · Description must be 5–5000 characters");
+      setError("விளக்கம் 5–5000 எழுத்துகளுக்குள் இருக்க வேண்டும் · Description must be 5–5000 characters");
       return;
     }
     setError(null);
@@ -177,7 +177,7 @@ export function PostComposerModal({
           <DialogTitle asChild>
             <span className="block">
               <span lang="ta" className="block text-lg font-bold">
-                {editing ? "পোস্ট সম্পাদনা" : "নাগরিক কম্পোজার"}
+                {editing ? "பதிவைத் திருத்து" : "குடிமக்கள் பதிவு"}
               </span>
               <span
                 lang="en"
@@ -192,7 +192,7 @@ export function PostComposerModal({
         <form onSubmit={submit} className="space-y-4 px-6 py-5">
           <fieldset>
             <legend lang="ta" className="mb-2 text-xs font-bold">
-              ধরন <span lang="en" className="font-normal text-muted-foreground">· Type</span>
+              வகை <span lang="en" className="font-normal text-muted-foreground">· Type</span>
             </legend>
             <div className="grid grid-cols-4 gap-2">
               {POST_KINDS.map((o) => (
@@ -217,13 +217,13 @@ export function PostComposerModal({
 
           <label className="block">
             <span lang="ta" className="mb-1 block text-xs font-bold">
-              শিরোনাম (বাংলা) *
+              தலைப்பு (தமிழ்) *
             </span>
             <input
               required
               value={form.title}
               onChange={(e) => set("title", e.target.value)}
-              placeholder="সংক্ষেপে কী ঘটেছে?"
+              placeholder="என்ன நடந்தது என்பதைச் சுருக்கமாக எழுதுங்கள்"
               className={fieldClass}
             />
           </label>
@@ -241,14 +241,14 @@ export function PostComposerModal({
 
           <label className="block">
             <span lang="ta" className="mb-1 block text-xs font-bold">
-              বিবরণ (বাংলা) *
+              விளக்கம் (தமிழ்) *
             </span>
             <textarea
               required
               rows={4}
               value={form.body}
               onChange={(e) => set("body", e.target.value)}
-              placeholder="বিস্তারিত লিখুন…"
+              placeholder="விவரங்களை எழுதுங்கள்…"
               className={cn(fieldClass, "resize-y")}
             />
           </label>
@@ -267,25 +267,25 @@ export function PostComposerModal({
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
               <span lang="ta" className="mb-1 block text-xs font-bold">
-                এলাকা <span lang="en" className="font-normal text-muted-foreground">· Area</span>
+                பகுதி <span lang="en" className="font-normal text-muted-foreground">· Area</span>
               </span>
               <input
                 value={form.location}
                 onChange={(e) => set("location", e.target.value)}
-                placeholder="মিরপুর ১০"
+                placeholder="மிர்பூர் 10"
                 className={fieldClass}
               />
             </label>
             <label className="block">
               <span lang="ta" className="mb-1 block text-xs font-bold">
-                জেলা <span lang="en" className="font-normal text-muted-foreground">· District</span>
+                மாவட்டம் <span lang="en" className="font-normal text-muted-foreground">· District</span>
               </span>
               <select
                 value={form.district}
                 onChange={(e) => set("district", e.target.value)}
                 className={fieldClass}
               >
-                <option value="">নির্বাচন করুন · Select</option>
+                <option value="">தேர்ந்தெடுக்கவும் · Select</option>
                 {DISTRICTS.map((d) => (
                   <option key={d.en} value={d.en}>
                     {d.bn} · {d.en}
@@ -297,12 +297,12 @@ export function PostComposerModal({
 
           <label className="block">
             <span lang="ta" className="mb-1 block text-xs font-bold">
-              ট্যাগ <span lang="en" className="font-normal text-muted-foreground">· Tags (comma separated)</span>
+              குறிச்சொற்கள் <span lang="en" className="font-normal text-muted-foreground">· Tags (comma separated)</span>
             </span>
             <input
               value={form.tags}
               onChange={(e) => set("tags", e.target.value)}
-              placeholder="জলাবদ্ধতা, সড়ক"
+              placeholder="நீர்த்தேக்கம், சாலை"
               className={fieldClass}
             />
           </label>
@@ -310,7 +310,7 @@ export function PostComposerModal({
           {(kind === "emergency" || kind === "missing") && (
             <label className="block">
               <span lang="ta" className="mb-1 block text-xs font-bold">
-                জরুরি মাত্রা{" "}
+                அவசர நிலை{" "}
                 <span lang="en" className="font-normal text-muted-foreground">· Urgency</span>
               </span>
               <select
@@ -318,17 +318,17 @@ export function PostComposerModal({
                 onChange={(e) => set("level", e.target.value)}
                 className={fieldClass}
               >
-                <option value="">নির্বাচন করুন · Select</option>
-                <option value="critical">অতি জরুরি · Critical</option>
-                <option value="high">উচ্চ · High</option>
-                <option value="moderate">মাঝারি · Moderate</option>
+                <option value="">தேர்ந்தெடுக்கவும் · Select</option>
+                <option value="critical">மிகவும் அவசரம் · Critical</option>
+                <option value="high">அதிகம் · High</option>
+                <option value="moderate">மிதமானது · Moderate</option>
               </select>
             </label>
           )}
 
           <div>
             <span lang="ta" className="mb-2 block text-xs font-bold">
-              ছবি ও ভিডিও{" "}
+              புகைப்படங்கள் மற்றும் வீடியோக்கள்{" "}
               <span lang="en" className="font-normal text-muted-foreground">
                 · Photos &amp; videos (max 6)
               </span>
@@ -348,7 +348,7 @@ export function PostComposerModal({
                   )}
                   <button
                     type="button"
-                    aria-label="ছবি সরান / Remove image"
+                    aria-label="புகைப்படத்தை நீக்கு / Remove image"
                     onClick={() => {
                       setKeptUrls((prev) => prev.filter((u) => u !== url));
                       setRemovedUrls((prev) => [...prev, url]);
@@ -405,7 +405,7 @@ export function PostComposerModal({
                     {!submitting && (
                       <button
                         type="button"
-                        aria-label="ছবি সরান / Remove image"
+                        aria-label="புகைப்படத்தை நீக்கு / Remove image"
                         onClick={() => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
                         className="absolute right-1 top-1 grid size-5 place-items-center rounded-full bg-background/90"
                       >
@@ -421,7 +421,7 @@ export function PostComposerModal({
                   type="button"
                   onClick={() => fileInput.current?.click()}
                   className="grid size-20 place-items-center rounded-2xl border border-dashed border-border text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-                  aria-label="ছবি বা ভিডিও যোগ করুন / Add photo or video"
+                  aria-label="புகைப்படம் அல்லது வீடியோ சேர் / Add photo or video"
                 >
                   <ImagePlus className="size-5" />
                 </button>
@@ -447,7 +447,7 @@ export function PostComposerModal({
             >
               <div className="flex items-center justify-between gap-3">
                 <span lang="ta" className="text-xs font-bold">
-                  আপলোড হচ্ছে{" "}
+                  பதிவேற்றுகிறது{" "}
                   <span lang="en" className="font-normal text-muted-foreground">
                     · Uploading media
                   </span>
@@ -484,7 +484,7 @@ export function PostComposerModal({
                         )}
                         <span className="min-w-0 flex-1 truncate font-medium">{file.name}</span>
                         <span className="shrink-0 tabular-nums text-muted-foreground">
-                          {item?.status === "error" ? "ব্যর্থ · Failed" : `${pct}%`}
+                          {item?.status === "error" ? "தோல்வி · Failed" : `${pct}%`}
                         </span>
                         <span className="shrink-0 text-muted-foreground">{formatSize(file.size)}</span>
                       </div>
@@ -516,7 +516,7 @@ export function PostComposerModal({
                   className="flex w-full items-center justify-center gap-2 rounded-full border border-emergency/40 bg-emergency-soft px-4 py-2.5 text-xs font-bold text-emergency transition-transform hover:-translate-y-0.5 active:scale-95"
                 >
                   <RotateCw className="size-3.5" />
-                  <span lang="ta">ব্যর্থ ফাইল আবার চেষ্টা করুন</span>
+                  <span lang="ta">தோல்வியடைந்த கோப்புகளை மீண்டும் முயற்சிக்கவும்</span>
                   <span lang="en" className="text-[10px] uppercase tracking-wider opacity-80">
                     Retry failed ({failed.length})
                   </span>
@@ -539,7 +539,7 @@ export function PostComposerModal({
               onClick={() => onOpenChange(false)}
               className="flex-1 rounded-full border border-border px-4 py-3 text-sm font-semibold transition-colors hover:bg-surface"
             >
-              <span lang="ta">বাতিল</span>{" "}
+              <span lang="ta">ரத்து செய்</span>{" "}
               <span lang="en" className="text-xs text-muted-foreground">
                 Cancel
               </span>
@@ -550,7 +550,7 @@ export function PostComposerModal({
               className="flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-transform hover:-translate-y-0.5 active:scale-95 disabled:opacity-60"
             >
               {submitting && <Loader2 className="size-4 animate-spin" />}
-              <span lang="ta">{editing ? "সংরক্ষণ" : "প্রকাশ করুন"}</span>
+              <span lang="ta">{editing ? "சேமி" : "வெளியிடு"}</span>
               <span lang="en" className="text-[10px] uppercase tracking-wider opacity-80">
                 {editing ? "Save" : "Publish"}
               </span>

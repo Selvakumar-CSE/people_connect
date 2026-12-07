@@ -18,7 +18,7 @@ export const DEMO_PEOPLE: PersonCard[] = [
   {
     id: "demo-rifat",
     full_name: "Rifat Hasan",
-    full_name_bn: "রিফাত হাসান",
+    full_name_bn: "ரிஃபாத் ஹசன்",
     username: "rifat",
     avatar_url: null,
     district: "Chennai",
@@ -26,7 +26,7 @@ export const DEMO_PEOPLE: PersonCard[] = [
   {
     id: "demo-nusrat",
     full_name: "Nusrat Jahan",
-    full_name_bn: "নুসরাত জাহান",
+    full_name_bn: "நுஸ்ரத் ஜஹான்",
     username: "nusrat",
     avatar_url: null,
     district: "Chennai",
@@ -34,7 +34,7 @@ export const DEMO_PEOPLE: PersonCard[] = [
   {
     id: "demo-tanvir",
     full_name: "Tanvir Ahmed",
-    full_name_bn: "তানভীর আহমেদ",
+    full_name_bn: "தன்வீர் அகமது",
     username: "tanvir",
     avatar_url: null,
     district: "Coimbatore",
@@ -42,7 +42,7 @@ export const DEMO_PEOPLE: PersonCard[] = [
   {
     id: "demo-mim",
     full_name: "Mim Akter",
-    full_name_bn: "মীম আক্তার",
+    full_name_bn: "மீம் அக்தர்",
     username: "mim",
     avatar_url: null,
     district: "Madurai",
@@ -50,7 +50,7 @@ export const DEMO_PEOPLE: PersonCard[] = [
   {
     id: "demo-sabbir",
     full_name: "Sabbir Rahman",
-    full_name_bn: "সাব্বির রহমান",
+    full_name_bn: "சப்பீர் ரஹ்மான்",
     username: "sabbir",
     avatar_url: null,
     district: "Tiruchirappalli",
@@ -58,7 +58,7 @@ export const DEMO_PEOPLE: PersonCard[] = [
   {
     id: "demo-farhana",
     full_name: "Farhana Islam",
-    full_name_bn: "ফারহানা ইসলাম",
+    full_name_bn: "ஃபர்ஹானா இஸ்லாம்",
     username: "farhana",
     avatar_url: null,
     district: "Salem",
@@ -66,7 +66,7 @@ export const DEMO_PEOPLE: PersonCard[] = [
   {
     id: "demo-jubayer",
     full_name: "Jubayer Alam",
-    full_name_bn: "জুবায়ের আলম",
+    full_name_bn: "ஜுபாயர் ஆலம்",
     username: "jubayer",
     avatar_url: null,
     district: "Tirunelveli",
@@ -74,7 +74,7 @@ export const DEMO_PEOPLE: PersonCard[] = [
   {
     id: "demo-ruma",
     full_name: "Ruma Begum",
-    full_name_bn: "রুমা বেগম",
+    full_name_bn: "ரூமா பேகம்",
     username: "ruma",
     avatar_url: null,
     district: "Erode",
@@ -90,14 +90,14 @@ const registry = new Map<string, PersonCard>();
 /** Authors used by the demo community + civic feeds. */
 const FEED_DEMO_PEOPLE: PersonCard[] = [
   { id: "demo-rumana", full_name: "Rumana Devi", full_name_bn: "ருமனா தேவி", username: "rumana", avatar_url: null, district: "Chennai" },
-  { id: "demo-traffic-unit", full_name: "City Traffic Unit", full_name_bn: "সিটি ট্রাফিক ইউনিট", username: "traffic", avatar_url: null, district: "Dhaka" },
-  { id: "demo-afsana", full_name: "Afsana Mim", full_name_bn: "আফসানা মিম", username: "afsana", avatar_url: null, district: "Dhaka" },
-  { id: "demo-legal-aid", full_name: "Citizen Legal Aid", full_name_bn: "নাগরিক আইন সহায়তা", username: "legalaid", avatar_url: null, district: "Dhaka" },
-  { id: "demo-ward19", full_name: "Ward 19 Community", full_name_bn: "ওয়ার্ড ১৯ কমিউনিটি", username: "ward19", avatar_url: null, district: "Dhaka" },
-  { id: "demo-user-1", full_name: "Nafisa Rahman", full_name_bn: "নাফিসা রহমান", username: "nafisa", avatar_url: null, district: "Dhaka" },
-  { id: "demo-user-2", full_name: "Tanvir Hasan", full_name_bn: "তানভীর হাসান", username: "tanvir2", avatar_url: null, district: "Dhaka" },
-  { id: "demo-user-3", full_name: "Sadia Islam", full_name_bn: "সাদিয়া ইসলাম", username: "sadia", avatar_url: null, district: "Dhaka" },
-  { id: "demo-user-4", full_name: "Rubel Ahmed", full_name_bn: "রুবেল আহমেদ", username: "rubel", avatar_url: null, district: "Dhaka" },
+  { id: "demo-traffic-unit", full_name: "City Traffic Unit", full_name_bn: "நகரப் போக்குவரத்துப் பிரிவு", username: "traffic", avatar_url: null, district: "Dhaka" },
+  { id: "demo-afsana", full_name: "Afsana Mim", full_name_bn: "அஃப்சானா மீம்", username: "afsana", avatar_url: null, district: "Dhaka" },
+  { id: "demo-legal-aid", full_name: "Citizen Legal Aid", full_name_bn: "குடிமக்கள் சட்ட உதவி", username: "legalaid", avatar_url: null, district: "Dhaka" },
+  { id: "demo-ward19", full_name: "Ward 19 Community", full_name_bn: "வார்டு 19 சமூகம்", username: "ward19", avatar_url: null, district: "Dhaka" },
+  { id: "demo-user-1", full_name: "Nafisa Rahman", full_name_bn: "நஃபீசா ரஹ்மான்", username: "nafisa", avatar_url: null, district: "Dhaka" },
+  { id: "demo-user-2", full_name: "Tanvir Hasan", full_name_bn: "தன்வீர் ஹசன்", username: "tanvir2", avatar_url: null, district: "Dhaka" },
+  { id: "demo-user-3", full_name: "Sadia Islam", full_name_bn: "சாதியா இஸ்லாம்", username: "sadia", avatar_url: null, district: "Dhaka" },
+  { id: "demo-user-4", full_name: "Rubel Ahmed", full_name_bn: "ரூபெல் அகமது", username: "rubel", avatar_url: null, district: "Dhaka" },
 ];
 for (const person of FEED_DEMO_PEOPLE) registry.set(person.id, person);
 
@@ -169,7 +169,7 @@ function seed(meId: string): DemoState {
       id: "demo-msg-1",
       sender_id: "demo-rifat",
       recipient_id: meId,
-      body: "ভাই, মিরপুর ১০ এ আজ রাস্তার আলো ঠিক হয়েছে? · Are the street lights fixed at Mirpur 10?",
+      body: "மிர்பூர் 10-ல் இன்று தெருவிளக்குகள் சரிசெய்யப்பட்டுவிட்டனவா? · Are the street lights fixed at Mirpur 10?",
       read_at: null,
       created_at: minutesAgo(58),
     },
@@ -177,7 +177,7 @@ function seed(meId: string): DemoState {
       id: "demo-msg-2",
       sender_id: meId,
       recipient_id: "demo-rifat",
-      body: "দুইটা এখনো নষ্ট। আমি রিপোর্ট করেছি। · Two are still out, I filed a report.",
+      body: "இரண்டு இன்னும் எரியவில்லை. நான் புகாரளித்துள்ளேன். · Two are still out, I filed a report.",
       read_at: minutesAgo(50),
       created_at: minutesAgo(54),
     },
@@ -185,7 +185,7 @@ function seed(meId: string): DemoState {
       id: "demo-msg-3",
       sender_id: "demo-rifat",
       recipient_id: meId,
-      body: "ধন্যবাদ! কমিউনিটি পোস্টে সাপোর্ট দিলাম। · Thanks! I supported your community post.",
+      body: "நன்றி! சமூகப் பதிவுக்கு ஆதரவு தெரிவித்தேன். · Thanks! I supported your community post.",
       read_at: null,
       created_at: minutesAgo(46),
     },
@@ -193,7 +193,7 @@ function seed(meId: string): DemoState {
       id: "demo-msg-4",
       sender_id: "demo-nusrat",
       recipient_id: meId,
-      body: "আগামীকাল এলাকার নিরাপত্তা মিটিংয়ে আসছেন? · Joining tomorrow's area safety meeting?",
+      body: "நாளை நடைபெறும் பகுதி பாதுகாப்புக் கூட்டத்திற்கு வருகிறீர்களா? · Joining tomorrow's area safety meeting?",
       read_at: null,
       created_at: minutesAgo(12),
     },
@@ -301,7 +301,7 @@ export function demoRespond(
 ): FriendLink {
   const state = load(meId);
   const found = state.links.find((l) => l.id === id);
-  if (!found) throw new Error("অনুরোধ পাওয়া যায়নি · Request not found");
+  if (!found) throw new Error("கோரிக்கையைக் கண்டறிய முடியவில்லை · Request not found");
   found.status = status;
   found.updated_at = new Date().toISOString();
   save(meId, state);
@@ -333,10 +333,10 @@ export function demoConversation(meId: string, peerId: string): DirectMessage[] 
 }
 
 const REPLIES = [
-  "ঠিক আছে, আমি দেখছি। · Got it, I'm on it.",
-  "ধন্যবাদ জানানোর জন্য! · Thanks for letting me know!",
-  "আমি এলাকার গ্রুপে জানিয়ে দিচ্ছি। · I'll share this with the area group.",
-  "চলুন কাল একসাথে রিপোর্ট করি। · Let's file the report together tomorrow.",
+  "சரி, நான் பார்த்துக்கொள்கிறேன். · Got it, I'm on it.",
+  "தெரிவித்ததற்கு நன்றி! · Thanks for letting me know!",
+  "பகுதி குழுவில் பகிர்கிறேன். · I'll share this with the area group.",
+  "நாளை ஒன்றாகப் புகாரளிப்போம். · Let's file the report together tomorrow.",
 ];
 
 export function demoSendMessage(meId: string, peerId: string, body: string): DirectMessage {

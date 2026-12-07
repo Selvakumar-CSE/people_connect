@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/rights")({
   head: () => ({
     meta: [
-      { title: "অধিকার ও আইন · Rights & Legal Help — Protidhwani" },
+      { title: "உரிமைகளும் சட்ட உதவியும் · Rights & Legal Help — Protidhwani" },
       { name: "description", content: "Ask legal questions, report rights violations and follow verified public cases on a civic timeline." },
-      { property: "og:title", content: "অধিকার ও আইন · Rights & Legal Help" },
+      { property: "og:title", content: "உரிமைகளும் சட்ட உதவியும் · Rights & Legal Help" },
       { property: "og:description", content: "Community legal help, verified resources and tracked rights cases." },
     ],
   }),
@@ -16,20 +16,20 @@ export const Route = createFileRoute("/rights")({
 });
 
 const timeline = [
-  { bn: "অভিযোগ দায়ের", en: "Complaint filed", t: "১২ মে", state: "done" },
-  { bn: "প্রমাণ যাচাই", en: "Evidence verified", t: "১৪ মে", state: "done" },
-  { bn: "আইনজীবী সংযুক্ত", en: "Legal aid assigned", t: "১৮ মে", state: "active" },
-  { bn: "শুনানির অপেক্ষা", en: "Awaiting hearing", t: "—", state: "pending" },
+  { bn: "புகார் அளிக்கப்பட்டது", en: "Complaint filed", t: "மே 12", state: "done" },
+  { bn: "ஆதாரம் சரிபார்க்கப்பட்டது", en: "Evidence verified", t: "மே 14", state: "done" },
+  { bn: "சட்ட உதவி நியமிக்கப்பட்டது", en: "Legal aid assigned", t: "மே 18", state: "active" },
+  { bn: "விசாரணைக்காகக் காத்திருக்கிறது", en: "Awaiting hearing", t: "—", state: "pending" },
 ];
 
 function Rights() {
   return (
-    <AppShell title={{ bn: "অধিকার ও আইন", en: "Rights & Legal Help" }}>
+    <AppShell title={{ bn: "உரிமைகளும் சட்ட உதவியும்", en: "Rights & Legal Help" }}>
       <div className="grid gap-3 sm:grid-cols-3">
         {[
-          { bn: "প্রশ্ন করুন", en: "Ask a question", icon: MessageSquarePlus },
-          { bn: "লঙ্ঘন জানান", en: "Report violation", icon: Scale },
-          { bn: "আইনি রিসোর্স", en: "Legal resources", icon: FileText },
+          { bn: "கேள்வி கேளுங்கள்", en: "Ask a question", icon: MessageSquarePlus },
+          { bn: "மீறலைப் புகாரளி", en: "Report violation", icon: Scale },
+          { bn: "சட்ட வளங்கள்", en: "Legal resources", icon: FileText },
         ].map((a) => (
           <button
             key={a.en}
@@ -47,7 +47,7 @@ function Rights() {
       </div>
 
       <section className="mt-5 rounded-[2rem] border border-border bg-card p-6 shadow-card">
-        <h2 lang="ta" className="text-base font-bold">চলমান মামলা · ওয়ার্ড ২২ উচ্ছেদ</h2>
+        <h2 lang="ta" className="text-base font-bold">நடைபெறும் வழக்கு · வார்டு 22 வெளியேற்றம்</h2>
         <p lang="en" className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
           Open case · Ward 22 eviction
         </p>
@@ -78,16 +78,16 @@ function Rights() {
 
       <section className="mt-5 space-y-3">
         {[
-          { bn: "গ্রেপ্তারের সময় আপনার অধিকার", en: "Your rights during arrest" },
-          { bn: "ভাড়াটিয়া উচ্ছেদ আইন ২০২৪", en: "Tenant eviction law 2024" },
-          { bn: "তথ্য অধিকার আবেদন কীভাবে করবেন", en: "How to file an RTI request" },
+          { bn: "கைது செய்யப்படும்போது உங்கள் உரிமைகள்", en: "Your rights during arrest" },
+          { bn: "குடியிருப்பாளர் வெளியேற்றச் சட்டம் 2024", en: "Tenant eviction law 2024" },
+          { bn: "தகவல் அறியும் உரிமை விண்ணப்பிப்பது எப்படி", en: "How to file an RTI request" },
         ].map((r) => (
           <article
             key={r.en}
             className="rounded-3xl border border-border bg-card p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift"
           >
             <span className="mb-2 inline-block rounded-full bg-verified-soft px-3 py-1 text-[10px] font-bold text-verified">
-              <span lang="ta">যাচাইকৃত রিসোর্স</span>
+              <span lang="ta">சரிபார்க்கப்பட்ட வளங்கள்</span>
             </span>
             <h3 lang="ta" className="text-base font-bold">{r.bn}</h3>
             <p lang="en" className="text-xs font-medium text-muted-foreground">{r.en}</p>

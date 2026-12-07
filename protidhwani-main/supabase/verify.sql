@@ -1,5 +1,5 @@
 -- ============================================================
--- Protidhwani — তথ্য যাচাই · Information verification
+-- Protidhwani — தகவல் சரிபார்ப்பு · Information verification
 -- Claims, their attached sources and an append-only status timeline.
 -- Run AFTER supabase/schema.sql in Supabase Dashboard → SQL Editor
 -- ============================================================
@@ -119,7 +119,7 @@ create or replace function public.log_claim_submitted()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   insert into public.claim_status_events (claim_id, status, note, actor_id, actor_label)
-  values (new.id, new.status, 'দাবি জমা হয়েছে · Claim received', new.user_id, 'Submitted by author');
+  values (new.id, new.status, 'கோரிக்கை பெறப்பட்டது · Claim received', new.user_id, 'Submitted by author');
   return new;
 end $$;
 

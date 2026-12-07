@@ -37,7 +37,7 @@ export const AREAS: AreaProperties[] = [
   {
     id: "mirpur-10",
     nameEn: "Mirpur 10",
-    nameBn: "মিরপুর ১০",
+    nameBn: "மிர்பூர் 10",
     level: "neighbourhood",
     safetyScore: 46,
     trend: "worsening",
@@ -57,7 +57,7 @@ export const AREAS: AreaProperties[] = [
   {
     id: "gulshan-2",
     nameEn: "Gulshan 2",
-    nameBn: "গুলশান ২",
+    nameBn: "குல்ஷன் 2",
     level: "neighbourhood",
     safetyScore: 86,
     trend: "improving",
@@ -76,7 +76,7 @@ export const AREAS: AreaProperties[] = [
   {
     id: "dhanmondi",
     nameEn: "Dhanmondi",
-    nameBn: "ধানমন্ডি",
+    nameBn: "தான்மொண்டி",
     level: "neighbourhood",
     safetyScore: 72,
     trend: "stable",
@@ -95,7 +95,7 @@ export const AREAS: AreaProperties[] = [
   {
     id: "motijheel",
     nameEn: "Motijheel",
-    nameBn: "মতিঝিল",
+    nameBn: "மதிஜீல்",
     level: "neighbourhood",
     safetyScore: 58,
     trend: "stable",
@@ -114,7 +114,7 @@ export const AREAS: AreaProperties[] = [
   {
     id: "uttara",
     nameEn: "Uttara Sector 7",
-    nameBn: "উত্তরা সেক্টর ৭",
+    nameBn: "உத்தரா செக்டர் 7",
     level: "neighbourhood",
     safetyScore: 81,
     trend: "improving",
@@ -133,7 +133,7 @@ export const AREAS: AreaProperties[] = [
   {
     id: "lalbagh",
     nameEn: "Lalbagh, Old Dhaka",
-    nameBn: "লালবাগ, পুরান ঢাকা",
+    nameBn: "லால்பாக், பழைய டாக்கா",
     level: "neighbourhood",
     safetyScore: 34,
     trend: "worsening",
@@ -153,7 +153,7 @@ export const AREAS: AreaProperties[] = [
   {
     id: "chattogram",
     nameEn: "Chattogram Division",
-    nameBn: "চট্টগ্রাম বিভাগ",
+    nameBn: "சிட்டகாங் மாகாணம்",
     level: "division",
     safetyScore: 63,
     trend: "stable",
@@ -172,7 +172,7 @@ export const AREAS: AreaProperties[] = [
   {
     id: "rajshahi",
     nameEn: "Rajshahi Division",
-    nameBn: "রাজশাহী বিভাগ",
+    nameBn: "ராஜ்ஷாஹி மாகாணம்",
     level: "division",
     safetyScore: 88,
     trend: "improving",
@@ -225,18 +225,18 @@ export const AREA_HEAT_GEOJSON: FeatureCollection<Point> = {
 
 
 export const SERVICES: ServicePoint[] = [
-  { id: "svc-1", type: "police", nameEn: "Mirpur Model Police Station", nameBn: "মিরপুর মডেল থানা", lng: 90.3671, lat: 23.8042 },
-  { id: "svc-2", type: "hospital", nameEn: "Delta Medical Centre", nameBn: "ডেল্টা মেডিকেল সেন্টার", lng: 90.3688, lat: 23.8098 },
-  { id: "svc-3", type: "womens_help_center", nameEn: "Women's Support Desk, Mirpur", nameBn: "নারী সহায়তা কেন্দ্র, মিরপুর", lng: 90.3629, lat: 23.8085 },
-  { id: "svc-4", type: "police", nameEn: "Gulshan Police Station", nameBn: "গুলশান থানা", lng: 90.4141, lat: 23.7908 },
-  { id: "svc-5", type: "hospital", nameEn: "United Hospital", nameBn: "ইউনাইটেড হাসপাতাল", lng: 90.4185, lat: 23.7952 },
-  { id: "svc-6", type: "shelter", nameEn: "Dhanmondi Community Shelter", nameBn: "ধানমন্ডি কমিউনিটি আশ্রয়কেন্দ্র", lng: 90.3729, lat: 23.7484 },
-  { id: "svc-7", type: "legal_aid", nameEn: "Citizen Legal Aid Desk", nameBn: "নাগরিক আইন সহায়তা ডেস্ক", lng: 90.3755, lat: 23.7442 },
-  { id: "svc-8", type: "blood_donation", nameEn: "Sandhani Blood Bank", nameBn: "সন্ধানী রক্তদান কেন্দ্র", lng: 90.4159, lat: 23.7318 },
-  { id: "svc-9", type: "ngo", nameEn: "Uttara Volunteer Hub", nameBn: "উত্তরা স্বেচ্ছাসেবক কেন্দ্র", lng: 90.3971, lat: 23.8774 },
-  { id: "svc-10", type: "hospital", nameEn: "Lalbagh General Hospital", nameBn: "লালবাগ জেনারেল হাসপাতাল", lng: 90.3894, lat: 23.7205 },
-  { id: "svc-11", type: "charging_station", nameEn: "Motijheel Charging Point", nameBn: "মতিঝিল চার্জিং পয়েন্ট", lng: 90.4188, lat: 23.7341 },
-  { id: "svc-12", type: "public_toilet", nameEn: "Gulshan Public Toilet", nameBn: "গুলশান পাবলিক টয়লেট", lng: 90.4123, lat: 23.7937 },
+  { id: "svc-1", type: "police", nameEn: "Mirpur Model Police Station", nameBn: "மிர்பூர் மாதிரி காவல் நிலையம்", lng: 90.3671, lat: 23.8042 },
+  { id: "svc-2", type: "hospital", nameEn: "Delta Medical Centre", nameBn: "டெல்டா மருத்துவ மையம்", lng: 90.3688, lat: 23.8098 },
+  { id: "svc-3", type: "womens_help_center", nameEn: "Women's Support Desk, Mirpur", nameBn: "பெண்கள் ஆதரவு மையம், மிர்பூர்", lng: 90.3629, lat: 23.8085 },
+  { id: "svc-4", type: "police", nameEn: "Gulshan Police Station", nameBn: "குல்ஷன் காவல் நிலையம்", lng: 90.4141, lat: 23.7908 },
+  { id: "svc-5", type: "hospital", nameEn: "United Hospital", nameBn: "யுனைடெட் மருத்துவமனை", lng: 90.4185, lat: 23.7952 },
+  { id: "svc-6", type: "shelter", nameEn: "Dhanmondi Community Shelter", nameBn: "தான்மொண்டி சமூகப் புகலிடம்", lng: 90.3729, lat: 23.7484 },
+  { id: "svc-7", type: "legal_aid", nameEn: "Citizen Legal Aid Desk", nameBn: "குடிமக்கள் சட்ட உதவி மையம்", lng: 90.3755, lat: 23.7442 },
+  { id: "svc-8", type: "blood_donation", nameEn: "Sandhani Blood Bank", nameBn: "சந்தானி ரத்த வங்கி", lng: 90.4159, lat: 23.7318 },
+  { id: "svc-9", type: "ngo", nameEn: "Uttara Volunteer Hub", nameBn: "உத்தரா தன்னார்வலர் மையம்", lng: 90.3971, lat: 23.8774 },
+  { id: "svc-10", type: "hospital", nameEn: "Lalbagh General Hospital", nameBn: "லால்பாக் பொது மருத்துவமனை", lng: 90.3894, lat: 23.7205 },
+  { id: "svc-11", type: "charging_station", nameEn: "Motijheel Charging Point", nameBn: "மதிஜீல் மின்னூட்ட மையம்", lng: 90.4188, lat: 23.7341 },
+  { id: "svc-12", type: "public_toilet", nameEn: "Gulshan Public Toilet", nameBn: "குல்ஷன் பொதுக் கழிப்பறை", lng: 90.4123, lat: 23.7937 },
 ];
 
 /** Incidents seeded per time window (cumulative, pre-computed — not derived at runtime). */
@@ -291,47 +291,47 @@ export const INCIDENTS_BY_WINDOW: Record<TimeWindow, Incident[]> = {
 };
 
 export const TIME_WINDOWS: { id: TimeWindow; bn: string; en: string }[] = [
-  { id: "24h", bn: "২৪ ঘণ্টা", en: "24h" },
-  { id: "week", bn: "সপ্তাহ", en: "Week" },
-  { id: "month", bn: "মাস", en: "Month" },
-  { id: "year", bn: "বছর", en: "Year" },
-  { id: "all", bn: "সব সময়", en: "All time" },
+  { id: "24h", bn: "24 மணி நேரம்", en: "24h" },
+  { id: "week", bn: "வாரம்", en: "Week" },
+  { id: "month", bn: "மாதம்", en: "Month" },
+  { id: "year", bn: "ஆண்டு", en: "Year" },
+  { id: "all", bn: "எல்லா நேரமும்", en: "All time" },
 ];
 
 export const SAFETY_LAYERS: SafetyLayerDef[] = [
-  { id: "community", bn: "কমিউনিটি নিরাপত্তা", en: "Community Safety", categories: [] },
-  { id: "crime", bn: "অপরাধ রিপোর্ট", en: "Crime Reports", categories: ["phone_snatching", "suspicious_activity", "political_unrest"] },
-  { id: "womens_safety", bn: "নারী নিরাপত্তা", en: "Women's Safety", categories: ["harassment", "missing_person"] },
-  { id: "road", bn: "সড়ক দুর্ঘটনা", en: "Road Accidents", categories: ["road_accident"] },
-  { id: "flood", bn: "বন্যা ঝুঁকি", en: "Flood Risk", categories: ["flood"] },
-  { id: "fire", bn: "অগ্নিকাণ্ড", en: "Fire", categories: ["fire"] },
-  { id: "infrastructure", bn: "অবকাঠামো", en: "Infrastructure", categories: ["infrastructure", "power_outage"] },
+  { id: "community", bn: "சமூகப் பாதுகாப்பு", en: "Community Safety", categories: [] },
+  { id: "crime", bn: "குற்ற அறிக்கைகள்", en: "Crime Reports", categories: ["phone_snatching", "suspicious_activity", "political_unrest"] },
+  { id: "womens_safety", bn: "பெண்கள் பாதுகாப்பு", en: "Women's Safety", categories: ["harassment", "missing_person"] },
+  { id: "road", bn: "சாலை விபத்துகள்", en: "Road Accidents", categories: ["road_accident"] },
+  { id: "flood", bn: "வெள்ள அபாயம்", en: "Flood Risk", categories: ["flood"] },
+  { id: "fire", bn: "தீ விபத்து", en: "Fire", categories: ["fire"] },
+  { id: "infrastructure", bn: "உள்கட்டமைப்பு", en: "Infrastructure", categories: ["infrastructure", "power_outage"] },
 ];
 
 export const CATEGORY_LABELS: Record<string, { bn: string; en: string }> = {
-  harassment: { bn: "হয়রানি", en: "Harassment" },
-  road_accident: { bn: "সড়ক দুর্ঘটনা", en: "Road accident" },
-  phone_snatching: { bn: "ছিনতাই", en: "Snatching" },
-  flood: { bn: "বন্যা", en: "Flood" },
-  fire: { bn: "অগ্নিকাণ্ড", en: "Fire" },
-  medical: { bn: "চিকিৎসা", en: "Medical" },
-  missing_person: { bn: "নিখোঁজ", en: "Missing person" },
-  infrastructure: { bn: "অবকাঠামো", en: "Infrastructure" },
-  power_outage: { bn: "বিদ্যুৎ বিভ্রাট", en: "Power outage" },
-  political_unrest: { bn: "রাজনৈতিক অস্থিরতা", en: "Unrest" },
-  suspicious_activity: { bn: "সন্দেহজনক তৎপরতা", en: "Suspicious activity" },
+  harassment: { bn: "துன்புறுத்தல்", en: "Harassment" },
+  road_accident: { bn: "சாலை விபத்து", en: "Road accident" },
+  phone_snatching: { bn: "வழிப்பறி", en: "Snatching" },
+  flood: { bn: "வெள்ளம்", en: "Flood" },
+  fire: { bn: "தீ விபத்து", en: "Fire" },
+  medical: { bn: "மருத்துவம்", en: "Medical" },
+  missing_person: { bn: "காணாமல் போனவர்", en: "Missing person" },
+  infrastructure: { bn: "உள்கட்டமைப்பு", en: "Infrastructure" },
+  power_outage: { bn: "மின்தடை", en: "Power outage" },
+  political_unrest: { bn: "அரசியல் அமைதியின்மை", en: "Unrest" },
+  suspicious_activity: { bn: "சந்தேகத்திற்கிடமான செயல்பாடு", en: "Suspicious activity" },
 };
 
 export const SERVICE_LABELS: Record<string, { bn: string; en: string }> = {
-  police: { bn: "থানা", en: "Police" },
-  hospital: { bn: "হাসপাতাল", en: "Hospital" },
-  shelter: { bn: "আশ্রয়কেন্দ্র", en: "Shelter" },
-  ngo: { bn: "এনজিও", en: "NGO" },
-  charging_station: { bn: "চার্জিং স্টেশন", en: "Charging" },
-  public_toilet: { bn: "পাবলিক টয়লেট", en: "Public toilet" },
-  blood_donation: { bn: "রক্তদান", en: "Blood donation" },
-  legal_aid: { bn: "আইনি সহায়তা", en: "Legal aid" },
-  womens_help_center: { bn: "নারী সহায়তা", en: "Women's help" },
+  police: { bn: "காவல் நிலையம்", en: "Police" },
+  hospital: { bn: "மருத்துவமனை", en: "Hospital" },
+  shelter: { bn: "புகலிடம்", en: "Shelter" },
+  ngo: { bn: "தன்னார்வ அமைப்பு", en: "NGO" },
+  charging_station: { bn: "மின்னூட்ட நிலையம்", en: "Charging" },
+  public_toilet: { bn: "பொதுக் கழிப்பறை", en: "Public toilet" },
+  blood_donation: { bn: "ரத்த தானம்", en: "Blood donation" },
+  legal_aid: { bn: "சட்ட உதவி", en: "Legal aid" },
+  womens_help_center: { bn: "பெண்கள் உதவி மையம்", en: "Women's help" },
 };
 
 /** Pre-seeded origin/destination pairs — stands in for a routing API. */
@@ -486,10 +486,10 @@ export const DEMO_ROUTES: DemoRouteSet[] = [
 ];
 
 export const INSIGHTS: InsightItem[] = [
-  { id: "in-1", bn: "এই মাসে নারীর নিরাপত্তা ১২% উন্নত হয়েছে", en: "Women's safety improved 12% this month", delta: "+১২%", tone: "positive" },
-  { id: "in-2", bn: "রাতের সড়কবাতি কভারেজ বেড়েছে ৮%", en: "Night street-lighting coverage up 8%", delta: "+৮%", tone: "positive" },
-  { id: "in-3", bn: "পুরান ঢাকায় অগ্নিঝুঁকি রিপোর্ট বেড়েছে", en: "Fire-risk reports rising in Old Dhaka", delta: "+১৯%", tone: "caution" },
-  { id: "in-4", bn: "যাচাইকৃত রিপোর্টের গড় সময় ৪১ মিনিট", en: "Average verification time is 41 minutes", delta: "৪১ মি", tone: "neutral" },
+  { id: "in-1", bn: "இந்த மாதம் பெண்களின் பாதுகாப்பு 12% மேம்பட்டுள்ளது", en: "Women's safety improved 12% this month", delta: "+12%", tone: "positive" },
+  { id: "in-2", bn: "இரவு தெருவிளக்குகளின் பரவல் 8% அதிகரித்துள்ளது", en: "Night street-lighting coverage up 8%", delta: "+8%", tone: "positive" },
+  { id: "in-3", bn: "பழைய டாக்காவில் தீ அபாய அறிக்கைகள் அதிகரிக்கின்றன", en: "Fire-risk reports rising in Old Dhaka", delta: "+19%", tone: "caution" },
+  { id: "in-4", bn: "சரிபார்க்க சராசரியாக 41 நிமிடங்கள் ஆகின்றன", en: "Average verification time is 41 minutes", delta: "41 நிமி", tone: "neutral" },
 ];
 
 /** Fallback used when Geolocation is unavailable or denied. */
@@ -501,46 +501,46 @@ export const DHAKA_FALLBACK: { lng: number; lat: number } = { lng: 90.4125, lat:
  */
 export const MICRO_AREAS: MicroArea[] = [
   // Mirpur 10
-  { id: "m-mirpur-1", areaId: "mirpur-10", nameBn: "মিরপুর ১০ গোলচত্বর", nameEn: "Mirpur 10 Roundabout", kind: "spot", safetyScore: 38, reportCount: 41, lng: 90.3688, lat: 23.8073 },
-  { id: "m-mirpur-2", areaId: "mirpur-10", nameBn: "শাহ আলী মার্কেট রোড", nameEn: "Shah Ali Market Road", kind: "street", safetyScore: 44, reportCount: 27, lng: 90.3611, lat: 23.8102 },
-  { id: "m-mirpur-3", areaId: "mirpur-10", nameBn: "সেনপাড়া পর্বতা", nameEn: "Senpara Parbata", kind: "para", safetyScore: 52, reportCount: 19, lng: 90.3721, lat: 23.8035 },
-  { id: "m-mirpur-4", areaId: "mirpur-10", nameBn: "কাজীপাড়া গলি", nameEn: "Kazipara Lane", kind: "street", safetyScore: 41, reportCount: 23, lng: 90.3702, lat: 23.7961 },
+  { id: "m-mirpur-1", areaId: "mirpur-10", nameBn: "மிர்பூர் 10 வட்டச் சந்திப்பு", nameEn: "Mirpur 10 Roundabout", kind: "spot", safetyScore: 38, reportCount: 41, lng: 90.3688, lat: 23.8073 },
+  { id: "m-mirpur-2", areaId: "mirpur-10", nameBn: "ஷா அலி மார்க்கெட் சாலை", nameEn: "Shah Ali Market Road", kind: "street", safetyScore: 44, reportCount: 27, lng: 90.3611, lat: 23.8102 },
+  { id: "m-mirpur-3", areaId: "mirpur-10", nameBn: "சென்பாரா பர்பதா", nameEn: "Senpara Parbata", kind: "para", safetyScore: 52, reportCount: 19, lng: 90.3721, lat: 23.8035 },
+  { id: "m-mirpur-4", areaId: "mirpur-10", nameBn: "காஜிபாரா சந்துச் சாலை", nameEn: "Kazipara Lane", kind: "street", safetyScore: 41, reportCount: 23, lng: 90.3702, lat: 23.7961 },
 
   // Gulshan 2
-  { id: "m-gulshan-1", areaId: "gulshan-2", nameBn: "গুলশান ২ চত্বর", nameEn: "Gulshan 2 Circle", kind: "spot", safetyScore: 88, reportCount: 9, lng: 90.4151, lat: 23.7936 },
-  { id: "m-gulshan-2", areaId: "gulshan-2", nameBn: "রোড ১১, গুলশান", nameEn: "Road 11, Gulshan", kind: "street", safetyScore: 84, reportCount: 12, lng: 90.4106, lat: 23.7891 },
-  { id: "m-gulshan-3", areaId: "gulshan-2", nameBn: "নিকেতন আবাসিক", nameEn: "Niketan Residential", kind: "para", safetyScore: 79, reportCount: 14, lng: 90.4189, lat: 23.7842 },
+  { id: "m-gulshan-1", areaId: "gulshan-2", nameBn: "குல்ஷன் 2 வட்டம்", nameEn: "Gulshan 2 Circle", kind: "spot", safetyScore: 88, reportCount: 9, lng: 90.4151, lat: 23.7936 },
+  { id: "m-gulshan-2", areaId: "gulshan-2", nameBn: "சாலை 11, குல்ஷன்", nameEn: "Road 11, Gulshan", kind: "street", safetyScore: 84, reportCount: 12, lng: 90.4106, lat: 23.7891 },
+  { id: "m-gulshan-3", areaId: "gulshan-2", nameBn: "நிகேதன் குடியிருப்பு", nameEn: "Niketan Residential", kind: "para", safetyScore: 79, reportCount: 14, lng: 90.4189, lat: 23.7842 },
 
   // Dhanmondi
-  { id: "m-dhanmondi-1", areaId: "dhanmondi", nameBn: "সাত মসজিদ রোড", nameEn: "Satmasjid Road", kind: "street", safetyScore: 68, reportCount: 26, lng: 90.3702, lat: 23.7488 },
-  { id: "m-dhanmondi-2", areaId: "dhanmondi", nameBn: "ধানমন্ডি ২৭ নম্বর", nameEn: "Dhanmondi 27", kind: "spot", safetyScore: 61, reportCount: 31, lng: 90.3766, lat: 23.7541 },
-  { id: "m-dhanmondi-3", areaId: "dhanmondi", nameBn: "রায়েরবাজার", nameEn: "Rayer Bazar", kind: "para", safetyScore: 54, reportCount: 22, lng: 90.3629, lat: 23.7452 },
+  { id: "m-dhanmondi-1", areaId: "dhanmondi", nameBn: "சாத் மசூதி சாலை", nameEn: "Satmasjid Road", kind: "street", safetyScore: 68, reportCount: 26, lng: 90.3702, lat: 23.7488 },
+  { id: "m-dhanmondi-2", areaId: "dhanmondi", nameBn: "தான்மொண்டி 27", nameEn: "Dhanmondi 27", kind: "spot", safetyScore: 61, reportCount: 31, lng: 90.3766, lat: 23.7541 },
+  { id: "m-dhanmondi-3", areaId: "dhanmondi", nameBn: "ராயர் பஜார்", nameEn: "Rayer Bazar", kind: "para", safetyScore: 54, reportCount: 22, lng: 90.3629, lat: 23.7452 },
 
   // Motijheel
-  { id: "m-motijheel-1", areaId: "motijheel", nameBn: "শাপলা চত্বর", nameEn: "Shapla Chattar", kind: "spot", safetyScore: 49, reportCount: 38, lng: 90.4189, lat: 23.7331 },
-  { id: "m-motijheel-2", areaId: "motijheel", nameBn: "দিলকুশা বাণিজ্যিক এলাকা", nameEn: "Dilkusha Commercial Area", kind: "para", safetyScore: 57, reportCount: 21, lng: 90.4152, lat: 23.7288 },
-  { id: "m-motijheel-3", areaId: "motijheel", nameBn: "টয়েনবি সার্কুলার রোড", nameEn: "Toynbee Circular Road", kind: "street", safetyScore: 62, reportCount: 16, lng: 90.4211, lat: 23.7362 },
+  { id: "m-motijheel-1", areaId: "motijheel", nameBn: "ஷாப்லா வட்டம்", nameEn: "Shapla Chattar", kind: "spot", safetyScore: 49, reportCount: 38, lng: 90.4189, lat: 23.7331 },
+  { id: "m-motijheel-2", areaId: "motijheel", nameBn: "தில்குஷா வணிகப் பகுதி", nameEn: "Dilkusha Commercial Area", kind: "para", safetyScore: 57, reportCount: 21, lng: 90.4152, lat: 23.7288 },
+  { id: "m-motijheel-3", areaId: "motijheel", nameBn: "டாயன்பி சுற்றுச்சாலை", nameEn: "Toynbee Circular Road", kind: "street", safetyScore: 62, reportCount: 16, lng: 90.4211, lat: 23.7362 },
 
   // Uttara
-  { id: "m-uttara-1", areaId: "uttara", nameBn: "রাজলক্ষ্মী মোড়", nameEn: "Rajlakkhi Crossing", kind: "spot", safetyScore: 74, reportCount: 18, lng: 90.4004, lat: 23.8721 },
-  { id: "m-uttara-2", areaId: "uttara", nameBn: "সোনারগাঁও জনপথ", nameEn: "Sonargaon Janapath", kind: "street", safetyScore: 82, reportCount: 11, lng: 90.3948, lat: 23.8789 },
+  { id: "m-uttara-1", areaId: "uttara", nameBn: "ராஜலட்சுமி சந்திப்பு", nameEn: "Rajlakkhi Crossing", kind: "spot", safetyScore: 74, reportCount: 18, lng: 90.4004, lat: 23.8721 },
+  { id: "m-uttara-2", areaId: "uttara", nameBn: "சோனார்கான் ஜனபத்", nameEn: "Sonargaon Janapath", kind: "street", safetyScore: 82, reportCount: 11, lng: 90.3948, lat: 23.8789 },
 
   // Lalbagh
-  { id: "m-lalbagh-1", areaId: "lalbagh", nameBn: "লালবাগ কেল্লা এলাকা", nameEn: "Lalbagh Fort Area", kind: "spot", safetyScore: 36, reportCount: 44, lng: 90.3881, lat: 23.7192 },
-  { id: "m-lalbagh-2", areaId: "lalbagh", nameBn: "চকবাজার গলি", nameEn: "Chawkbazar Lane", kind: "street", safetyScore: 29, reportCount: 57, lng: 90.3934, lat: 23.7168 },
-  { id: "m-lalbagh-3", areaId: "lalbagh", nameBn: "আজিমপুর ছাপরা মসজিদ", nameEn: "Azimpur Chapra Mosque", kind: "para", safetyScore: 43, reportCount: 25, lng: 90.3838, lat: 23.7258 },
+  { id: "m-lalbagh-1", areaId: "lalbagh", nameBn: "லால்பாக் கோட்டை பகுதி", nameEn: "Lalbagh Fort Area", kind: "spot", safetyScore: 36, reportCount: 44, lng: 90.3881, lat: 23.7192 },
+  { id: "m-lalbagh-2", areaId: "lalbagh", nameBn: "சௌக் பஜார் சந்து", nameEn: "Chawkbazar Lane", kind: "street", safetyScore: 29, reportCount: 57, lng: 90.3934, lat: 23.7168 },
+  { id: "m-lalbagh-3", areaId: "lalbagh", nameBn: "ஆஜிம்பூர் சாப்ரா மசூதி", nameEn: "Azimpur Chapra Mosque", kind: "para", safetyScore: 43, reportCount: 25, lng: 90.3838, lat: 23.7258 },
 
   // Divisions — coarse anchors so the overlay covers the whole country.
-  { id: "m-ctg-1", areaId: "chattogram", nameBn: "আগ্রাবাদ", nameEn: "Agrabad", kind: "para", safetyScore: 59, reportCount: 34, lng: 91.8121, lat: 22.3269 },
-  { id: "m-ctg-2", areaId: "chattogram", nameBn: "জিইসি মোড়", nameEn: "GEC Circle", kind: "spot", safetyScore: 64, reportCount: 28, lng: 91.8211, lat: 22.3591 },
-  { id: "m-raj-1", areaId: "rajshahi", nameBn: "সাহেব বাজার", nameEn: "Shaheb Bazar", kind: "spot", safetyScore: 83, reportCount: 15, lng: 88.6011, lat: 24.3688 },
-  { id: "m-raj-2", areaId: "rajshahi", nameBn: "কাজলা গেট", nameEn: "Kazla Gate", kind: "street", safetyScore: 87, reportCount: 8, lng: 88.6382, lat: 24.3652 },
+  { id: "m-ctg-1", areaId: "chattogram", nameBn: "அக்ராபாத்", nameEn: "Agrabad", kind: "para", safetyScore: 59, reportCount: 34, lng: 91.8121, lat: 22.3269 },
+  { id: "m-ctg-2", areaId: "chattogram", nameBn: "ஜிஇசி சந்திப்பு", nameEn: "GEC Circle", kind: "spot", safetyScore: 64, reportCount: 28, lng: 91.8211, lat: 22.3591 },
+  { id: "m-raj-1", areaId: "rajshahi", nameBn: "சாஹெப் பஜார்", nameEn: "Shaheb Bazar", kind: "spot", safetyScore: 83, reportCount: 15, lng: 88.6011, lat: 24.3688 },
+  { id: "m-raj-2", areaId: "rajshahi", nameBn: "காஜ்லா நுழைவாயில்", nameEn: "Kazla Gate", kind: "street", safetyScore: 87, reportCount: 8, lng: 88.6382, lat: 24.3652 },
 ];
 
 export const MICRO_AREA_KIND_LABELS: Record<MicroArea["kind"], { bn: string; en: string }> = {
-  street: { bn: "সড়ক", en: "Street" },
-  para: { bn: "পাড়া", en: "Para" },
-  spot: { bn: "মোড়", en: "Spot" },
+  street: { bn: "சாலை", en: "Street" },
+  para: { bn: "குடியிருப்புப் பகுதி", en: "Para" },
+  spot: { bn: "சந்திப்பு", en: "Spot" },
 };
 
 /**

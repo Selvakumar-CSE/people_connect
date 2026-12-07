@@ -21,9 +21,9 @@ export interface AreaInfoSheetProps {
 }
 
 const TREND = {
-  improving: { Icon: ArrowUpRight, bn: "উন্নতি হচ্ছে", en: "Improving", cls: "text-verified" },
-  stable: { Icon: ArrowRight, bn: "স্থিতিশীল", en: "Stable", cls: "text-muted-foreground" },
-  worsening: { Icon: ArrowDownRight, bn: "অবনতি হচ্ছে", en: "Worsening", cls: "text-emergency" },
+  improving: { Icon: ArrowUpRight, bn: "மேம்பட்டு வருகிறது", en: "Improving", cls: "text-verified" },
+  stable: { Icon: ArrowRight, bn: "நிலையாக உள்ளது", en: "Stable", cls: "text-muted-foreground" },
+  worsening: { Icon: ArrowDownRight, bn: "மோசமடைந்து வருகிறது", en: "Worsening", cls: "text-emergency" },
 } as const;
 
 function StatChip({
@@ -88,7 +88,7 @@ export function AreaInfoSheet({ area, open, onOpenChange, onDirections }: AreaIn
           <SheetDescription asChild>
             <p className="pr-8">
               <span lang="ta" className="block text-[13px] leading-snug text-muted-foreground">
-                এলাকার নিরাপত্তা স্কোর, ঘটনা ও সেবা কেন্দ্রের তথ্য
+                பகுதியின் பாதுகாப்பு மதிப்பெண், சம்பவங்கள் மற்றும் சேவை மையங்கள் பற்றிய தகவல்
               </span>
             </p>
           </SheetDescription>
@@ -125,15 +125,15 @@ export function AreaInfoSheet({ area, open, onOpenChange, onDirections }: AreaIn
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <StatChip Icon={ShieldCheck} bn="থানা" en="Police" value={area.policeCount} />
-            <StatChip Icon={HeartPulse} bn="হাসপাতাল" en="Hospital" value={area.hospitalCount} />
-            <StatChip Icon={Building2} bn="আশ্রয়" en="Shelter" value={area.shelterCount} />
-            <StatChip Icon={Users} bn="স্বেচ্ছাসেবক" en="Volunteers" value={area.volunteerCount} />
+            <StatChip Icon={ShieldCheck} bn="காவல் நிலையம்" en="Police" value={area.policeCount} />
+            <StatChip Icon={HeartPulse} bn="மருத்துவமனை" en="Hospital" value={area.hospitalCount} />
+            <StatChip Icon={Building2} bn="புகலிடம்" en="Shelter" value={area.shelterCount} />
+            <StatChip Icon={Users} bn="தன்னார்வலர்கள்" en="Volunteers" value={area.volunteerCount} />
           </div>
 
           <section className="shrink-0">
             <h3 lang="ta" className="text-[15px] font-bold">
-              শীর্ষ রিপোর্ট ধরন
+              முதன்மையான புகார் வகைகள்
             </h3>
             <p lang="en" className="text-xs text-muted-foreground">
               Top report categories
@@ -170,7 +170,7 @@ export function AreaInfoSheet({ area, open, onOpenChange, onDirections }: AreaIn
 
           <p className="rounded-2xl bg-brand-soft px-4 py-3">
             <span lang="ta" className="block text-[13px] font-semibold text-primary">
-              {toBnNumber(area.verifiedReports)}টি যাচাইকৃত রিপোর্ট এই এলাকায়
+              இந்தப் பகுதியில் {toBnNumber(area.verifiedReports)} சரிபார்க்கப்பட்ட புகார்கள்
             </span>
             <span lang="en" className="block text-xs text-primary/70">
               {area.verifiedReports} verified community reports
@@ -182,7 +182,7 @@ export function AreaInfoSheet({ area, open, onOpenChange, onDirections }: AreaIn
             className="mt-auto min-h-12 w-full shrink-0 rounded-2xl bg-primary px-4 py-3 text-primary-foreground transition-transform active:scale-[0.98]"
           >
             <span lang="ta" className="block text-[15px] font-bold">
-              নিরাপদ পথ দেখুন
+              பாதுகாப்பான வழியைப் பார்
             </span>
             <span lang="en" className="block text-xs opacity-80">
               Compare safer routes

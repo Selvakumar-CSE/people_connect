@@ -127,7 +127,7 @@ export function SideNav() {
         lang="en"
         className="mt-5 px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
       >
-        Civic tools · নাগরিক সেবা
+        Civic tools · குடிமக்கள் சேவைகள்
       </p>
       {TOOLS_NAV.map(renderItem)}
 
@@ -140,7 +140,7 @@ export function SideNav() {
             <LogOut className="size-4 shrink-0" />
             <span>
               <span lang="ta" className="block text-sm font-semibold">
-                সাইন আউট
+                வெளியேறு
               </span>
               <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">
                 Sign out
@@ -155,7 +155,7 @@ export function SideNav() {
             <LogIn className="size-4 shrink-0" />
             <span>
               <span lang="ta" className="block text-sm font-semibold">
-                সাইন ইন
+                உள்நுழை
               </span>
               <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">
                 Sign in

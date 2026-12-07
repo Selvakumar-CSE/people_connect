@@ -1,6 +1,6 @@
 -- ============================================================
 -- Protidhwani — Social graph + direct messages
--- বন্ধুত্ব ও বার্তা · Friendships and messaging
+-- நட்பும் செய்திகளும் · Friendships and messaging
 -- Run AFTER supabase/schema.sql in Supabase Dashboard → SQL Editor
 -- ============================================================
 

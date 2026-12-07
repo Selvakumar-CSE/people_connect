@@ -13,10 +13,10 @@ interface Props {
 }
 
 const STATUS: Record<SosAlert["status"], { bn: string; en: string; cls: string }> = {
-  active: { bn: "সক্রিয়", en: "Active", cls: "bg-emergency text-emergency-foreground" },
-  responding: { bn: "সাড়া চলছে", en: "Responding", cls: "bg-warning-soft text-warning" },
-  resolved: { bn: "সমাধান হয়েছে", en: "Resolved", cls: "bg-brand-soft text-primary" },
-  cancelled: { bn: "বাতিল", en: "Cancelled", cls: "bg-surface text-muted-foreground" },
+  active: { bn: "செயலில்", en: "Active", cls: "bg-emergency text-emergency-foreground" },
+  responding: { bn: "உதவி வருகிறது", en: "Responding", cls: "bg-warning-soft text-warning" },
+  resolved: { bn: "தீர்க்கப்பட்டது", en: "Resolved", cls: "bg-brand-soft text-primary" },
+  cancelled: { bn: "ரத்து செய்யப்பட்டது", en: "Cancelled", cls: "bg-surface text-muted-foreground" },
 };
 
 /** One community alert in the live emergency feed. */
@@ -57,7 +57,7 @@ export function AlertCard({ alert, isMine, onRespond, onTrack, onResolve }: Prop
             )}
           </p>
           <p lang="ta" className="mt-1 text-[13px] leading-relaxed text-foreground">
-            {alert.message || "জরুরি সহায়তা প্রয়োজন · Help needed"}
+            {alert.message || "அவசர உதவி தேவை · Help needed"}
           </p>
           {alert.kind === "blood" && (
             <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
@@ -65,7 +65,7 @@ export function AlertCard({ alert, isMine, onRespond, onTrack, onResolve }: Prop
                 {alert.blood_group}
               </span>
               <span lang="ta" className="font-semibold">
-                {toBnNumber(alert.units_needed ?? 1)} ব্যাগ
+                {toBnNumber(alert.units_needed ?? 1)} அலகுகள்
               </span>
               <span lang="ta" className="truncate text-muted-foreground">{alert.hospital}</span>
             </p>
@@ -78,7 +78,7 @@ export function AlertCard({ alert, isMine, onRespond, onTrack, onResolve }: Prop
             <span lang="ta">{when.bn}</span>
             <span className="inline-flex items-center gap-1">
               <Users className="size-3" />
-              <span lang="ta">{toBnNumber(alert.responders)} জন সাড়া দিয়েছে</span>
+              <span lang="ta">{toBnNumber(alert.responders)} பேர் உதவ முன்வந்துள்ளனர்</span>
             </span>
           </p>
           {alert.author && (
@@ -95,7 +95,7 @@ export function AlertCard({ alert, isMine, onRespond, onTrack, onResolve }: Prop
               className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-2 text-[11px] font-bold active:scale-95"
             >
               <Navigation className="size-3.5" />
-              <span lang="ta">লাইভ ট্র্যাক</span>
+              <span lang="ta">நேரலை கண்காணிப்பு</span>
               <span lang="en" className="text-muted-foreground">Track</span>
             </button>
             {!isMine && alert.status !== "resolved" && (
@@ -104,7 +104,7 @@ export function AlertCard({ alert, isMine, onRespond, onTrack, onResolve }: Prop
                 onClick={() => onRespond(alert)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-2 text-[11px] font-bold text-primary-foreground active:scale-95"
               >
-                <span lang="ta">আমি সাড়া দিচ্ছি</span>
+                <span lang="ta">நான் உதவ வருகிறேன்</span>
                 <span lang="en" className="opacity-80">I'm responding</span>
               </button>
             )}
@@ -114,7 +114,7 @@ export function AlertCard({ alert, isMine, onRespond, onTrack, onResolve }: Prop
                 onClick={() => onResolve(alert)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-2 text-[11px] font-bold text-primary active:scale-95"
               >
-                <span lang="ta">নিরাপদ আছি</span>
+                <span lang="ta">நான் பாதுகாப்பாக இருக்கிறேன்</span>
                 <span lang="en" className="opacity-70">Mark safe</span>
               </button>
             )}

@@ -72,7 +72,7 @@ export function DemoNotice() {
   return (
     <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
       <p lang="ta" className="font-semibold">
-        নমুনা প্রতিবেশী দেখানো হচ্ছে
+        மாதிரி அண்டைவாசிகள் காட்டப்படுகின்றனர்
       </p>
       <p lang="en" className="mt-1 text-xs text-muted-foreground">
         Live accounts are active. Some of your connections are sample neighbours kept on this

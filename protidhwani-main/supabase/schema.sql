@@ -1,5 +1,5 @@
 -- ============================================================
--- Protidhwani (প্রতিধ্বনি) — Supabase schema, grants, RLS, storage
+-- Protidhwani — Supabase schema, grants, RLS, storage
 -- Run in Supabase Dashboard → SQL Editor
 -- ============================================================
 
@@ -41,8 +41,12 @@ create policy "users delete own profile" on public.profiles for delete to authen
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, full_name)
-  values (new.id, new.raw_user_meta_data ->> 'full_name')
+  insert into public.profiles (id, full_name, username)
+  values (
+    new.id,
+    new.raw_user_meta_data ->> 'full_name',
+    new.raw_user_meta_data ->> 'username'
+  )
   on conflict (id) do nothing;
   return new;
 end $$;
@@ -68,13 +72,15 @@ drop policy if exists "categories readable by everyone" on public.categories;
 create policy "categories readable by everyone" on public.categories for select using (true);
 
 insert into public.categories (slug, name_bn, name_en, icon) values
-  ('road',        'রাস্তা ও অবকাঠামো', 'Roads & Infrastructure', 'road'),
-  ('waste',       'বর্জ্য ব্যবস্থাপনা', 'Waste Management',       'trash'),
-  ('water',       'পানি ও পয়ঃনিষ্কাশন', 'Water & Sanitation',     'droplet'),
-  ('electricity', 'বিদ্যুৎ',            'Electricity',            'zap'),
-  ('safety',      'নিরাপত্তা',          'Public Safety',          'shield'),
-  ('corruption',  'দুর্নীতি',           'Corruption',             'gavel')
-on conflict (slug) do nothing;
+  ('road',        'சாலைகள் மற்றும் உள்கட்டமைப்பு', 'Roads & Infrastructure', 'road'),
+  ('waste',       'கழிவு மேலாண்மை', 'Waste Management',       'trash'),
+  ('water',       'நீர் மற்றும் கழிவுநீர்', 'Water & Sanitation',     'droplet'),
+  ('electricity', 'மின்சாரம்',            'Electricity',            'zap'),
+  ('safety',      'பொது பாதுகாப்பு',          'Public Safety',          'shield'),
+  ('corruption',  'ஊழல்',           'Corruption',             'gavel')
+on conflict (slug) do update
+set name_bn = excluded.name_bn,
+   name_en = excluded.name_en;
 
 -- ---------- complaints ----------
 create table if not exists public.complaints (

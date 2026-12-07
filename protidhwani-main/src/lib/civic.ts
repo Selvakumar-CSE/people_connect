@@ -40,14 +40,14 @@ export const kindMeta: Record<
   PostKind,
   { bn: string; en: string; tone: "brand" | "emergency" | "verified" | "warning" }
 > = {
-  report: { bn: "অভিযোগ", en: "Report", tone: "brand" },
-  emergency: { bn: "জরুরি", en: "Emergency", tone: "emergency" },
-  verified: { bn: "যাচাইকৃত তথ্য", en: "Verified Info", tone: "verified" },
-  discussion: { bn: "আলোচনা", en: "Discussion", tone: "brand" },
-  rights: { bn: "অধিকার", en: "Rights", tone: "verified" },
-  missing: { bn: "নিখোঁজ", en: "Missing Person", tone: "warning" },
-  poll: { bn: "জনমত", en: "Poll", tone: "brand" },
-  event: { bn: "কর্মসূচি", en: "Event", tone: "warning" },
+  report: { bn: "புகார்", en: "Report", tone: "brand" },
+  emergency: { bn: "அவசரம்", en: "Emergency", tone: "emergency" },
+  verified: { bn: "சரிபார்க்கப்பட்ட தகவல்", en: "Verified Info", tone: "verified" },
+  discussion: { bn: "கலந்துரையாடல்", en: "Discussion", tone: "brand" },
+  rights: { bn: "உரிமைகள்", en: "Rights", tone: "verified" },
+  missing: { bn: "காணாமல் போனவர்", en: "Missing Person", tone: "warning" },
+  poll: { bn: "கருத்துக்கணிப்பு", en: "Poll", tone: "brand" },
+  event: { bn: "நிகழ்வு", en: "Event", tone: "warning" },
 };
 
 export const posts: Post[] = [
@@ -55,19 +55,19 @@ export const posts: Post[] = [
     id: "1",
     images: [gasLeakImage, roadImage, streetlightImage],
     kind: "emergency",
-    author: { id: "demo-rumana", bn: "রুমানা হক", en: "Rumana Haque", initials: "রু", verified: true },
+    author: { id: "demo-rumana", bn: "ருமானா ஹக்", en: "Rumana Haque", initials: "ரு", verified: true },
     location: { bn: "அயனாவரம், சென்னை", en: "Ayanavaram, Chennai" },
-    time: { bn: "৪ মিনিট আগে", en: "4 minutes ago" },
+    time: { bn: "4 நிமிடங்களுக்கு முன்பு", en: "4 minutes ago" },
     title: {
-      bn: "গ্যাস লিক থেকে আগুনের ঝুঁকি",
+      bn: "எரிவாயு கசிவால் தீ விபத்து அபாயம்",
       en: "Fire risk from gas leak on main road",
     },
     body: {
-      bn: "মূল সড়কের পাশে গ্যাস লাইনে লিক ধরা পড়েছে। ফায়ার সার্ভিসকে জানানো হয়েছে, এলাকা এড়িয়ে চলুন।",
+      bn: "முக்கிய சாலையோர எரிவாயுக் குழாயில் கசிவு கண்டறியப்பட்டுள்ளது. தீயணைப்புத் துறைக்குத் தெரிவிக்கப்பட்டுள்ளது; அந்தப் பகுதியைத் தவிர்க்கவும்.",
       en: "A gas line leak has been detected beside the main road. Fire service notified — please avoid the area.",
     },
     tags: [
-      { bn: "অগ্নিঝুঁকি", en: "Fire risk" },
+      { bn: "தீ அபாயம்", en: "Fire risk" },
       { bn: "அயனாவரம்", en: "Ayanavaram" },
     ],
     support: 412,
@@ -80,20 +80,20 @@ export const posts: Post[] = [
     id: "2",
     images: [trafficImage],
     kind: "verified",
-    author: { id: "demo-traffic-unit", bn: "সিটি ট্রাফিক ইউনিট", en: "City Traffic Unit", initials: "সি", verified: true },
+    author: { id: "demo-traffic-unit", bn: "நகரப் போக்குவரத்துப் பிரிவு", en: "City Traffic Unit", initials: "ந", verified: true },
     location: { bn: "காந்திபுரம், கோயம்புத்தூர்", en: "Gandhipuram, Coimbatore" },
-    time: { bn: "২৫ মিনিট আগে", en: "25 minutes ago" },
+    time: { bn: "25 நிமிடங்களுக்கு முன்பு", en: "25 minutes ago" },
     title: {
-      bn: "বিকল্প রুট চালু হয়েছে",
+      bn: "மாற்றுப் பாதை திறக்கப்பட்டுள்ளது",
       en: "Alternate route opened for evening commute",
     },
     body: {
-      bn: "মেরামত কাজের কারণে দুইটি লেন বন্ধ থাকবে আজ রাত ১০টা পর্যন্ত। বিকল্প রুট মানচিত্রে যুক্ত করা হয়েছে।",
+      bn: "பழுதுபார்க்கும் பணிகளால் இன்று இரவு 10 மணி வரை இரண்டு வழித்தடங்கள் மூடப்பட்டிருக்கும். மாற்றுப் பாதை வரைபடத்தில் சேர்க்கப்பட்டுள்ளது.",
       en: "Two lanes stay closed until 10 PM for repairs. The alternate route is now marked on the safety map.",
     },
     tags: [
-      { bn: "ট্রাফিক", en: "Traffic" },
-      { bn: "যাচাইকৃত", en: "Verified" },
+      { bn: "போக்குவரத்து", en: "Traffic" },
+      { bn: "சரிபார்க்கப்பட்டது", en: "Verified" },
     ],
     support: 1284,
     comments: 96,
@@ -104,17 +104,17 @@ export const posts: Post[] = [
     id: "3",
     images: [missingImage, waterloggingImage],
     kind: "missing",
-    author: { id: "demo-afsana", bn: "আফসানা মিম", en: "Afsana Mim", initials: "আ", verified: false },
+    author: { id: "demo-afsana", bn: "அஃப்சானா மீம்", en: "Afsana Mim", initials: "அ", verified: false },
     location: { bn: "மதுரை", en: "Madurai" },
-    time: { bn: "১ ঘন্টা আগে", en: "1 hour ago" },
-    title: { bn: "নিখোঁজ: তানভীর, বয়স ১২", en: "Missing: Tanvir, age 12" },
+    time: { bn: "1 மணி நேரத்திற்கு முன்பு", en: "1 hour ago" },
+    title: { bn: "காணவில்லை: தன்வீர், வயது 12", en: "Missing: Tanvir, age 12" },
     body: {
-      bn: "গতকাল বিকেল থেকে নিখোঁজ। পরনে নীল স্কুল ইউনিফর্ম। তথ্য থাকলে অনুগ্রহ করে জানান।",
+      bn: "நேற்று மாலை முதல் காணவில்லை. நீல நிறப் பள்ளிச் சீருடை அணிந்திருந்தார். தகவல் தெரிந்தால் தெரிவிக்கவும்.",
       en: "Missing since yesterday afternoon, wearing a blue school uniform. Please share any information.",
     },
     tags: [
-      { bn: "নিখোঁজ", en: "Missing" },
-      { bn: "শিশু", en: "Child" },
+      { bn: "காணவில்லை", en: "Missing" },
+      { bn: "குழந்தை", en: "Child" },
     ],
     support: 3120,
     comments: 214,
@@ -126,20 +126,20 @@ export const posts: Post[] = [
     id: "4",
     images: [legalImage],
     kind: "rights",
-    author: { id: "demo-legal-aid", bn: "নাগরিক আইন সহায়তা", en: "Citizen Legal Aid", initials: "না", verified: true },
+    author: { id: "demo-legal-aid", bn: "குடிமக்கள் சட்ட உதவி", en: "Citizen Legal Aid", initials: "கு", verified: true },
     location: { bn: "திருச்சிராப்பள்ளி", en: "Tiruchirappalli" },
-    time: { bn: "৩ ঘন্টা আগে", en: "3 hours ago" },
+    time: { bn: "3 மணி நேரத்திற்கு முன்பு", en: "3 hours ago" },
     title: {
-      bn: "শ্রমিকের বকেয়া মজুরি আদায়ের উপায়",
+      bn: "தொழிலாளர்களுக்கான நிலுவை ஊதியத்தைப் பெறும் வழிகள்",
       en: "How to recover unpaid wages legally",
     },
     body: {
-      bn: "শ্রম আদালতে অভিযোগ দায়েরের ধাপগুলো এবং প্রয়োজনীয় কাগজপত্রের যাচাইকৃত তালিকা।",
+      bn: "தொழிலாளர் நீதிமன்றத்தில் புகார் அளிப்பதற்கான படிகளும் தேவையான ஆவணங்களின் சரிபார்க்கப்பட்ட பட்டியலும்.",
       en: "Verified checklist of documents and the step-by-step process for filing at the labour court.",
     },
     tags: [
-      { bn: "শ্রম অধিকার", en: "Labour rights" },
-      { bn: "আইন", en: "Legal" },
+      { bn: "தொழிலாளர் உரிமைகள்", en: "Labour rights" },
+      { bn: "சட்டம்", en: "Legal" },
     ],
     support: 878,
     comments: 41,
@@ -149,20 +149,20 @@ export const posts: Post[] = [
     id: "5",
     images: [pollImage, reliefImage, waterloggingImage, roadImage, streetlightImage],
     kind: "poll",
-    author: { id: "demo-ward19", bn: "ওয়ার্ড ১৯ কমিউনিটি", en: "Ward 19 Community", initials: "ও", verified: false },
+    author: { id: "demo-ward19", bn: "வார்டு 19 சமூகம்", en: "Ward 19 Community", initials: "வா", verified: false },
     location: { bn: "சேலம்", en: "Salem" },
-    time: { bn: "৫ ঘন্টা আগে", en: "5 hours ago" },
+    time: { bn: "5 மணி நேரத்திற்கு முன்பு", en: "5 hours ago" },
     title: {
-      bn: "আপনার এলাকার সবচেয়ে বড় সমস্যা কী?",
+      bn: "உங்கள் பகுதியில் உள்ள மிகப்பெரிய பிரச்சினை எது?",
       en: "What is the biggest problem in your area?",
     },
     body: {
-      bn: "জলাবদ্ধতা · সড়কবাতি · বর্জ্য ব্যবস্থাপনা · নিরাপত্তা — মতামত দিন, ফল সিটি কর্পোরেশনে পাঠানো হবে।",
+      bn: "நீர்த்தேக்கம் · தெருவிளக்குகள் · கழிவு மேலாண்மை · பாதுகாப்பு — உங்கள் கருத்தைப் பகிருங்கள்; முடிவுகள் நகராட்சிக்கு அனுப்பப்படும்.",
       en: "Waterlogging · Street lights · Waste · Safety — results will be forwarded to the city corporation.",
     },
     tags: [
-      { bn: "জনমত", en: "Poll" },
-      { bn: "ওয়ার্ড ১৯", en: "Ward 19" },
+      { bn: "கருத்துக்கணிப்பு", en: "Poll" },
+      { bn: "வார்டு 19", en: "Ward 19" },
     ],
     support: 642,
     comments: 130,
@@ -171,26 +171,26 @@ export const posts: Post[] = [
 ];
 
 export const quickActions = [
-  { icon: "🚨", bn: "এসওএস", en: "SOS", to: "/emergency", tone: "emergency" },
-  { icon: "📢", bn: "অভিযোগ জানান", en: "Report Incident", to: "/community", tone: "brand" },
-  { icon: "⚠️", bn: "ভুল তথ্য", en: "Report Misinformation", to: "/explore", tone: "warning" },
-  { icon: "👤", bn: "নিখোঁজ ব্যক্তি", en: "Missing Person", to: "/community", tone: "warning" },
-  { icon: "🚓", bn: "যানবাহন যাচাই", en: "Verify Vehicle", to: "/vehicle", tone: "verified" },
-  { icon: "🛡️", bn: "অধিকার ও আইন", en: "Rights & Legal Help", to: "/rights", tone: "verified" },
-  { icon: "📍", bn: "কাছের সতর্কতা", en: "Nearby Alerts", to: "/explore", tone: "brand" },
-  { icon: "🗺️", bn: "নিরাপত্তা মানচিত্র", en: "Safety Map", to: "/map", tone: "brand" },
+  { icon: "🚨", bn: "அவசர உதவி", en: "SOS", to: "/emergency", tone: "emergency" },
+  { icon: "📢", bn: "சம்பவத்தைப் புகாரளி", en: "Report Incident", to: "/community", tone: "brand" },
+  { icon: "⚠️", bn: "தவறான தகவல்", en: "Report Misinformation", to: "/explore", tone: "warning" },
+  { icon: "👤", bn: "காணாமல் போனவர்", en: "Missing Person", to: "/community", tone: "warning" },
+  { icon: "🚓", bn: "வாகனத்தைச் சரிபார்", en: "Verify Vehicle", to: "/vehicle", tone: "verified" },
+  { icon: "🛡️", bn: "உரிமைகளும் சட்ட உதவியும்", en: "Rights & Legal Help", to: "/rights", tone: "verified" },
+  { icon: "📍", bn: "அருகிலுள்ள எச்சரிக்கைகள்", en: "Nearby Alerts", to: "/explore", tone: "brand" },
+  { icon: "🗺️", bn: "பாதுகாப்பு வரைபடம்", en: "Safety Map", to: "/map", tone: "brand" },
 ] as const;
 
 export const composerOptions = [
-  { icon: "📢", bn: "অভিযোগ", en: "Report" },
-  { icon: "❓", bn: "প্রশ্ন", en: "Ask" },
-  { icon: "💬", bn: "আলোচনা", en: "Discuss" },
-  { icon: "🚨", bn: "জরুরি", en: "Emergency" },
-  { icon: "🛡️", bn: "অধিকার", en: "Rights" },
-  { icon: "👤", bn: "নিখোঁজ", en: "Missing" },
-  { icon: "🚦", bn: "যানজট", en: "Traffic" },
-  { icon: "✊", bn: "প্রতিবাদ", en: "Protest" },
-  { icon: "🖼️", bn: "মিডিয়া", en: "Media" },
+  { icon: "📢", bn: "புகார்", en: "Report" },
+  { icon: "❓", bn: "கேள்வி", en: "Ask" },
+  { icon: "💬", bn: "கலந்துரையாடு", en: "Discuss" },
+  { icon: "🚨", bn: "அவசரம்", en: "Emergency" },
+  { icon: "🛡️", bn: "உரிமைகள்", en: "Rights" },
+  { icon: "👤", bn: "காணவில்லை", en: "Missing" },
+  { icon: "🚦", bn: "போக்குவரத்து", en: "Traffic" },
+  { icon: "✊", bn: "போராட்டம்", en: "Protest" },
+  { icon: "🖼️", bn: "ஊடகம்", en: "Media" },
 ] as const;
 
 export type PostComment = {
@@ -205,19 +205,19 @@ export const postComments: Record<string, PostComment[]> = {
   "1": [
     {
       id: "1-c1",
-      author: { bn: "ফায়ার সার্ভিস ইউনিট", en: "Fire Service Unit", initials: "ফা" },
-      time: { bn: "২ মিনিট আগে", en: "2 minutes ago" },
+      author: { bn: "தீயணைப்புப் பிரிவு", en: "Fire Service Unit", initials: "தீ" },
+      time: { bn: "2 நிமிடங்களுக்கு முன்பு", en: "2 minutes ago" },
       body: {
-        bn: "দুইটি ইউনিট ঘটনাস্থলে পৌঁছেছে, গ্যাস সরবরাহ বন্ধ করা হয়েছে।",
+        bn: "இரண்டு குழுக்கள் சம்பவ இடத்தை அடைந்துள்ளன; எரிவாயு விநியோகம் நிறுத்தப்பட்டுள்ளது.",
         en: "Two units have reached the site and the gas supply has been shut off.",
       },
     },
     {
       id: "1-c2",
-      author: { bn: "সাব্বির আহমেদ", en: "Sabbir Ahmed", initials: "সা" },
-      time: { bn: "৫ মিনিট আগে", en: "5 minutes ago" },
+      author: { bn: "சப்பீர் அகமது", en: "Sabbir Ahmed", initials: "ச" },
+      time: { bn: "5 நிமிடங்களுக்கு முன்பு", en: "5 minutes ago" },
       body: {
-        bn: "মিরপুর ১০ গোলচত্বর এড়িয়ে কাজীপাড়া হয়ে যান।",
+        bn: "மிர்பூர் 10 வட்டச் சந்திப்பைத் தவிர்த்து காஜிபாரா வழியாகச் செல்லுங்கள்.",
         en: "Avoid the Mirpur 10 roundabout and take the Kazipara route instead.",
       },
     },
@@ -225,10 +225,10 @@ export const postComments: Record<string, PostComment[]> = {
   "2": [
     {
       id: "2-c1",
-      author: { bn: "নুসরাত জাহান", en: "Nusrat Jahan", initials: "নু" },
-      time: { bn: "১০ মিনিট আগে", en: "10 minutes ago" },
+      author: { bn: "நுஸ்ரத் ஜஹான்", en: "Nusrat Jahan", initials: "நு" },
+      time: { bn: "10 நிமிடங்களுக்கு முன்பு", en: "10 minutes ago" },
       body: {
-        bn: "বিকল্প রুটে যানজট কম, ধন্যবাদ আপডেটের জন্য।",
+        bn: "மாற்றுப் பாதையில் போக்குவரத்து நெரிசல் குறைவாக உள்ளது; தகவலுக்கு நன்றி.",
         en: "The alternate route is much clearer, thanks for the update.",
       },
     },
@@ -236,19 +236,19 @@ export const postComments: Record<string, PostComment[]> = {
   "3": [
     {
       id: "3-c1",
-      author: { bn: "রুবেল হোসেন", en: "Rubel Hossain", initials: "রু" },
-      time: { bn: "৪০ মিনিট আগে", en: "40 minutes ago" },
+      author: { bn: "ரூபெல் ஹொசைன்", en: "Rubel Hossain", initials: "ரு" },
+      time: { bn: "40 நிமிடங்களுக்கு முன்பு", en: "40 minutes ago" },
       body: {
-        bn: "থানায় জিডি করা হয়েছে কি? প্রয়োজনে সহায়তা করতে পারি।",
+        bn: "காவல் நிலையத்தில் பொதுப் பதிவு செய்துவிட்டீர்களா? தேவைப்பட்டால் உதவுகிறேன்.",
         en: "Has a general diary been filed? I can help if needed.",
       },
     },
     {
       id: "3-c2",
-      author: { id: "demo-afsana", bn: "আফসানা মিম", en: "Afsana Mim", initials: "আ" },
-      time: { bn: "২০ মিনিট আগে", en: "20 minutes ago" },
+      author: { id: "demo-afsana", bn: "அஃப்சானா மீம்", en: "Afsana Mim", initials: "அ" },
+      time: { bn: "20 நிமிடங்களுக்கு முன்பு", en: "20 minutes ago" },
       body: {
-        bn: "হ্যাঁ, কোতোয়ালী থানায় জিডি হয়েছে। ছবি শেয়ার করুন সবার সাথে।",
+        bn: "ஆம், கோத்வாலி காவல் நிலையத்தில் பொதுப் பதிவு செய்யப்பட்டுள்ளது. படத்தை அனைவருடனும் பகிருங்கள்.",
         en: "Yes, a diary is filed at Kotwali. Please share the photo widely.",
       },
     },
@@ -256,10 +256,10 @@ export const postComments: Record<string, PostComment[]> = {
   "4": [
     {
       id: "4-c1",
-      author: { bn: "শ্রমিক ঐক্য", en: "Sromik Oikko", initials: "শ্র" },
-      time: { bn: "১ ঘন্টা আগে", en: "1 hour ago" },
+      author: { bn: "தொழிலாளர் ஒற்றுமை", en: "Sromik Oikko", initials: "தொ" },
+      time: { bn: "1 மணி நேரத்திற்கு முன்பு", en: "1 hour ago" },
       body: {
-        bn: "নিয়োগপত্র ও হাজিরা খাতার কপি সংরক্ষণ করা জরুরি।",
+        bn: "பணி நியமனக் கடிதம் மற்றும் வருகைப் பதிவேட்டின் நகல்களைப் பாதுகாப்பது அவசியம்.",
         en: "Keeping a copy of the appointment letter and attendance register is essential.",
       },
     },
@@ -267,10 +267,10 @@ export const postComments: Record<string, PostComment[]> = {
   "5": [
     {
       id: "5-c1",
-      author: { id: "demo-ward19", bn: "ওয়ার্ড ১৯ কমিউনিটি", en: "Ward 19 Community", initials: "ও" },
-      time: { bn: "৩ ঘন্টা আগে", en: "3 hours ago" },
+      author: { id: "demo-ward19", bn: "வார்டு 19 சமூகம்", en: "Ward 19 Community", initials: "வா" },
+      time: { bn: "3 மணி நேரத்திற்கு முன்பு", en: "3 hours ago" },
       body: {
-        bn: "এখন পর্যন্ত জলাবদ্ধতা সবচেয়ে বেশি ভোট পেয়েছে।",
+        bn: "இதுவரை நீர்த்தேக்கப் பிரச்சினைக்கே அதிக வாக்குகள் கிடைத்துள்ளன.",
         en: "Waterlogging is leading the vote so far.",
       },
     },
@@ -278,23 +278,23 @@ export const postComments: Record<string, PostComment[]> = {
 };
 
 const FEED_AREAS = [
-  { bn: "উত্তরা সেক্টর ৭, ঢাকা", en: "Uttara Sector 7, Dhaka" },
-  { bn: "আগ্রাবাদ, চট্টগ্রাম", en: "Agrabad, Chattogram" },
-  { bn: "জিন্দাবাজার, সিলেট", en: "Zindabazar, Sylhet" },
-  { bn: "সোনাডাঙ্গা, খুলনা", en: "Sonadanga, Khulna" },
-  { bn: "সাহেব বাজার, রাজশাহী", en: "Saheb Bazar, Rajshahi" },
-  { bn: "বগুড়া সদর", en: "Bogura Sadar" },
-  { bn: "কোতোয়ালী, বরিশাল", en: "Kotwali, Barishal" },
-  { bn: "মেডিকেল মোড়, রংপুর", en: "Medical More, Rangpur" },
+  { bn: "உத்தரா செக்டர் 7, டாக்கா", en: "Uttara Sector 7, Dhaka" },
+  { bn: "அக்ராபாத், சிட்டகாங்", en: "Agrabad, Chattogram" },
+  { bn: "ஜிந்தாபஜார், சில்ஹெட்", en: "Zindabazar, Sylhet" },
+  { bn: "சோனாடாங்கா, குல்னா", en: "Sonadanga, Khulna" },
+  { bn: "சாஹெப் பஜார், ராஜ்ஷாஹி", en: "Saheb Bazar, Rajshahi" },
+  { bn: "போகுரா சதர்", en: "Bogura Sadar" },
+  { bn: "கோத்வாலி, பரிசால்", en: "Kotwali, Barishal" },
+  { bn: "மெடிக்கல் சந்திப்பு, ரங்க்பூர்", en: "Medical More, Rangpur" },
 ];
 
 const FEED_TIMES = [
-  { bn: "৭ ঘন্টা আগে", en: "7 hours ago" },
-  { bn: "১১ ঘন্টা আগে", en: "11 hours ago" },
-  { bn: "১৫ ঘন্টা আগে", en: "15 hours ago" },
-  { bn: "১ দিন আগে", en: "1 day ago" },
-  { bn: "২ দিন আগে", en: "2 days ago" },
-  { bn: "৩ দিন আগে", en: "3 days ago" },
+  { bn: "7 மணி நேரத்திற்கு முன்பு", en: "7 hours ago" },
+  { bn: "11 மணி நேரத்திற்கு முன்பு", en: "11 hours ago" },
+  { bn: "15 மணி நேரத்திற்கு முன்பு", en: "15 hours ago" },
+  { bn: "1 நாளுக்கு முன்பு", en: "1 day ago" },
+  { bn: "2 நாட்களுக்கு முன்பு", en: "2 days ago" },
+  { bn: "3 நாட்களுக்கு முன்பு", en: "3 days ago" },
 ];
 
 /**

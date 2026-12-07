@@ -18,11 +18,11 @@ export default defineTool({
   name: "create_community_post",
   title: "Create a community post",
   description:
-    "Publish a post to the Protidhwani community feed as the signed-in citizen. Bangla title/body are required; English versions are optional.",
+    "Publish a post to the Protidhwani community feed as the signed-in citizen. Tamil title/body are required; English versions are optional.",
   inputSchema: {
     kind: z.enum(POST_KINDS).describe("Post kind."),
-    title: z.string().describe("Bangla title, 3-200 characters."),
-    body: z.string().describe("Bangla body, 5-5000 characters."),
+    title: z.string().describe("Tamil title, 3-200 characters."),
+    body: z.string().describe("Tamil body, 5-5000 characters."),
     title_en: z.string().optional().describe("Optional English title."),
     body_en: z.string().optional().describe("Optional English body."),
     location: z.string().optional().describe("Area / street / landmark."),

@@ -39,13 +39,13 @@ import {
 export const Route = createFileRoute("/_authenticated/verify")({
   head: () => ({
     meta: [
-      { title: "তথ্য যাচাই Verify information — Protidhwani" },
+      { title: "தகவலைச் சரிபார் Verify information — Protidhwani" },
       {
         name: "description",
         content:
           "Submit a claim, attach sources and follow a transparent status timeline as Protidhwani's community desk verifies it.",
       },
-      { property: "og:title", content: "তথ্য যাচাই Verify information — Protidhwani" },
+      { property: "og:title", content: "தகவலைச் சரிபார் Verify information — Protidhwani" },
       {
         property: "og:description",
         content: "Claim in, sources attached, verdict tracked step by step.",
@@ -62,43 +62,43 @@ const STATUS_META: Record<
   { bn: string; en: string; tone: string; Icon: typeof BadgeCheck }
 > = {
   submitted: {
-    bn: "জমা হয়েছে",
+    bn: "சமர்ப்பிக்கப்பட்டது",
     en: "Submitted",
     tone: "border-border bg-muted/50 text-muted-foreground",
     Icon: Send,
   },
   reviewing: {
-    bn: "যাচাই চলছে",
+    bn: "சரிபார்க்கப்படுகிறது",
     en: "Under review",
     tone: "border-amber-400/40 bg-amber-400/10 text-amber-600",
     Icon: Loader2,
   },
   needs_more_info: {
-    bn: "আরও তথ্য দরকার",
+    bn: "கூடுதல் தகவல் தேவை",
     en: "Needs more info",
     tone: "border-amber-400/40 bg-amber-400/10 text-amber-600",
     Icon: CircleHelp,
   },
   verified: {
-    bn: "যাচাইকৃত",
+    bn: "சரிபார்க்கப்பட்டது",
     en: "Verified true",
     tone: "border-blue-500/40 bg-blue-500/10 text-blue-600",
     Icon: BadgeCheck,
   },
   misleading: {
-    bn: "বিভ্রান্তিকর",
+    bn: "தவறாக வழிநடத்துவது",
     en: "Misleading",
     tone: "border-amber-500/40 bg-amber-500/10 text-amber-700",
     Icon: CircleAlert,
   },
   false: {
-    bn: "মিথ্যা",
+    bn: "பொய்யானது",
     en: "False",
     tone: "border-red-500/40 bg-red-500/10 text-red-600",
     Icon: XCircle,
   },
   unverifiable: {
-    bn: "যাচাই অসম্ভব",
+    bn: "சரிபார்க்க இயலாது",
     en: "Unverifiable",
     tone: "border-border bg-muted/50 text-muted-foreground",
     Icon: ShieldQuestion,
@@ -106,19 +106,19 @@ const STATUS_META: Record<
 };
 
 const CATEGORIES = [
-  { key: "news", bn: "সংবাদ", en: "News" },
-  { key: "photo", bn: "ছবি/ভিডিও", en: "Photo / Video" },
-  { key: "rumour", bn: "গুজব", en: "Rumour" },
-  { key: "health", bn: "স্বাস্থ্য", en: "Health" },
-  { key: "politics", bn: "রাজনীতি", en: "Politics" },
-  { key: "scam", bn: "প্রতারণা", en: "Scam" },
+  { key: "news", bn: "செய்தி", en: "News" },
+  { key: "photo", bn: "புகைப்படம் / காணொளி", en: "Photo / Video" },
+  { key: "rumour", bn: "வதந்தி", en: "Rumour" },
+  { key: "health", bn: "உடல்நலம்", en: "Health" },
+  { key: "politics", bn: "அரசியல்", en: "Politics" },
+  { key: "scam", bn: "மோசடி", en: "Scam" },
 ];
 
 const SOURCE_KINDS = [
-  { key: "link", bn: "লিংক", en: "Link" },
-  { key: "image", bn: "ছবি", en: "Image" },
-  { key: "document", bn: "নথি", en: "Document" },
-  { key: "witness", bn: "সাক্ষী", en: "Witness" },
+  { key: "link", bn: "இணைப்பு", en: "Link" },
+  { key: "image", bn: "படம்", en: "Image" },
+  { key: "document", bn: "ஆவணம்", en: "Document" },
+  { key: "witness", bn: "சாட்சி", en: "Witness" },
 ];
 
 interface DraftSource extends SourceInput {
@@ -214,7 +214,7 @@ function ClaimCard({ claim }: { claim: VerificationClaim }) {
         onClick={() => setOpen((value) => !value)}
         className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-primary"
       >
-        {open ? "টাইমলাইন লুকান · Hide timeline" : "স্ট্যাটাস টাইমলাইন · Status timeline"}
+        {open ? "காலவரிசையை மறை · Hide timeline" : "நிலை காலவரிசை · Status timeline"}
       </button>
 
       {open ? (
@@ -289,7 +289,7 @@ function VerifyPage() {
 
   function detectLocation() {
     if (typeof navigator === "undefined" || !navigator.geolocation) {
-      toast.error("এই ডিভাইসে লোকেশন নেই · Location unavailable on this device");
+      toast.error("இந்தச் சாதனத்தில் இருப்பிடத் தகவல் இல்லை · Location unavailable on this device");
       return;
     }
     setLocating(true);
@@ -300,11 +300,11 @@ function VerifyPage() {
         setGeoArea(near?.union.en ?? null);
         setPlace([near?.union.en, near?.district.en].filter(Boolean).join(", "));
         setLocating(false);
-        toast.success("এলাকা যুক্ত হয়েছে · Area attached");
+        toast.success("பகுதி சேர்க்கப்பட்டது · Area attached");
       },
       () => {
         setLocating(false);
-        toast.error("লোকেশন পাওয়া যায়নি — এলাকা লিখুন · Location denied, type the area");
+        toast.error("இருப்பிடத்தைக் கண்டறிய முடியவில்லை — பகுதியை உள்ளிடுங்கள் · Location denied, type the area");
       },
       { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 },
     );
@@ -341,13 +341,13 @@ function VerifyPage() {
   const valid = claimText.trim().length >= 10 && cleanSources.length > 0;
 
   return (
-    <AppShell title={{ bn: "তথ্য যাচাই", en: "Verify information" }} hideComposer showBack>
+    <AppShell title={{ bn: "தகவலைச் சரிபார்", en: "Verify information" }} hideComposer showBack>
       <div className="mb-5 grid grid-cols-3 gap-2 rounded-2xl border border-border bg-card p-1.5">
         {(
           [
-            { key: "submit", bn: "দাবি জমা", en: "Submit" },
-            { key: "mine", bn: "আমার দাবি", en: "My claims" },
-            { key: "desk", bn: "যাচাই ডেস্ক", en: "Desk" },
+            { key: "submit", bn: "கூற்றைச் சமர்ப்பி", en: "Submit" },
+            { key: "mine", bn: "எனது கூற்றுகள்", en: "My claims" },
+            { key: "desk", bn: "சரிபார்ப்புக் குழு", en: "Desk" },
           ] as const
         ).map((item) => (
           <button
@@ -379,13 +379,13 @@ function VerifyPage() {
           </span>
           <BiText
             as="h2"
-            bn="দাবি যাচাইয়ের সারিতে গেছে"
+            bn="கூற்று சரிபார்ப்பு வரிசையில் சேர்க்கப்பட்டது"
             en="Your claim is queued for verification"
             className="mt-4 text-xl"
           />
           <p className="mt-3 text-sm text-muted-foreground">
             <span lang="ta" className="block">
-              যাচাই ডেস্ক প্রতিটি ধাপ টাইমলাইনে জানাবে।
+              சரிபார்ப்புக் குழு ஒவ்வொரு படிநிலையையும் காலவரிசையில் தெரிவிக்கும்.
             </span>
             <span lang="en" className="block text-xs">
               The desk posts every step to your status timeline.
@@ -404,10 +404,10 @@ function VerifyPage() {
                 setTab("mine");
               }}
             >
-              টাইমলাইন দেখুন · View timeline
+              காலவரிசையைப் பார் · View timeline
             </Button>
             <Button className="rounded-2xl" onClick={resetForm}>
-              আরেকটি দাবি · Submit another
+              மற்றொரு கூற்றைச் சமர்ப்பி · Submit another
             </Button>
           </div>
         </section>
@@ -420,7 +420,7 @@ function VerifyPage() {
             event.preventDefault();
             if (!valid) {
               toast.error(
-                "দাবি ও অন্তত একটি সূত্র দিন · Add the claim and at least one source",
+                "கூற்றையும் குறைந்தது ஒரு ஆதாரத்தையும் வழங்குங்கள் · Add the claim and at least one source",
               );
               return;
             }
@@ -428,34 +428,34 @@ function VerifyPage() {
           }}
         >
           <section className="rounded-3xl border border-border bg-card p-5 shadow-card">
-            <BiText bn="কোন তথ্য যাচাই করতে চান?" en="What should we verify?" className="text-lg" />
+            <BiText bn="எந்தத் தகவலைச் சரிபார்க்க வேண்டும்?" en="What should we verify?" className="text-lg" />
             <div className="mt-4 space-y-4">
               <div>
-                <Label htmlFor="claim-text">দাবি · Claim</Label>
+                <Label htmlFor="claim-text">கூற்று · Claim</Label>
                 <Textarea
                   id="claim-text"
                   value={claimText}
                   rows={3}
                   maxLength={600}
                   onChange={(event) => setClaimText(event.target.value)}
-                  placeholder="যে দাবিটি ছড়াচ্ছে, হুবহু লিখুন · Write the circulating claim exactly"
+                  placeholder="பரவும் கூற்றை அப்படியே எழுதுங்கள் · Write the circulating claim exactly"
                   className="mt-1.5 rounded-2xl"
                 />
               </div>
               <div>
-                <Label htmlFor="claim-context">প্রেক্ষাপট · Context</Label>
+                <Label htmlFor="claim-context">சூழல் · Context</Label>
                 <Textarea
                   id="claim-context"
                   value={context}
                   rows={3}
                   maxLength={2000}
                   onChange={(event) => setContext(event.target.value)}
-                  placeholder="কোথায় দেখলেন, কারা ছড়াচ্ছে · Where you saw it and who is sharing"
+                  placeholder="எங்கு பார்த்தீர்கள், யார் பகிர்கிறார்கள் · Where you saw it and who is sharing"
                   className="mt-1.5 rounded-2xl"
                 />
               </div>
               <div>
-                <Label>ধরন · Category</Label>
+                <Label>வகை · Category</Label>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {CATEGORIES.map((item) => (
                     <button
@@ -479,7 +479,7 @@ function VerifyPage() {
                 </div>
               </div>
               <div>
-                <Label htmlFor="claim-place">এলাকা · Area</Label>
+                <Label htmlFor="claim-place">பகுதி · Area</Label>
                 <div className="mt-1.5 flex gap-2">
                   <Input
                     id="claim-place"
@@ -489,7 +489,7 @@ function VerifyPage() {
                       setGeoArea(null);
                       setGeoDistrict(null);
                     }}
-                    placeholder="জেলা / উপজেলা · District or upazila"
+                    placeholder="மாவட்டம் / உபஜிலா · District or upazila"
                     className="rounded-2xl"
                   />
                   <Button
@@ -511,9 +511,9 @@ function VerifyPage() {
           </section>
 
           <section className="rounded-3xl border border-border bg-card p-5 shadow-card">
-            <BiText bn="সূত্র যুক্ত করুন" en="Attach sources" className="text-lg" />
+            <BiText bn="ஆதாரங்களைச் சேர்" en="Attach sources" className="text-lg" />
             <p className="mt-1 text-xs text-muted-foreground">
-              অন্তত একটি সূত্র দিন · At least one source is required
+              குறைந்தது ஒரு ஆதாரத்தையாவது வழங்குங்கள் · At least one source is required
             </p>
             <div className="mt-4 space-y-3">
               {sources.map((source, index) => (
@@ -547,7 +547,7 @@ function VerifyPage() {
                     {sources.length > 1 ? (
                       <button
                         type="button"
-                        aria-label="সূত্র সরান / Remove source"
+                        aria-label="ஆதாரத்தை நீக்கு / Remove source"
                         onClick={() =>
                           setSources((list) => list.filter((_, i) => i !== index))
                         }
@@ -566,7 +566,7 @@ function VerifyPage() {
                         ),
                       )
                     }
-                    placeholder="সূত্রের নাম · Source name"
+                    placeholder="ஆதாரத்தின் பெயர் · Source name"
                     className="mt-3 rounded-2xl"
                   />
                   <Input
@@ -591,7 +591,7 @@ function VerifyPage() {
                         ),
                       )
                     }
-                    placeholder="নোট · Note (optional)"
+                    placeholder="குறிப்பு · Note (optional)"
                     className="mt-2 rounded-2xl"
                   />
                 </div>
@@ -604,7 +604,7 @@ function VerifyPage() {
               onClick={() => setSources((list) => [...list, newSource()])}
             >
               <Plus className="mr-1.5 size-4" />
-              আরেকটি সূত্র · Add source
+              மற்றொரு ஆதாரம் · Add source
             </Button>
           </section>
 
@@ -618,7 +618,7 @@ function VerifyPage() {
             ) : (
               <Send className="mr-2 size-4" />
             )}
-            যাচাইয়ের জন্য পাঠান · Send for verification
+            சரிபார்ப்புக்கு அனுப்பு · Send for verification
           </Button>
         </form>
       ) : null}
@@ -635,7 +635,7 @@ function VerifyPage() {
             <div className="rounded-3xl border border-dashed border-border p-10 text-center">
               <Search className="mx-auto size-6 text-muted-foreground" />
               <BiText
-                bn="এখনো কোনো দাবি জমা দেননি"
+                bn="இதுவரை எந்தக் கூற்றையும் சமர்ப்பிக்கவில்லை"
                 en="You have not submitted a claim yet"
                 className="mt-3 text-sm"
               />
@@ -655,7 +655,7 @@ function VerifyPage() {
           ) : (
             <div className="rounded-3xl border border-dashed border-border p-10 text-center">
               <BiText
-                bn="ডেস্কে এখনো কিছু নেই"
+                bn="சரிபார்ப்புக் குழுவில் இன்னும் எதுவும் இல்லை"
                 en="Nothing on the desk yet"
                 className="text-sm"
               />

@@ -10,7 +10,7 @@ export function TemperatureScale() {
       <p className="flex items-center gap-1.5">
         <Thermometer className="size-3.5 shrink-0 text-primary" aria-hidden />
         <span lang="ta" className="text-[12px] font-bold leading-none">
-          তাপমাত্রা
+          வெப்ப வரைபடம்
         </span>
         <span lang="en" className="text-[10px] leading-none text-muted-foreground">
           Temperature
@@ -26,10 +26,10 @@ export function TemperatureScale() {
       />
       <div className="mt-1 flex items-center justify-between">
         <span lang="ta" className="text-[10px] font-semibold text-muted-foreground">
-          নিরাপদ
+          பாதுகாப்பானது
         </span>
         <span lang="ta" className="text-[10px] font-semibold text-emergency">
-          সংকট
+          ஆபத்து
         </span>
       </div>
     </div>

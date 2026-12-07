@@ -30,12 +30,12 @@ export const Route = createFileRoute("/messages")({
   }),
   head: () => ({
     meta: [
-      { title: "বার্তা Messages — Protidhwani" },
+      { title: "செய்திகள் Messages — Protidhwani" },
       {
         name: "description",
         content: "Private bilingual messaging between Protidhwani citizens and neighbours.",
       },
-      { property: "og:title", content: "বার্তা Messages — Protidhwani" },
+      { property: "og:title", content: "செய்திகள் Messages — Protidhwani" },
       {
         property: "og:description",
         content: "Chat privately with your civic network on Protidhwani.",
@@ -120,7 +120,7 @@ function MessagesPage() {
       title={
         peerLabel
           ? { bn: peerLabel.bn, en: peerLabel.en }
-          : { bn: "বার্তা", en: "Messages" }
+          : { bn: "செய்திகள்", en: "Messages" }
       }
       subtitle={peerId ? "Direct message" : "Inbox"}
       hideComposer
@@ -133,21 +133,21 @@ function MessagesPage() {
           <section className="space-y-2">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">
-                <span lang="ta">কথোপকথন</span>{" "}
+                <span lang="ta">உரையாடல்கள்</span>{" "}
                 <span lang="en" className="text-xs font-normal text-muted-foreground">
                   Conversations
                 </span>
               </h2>
               <Button asChild size="sm" variant="secondary">
                 <Link to="/friends">
-                  <Users className="size-4" /> বন্ধুরা Friends
+                  <Users className="size-4" /> நண்பர்கள் Friends
                 </Link>
               </Button>
             </div>
 
             {threadsQuery.isLoading ? (
               <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Loader2 className="size-4 animate-spin" /> লোড হচ্ছে · Loading
+                <Loader2 className="size-4 animate-spin" /> ஏற்றுகிறது · Loading
               </p>
             ) : null}
 
@@ -159,7 +159,7 @@ function MessagesPage() {
                       className="transition-colors hover:border-primary/50"
                       meta={
                         <span className="line-clamp-1">
-                          {t.last.sender_id === meId ? "আপনি: " : ""}
+                          {t.last.sender_id === meId ? "நீங்கள்: " : ""}
                           {t.last.body}
                         </span>
                       }
@@ -176,13 +176,13 @@ function MessagesPage() {
               : threadsQuery.isSuccess && (
                   <div className="rounded-2xl border border-dashed border-border p-6 text-center">
                     <p lang="ta" className="text-sm font-semibold">
-                      কোনো বার্তা নেই
+                      செய்திகள் எதுவும் இல்லை
                     </p>
                     <p lang="en" className="mt-1 text-xs text-muted-foreground">
                       Add friends first, then start a conversation.
                     </p>
                     <Button asChild size="sm" className="mt-3">
-                      <Link to="/friends">বন্ধু খুঁজুন Find friends</Link>
+                      <Link to="/friends">நண்பர்களைக் கண்டறியுங்கள் Find friends</Link>
                     </Button>
                   </div>
                 )}
@@ -197,18 +197,18 @@ function MessagesPage() {
                 variant="ghost"
                 onClick={() => navigate({ to: "/messages", search: {} })}
               >
-                <ArrowLeft className="size-4" /> ইনবক্স Inbox
+                <ArrowLeft className="size-4" /> உள்வரும் செய்திகள் Inbox
               </Button>
               {peer ? <Avatar person={peer} size={28} /> : null}
             </div>
 
             <div className="min-h-[45vh] space-y-2 rounded-2xl border border-border bg-card p-3">
               {convoQuery.isLoading ? (
-                <p className="text-sm text-muted-foreground">লোড হচ্ছে · Loading</p>
+                <p className="text-sm text-muted-foreground">ஏற்றுகிறது · Loading</p>
               ) : null}
               {convoQuery.data?.length === 0 ? (
                 <p className="py-8 text-center text-sm text-muted-foreground">
-                  <span lang="ta">প্রথম বার্তাটি লিখুন</span> · Say hello
+                  <span lang="ta">முதல் செய்தியை அனுப்புங்கள்</span> · Say hello
                 </p>
               ) : null}
               {convoQuery.data?.map((m) => {
@@ -232,7 +232,7 @@ function MessagesPage() {
                           hour: "2-digit",
                           minute: "2-digit",
                         })}
-                        {mine && m.read_at ? " · পঠিত Read" : ""}
+                        {mine && m.read_at ? " · படிக்கப்பட்டது Read" : ""}
                       </p>
                     </div>
                   </div>
@@ -252,7 +252,7 @@ function MessagesPage() {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 rows={2}
-                placeholder="বার্তা লিখুন · Write a message"
+                placeholder="செய்தியை எழுதுங்கள் · Write a message"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
@@ -266,7 +266,7 @@ function MessagesPage() {
                 ) : (
                   <Send className="size-4" />
                 )}
-                <span className="sr-only">পাঠান Send</span>
+                <span className="sr-only">அனுப்பு Send</span>
               </Button>
             </form>
           </section>

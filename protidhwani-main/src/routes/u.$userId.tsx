@@ -24,13 +24,13 @@ export const Route = createFileRoute("/u/$userId")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "নাগরিক প্রোফাইল · Citizen profile — Protidhwani" },
+      { title: "குடிமக்கள் சுயவிவரம் · Citizen profile — Protidhwani" },
       {
         name: "description",
         content:
           "View a Protidhwani citizen profile, send a friend request and start a private message.",
       },
-      { property: "og:title", content: "নাগরিক প্রোফাইল · Citizen profile — Protidhwani" },
+      { property: "og:title", content: "குடிமக்கள் சுயவிவரம் · Citizen profile — Protidhwani" },
       {
         property: "og:description",
         content: "Connect with neighbours on the Protidhwani civic network.",
@@ -70,7 +70,7 @@ function PersonProfile() {
   const addMutation = useMutation({
     mutationFn: () => sendFriendRequest(meId, userId),
     onSuccess: () => {
-      toast.success("অনুরোধ পাঠানো হয়েছে · Friend request sent");
+      toast.success("நண்பர் கோரிக்கை அனுப்பப்பட்டது · Friend request sent");
       invalidate();
     },
     onError: (e) => toast.error(getErrorMessage(e)),
@@ -81,7 +81,7 @@ function PersonProfile() {
       respondToRequest(linkQuery.data!.id, status, meId),
     onSuccess: (_d, status) => {
       toast.success(
-        status === "accepted" ? "বন্ধু হিসেবে যুক্ত · Friend added" : "অনুরোধ বাতিল · Declined",
+        status === "accepted" ? "நண்பராகச் சேர்க்கப்பட்டார் · Friend added" : "கோரிக்கை நிராகரிக்கப்பட்டது · Declined",
       );
       invalidate();
     },
@@ -98,7 +98,7 @@ function PersonProfile() {
       setDraft("");
       void queryClient.invalidateQueries({ queryKey: ["dm-threads", meId] });
       void queryClient.invalidateQueries({ queryKey: ["dm-conversation", meId, userId] });
-      toast.success("বার্তা পাঠানো হয়েছে · Message sent");
+      toast.success("செய்தி அனுப்பப்பட்டது · Message sent");
       // Facebook-style: land straight in the conversation view.
       void navigate({ to: "/messages", search: { peer: userId } });
     },
@@ -108,7 +108,7 @@ function PersonProfile() {
   const removeMutation = useMutation({
     mutationFn: () => removeLink(linkQuery.data!.id, meId),
     onSuccess: () => {
-      toast.success("সংযোগ সরানো হয়েছে · Connection removed");
+      toast.success("இணைப்பு நீக்கப்பட்டது · Connection removed");
       invalidate();
     },
     onError: (e) => toast.error(getErrorMessage(e)),
@@ -130,12 +130,12 @@ function PersonProfile() {
     >
       {personQuery.isLoading ? (
         <p className="flex items-center gap-2 py-16 text-sm text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" /> লোড হচ্ছে · Loading…
+          <Loader2 className="size-4 animate-spin" /> ஏற்றுகிறது · Loading…
         </p>
       ) : !person ? (
         <div className="rounded-[2rem] border border-dashed border-border p-10 text-center">
           <p lang="ta" className="font-semibold">
-            এই নাগরিককে পাওয়া যায়নি
+            இந்தக் குடிமகனைக் கண்டறிய முடியவில்லை
           </p>
           <p lang="en" className="mt-1 text-xs text-muted-foreground">
             This citizen profile is not available.
@@ -163,7 +163,7 @@ function PersonProfile() {
             {isMe ? (
               <div className="mt-5">
                 <Button asChild variant="secondary">
-                  <Link to="/profile">নিজের প্রোফাইল · Edit my profile</Link>
+                  <Link to="/profile">எனது சுயவிவரம் · Edit my profile</Link>
                 </Button>
               </div>
             ) : (
@@ -171,40 +171,40 @@ function PersonProfile() {
                 {state === "friends" ? (
                   <>
                     <Button onClick={() => setComposerOpen(true)}>
-                      <MessageCircle className="size-4" /> বার্তা Message
+                      <MessageCircle className="size-4" /> செய்தி Message
                     </Button>
                     <Button
                       variant="ghost"
                       disabled={busy}
                       onClick={() => removeMutation.mutate()}
                     >
-                      <UserMinus className="size-4" /> বন্ধু সরান Unfriend
+                      <UserMinus className="size-4" /> நண்பரை நீக்கு Unfriend
                     </Button>
                   </>
                 ) : state === "incoming" ? (
                   <>
                     <Button disabled={busy} onClick={() => respondMutation.mutate("accepted")}>
-                      <Check className="size-4" /> গ্রহণ Accept
+                      <Check className="size-4" /> ஏற்றுக்கொள் Accept
                     </Button>
                     <Button
                       variant="ghost"
                       disabled={busy}
                       onClick={() => respondMutation.mutate("declined")}
                     >
-                      <X className="size-4" /> বাতিল Decline
+                      <X className="size-4" /> நிராகரி Decline
                     </Button>
                   </>
                 ) : state === "outgoing" ? (
                   <Button variant="secondary" disabled={busy} onClick={() => removeMutation.mutate()}>
-                    অপেক্ষমাণ Pending · বাতিল Cancel
+                    காத்திருக்கிறது Pending · ரத்து செய் Cancel
                   </Button>
                 ) : (
                   <>
                     <Button disabled={busy || !meId} onClick={() => addMutation.mutate()}>
-                      <UserPlus className="size-4" /> বন্ধু হোন Add friend
+                      <UserPlus className="size-4" /> நண்பராகச் சேர் Add friend
                     </Button>
                     <Button variant="secondary" onClick={() => setComposerOpen(true)}>
-                      <MessageCircle className="size-4" /> বার্তা Message
+                      <MessageCircle className="size-4" /> செய்தி Message
                     </Button>
                   </>
                 )}
@@ -214,14 +214,14 @@ function PersonProfile() {
 
           <section className="rounded-[2rem] border border-border bg-card p-5 shadow-card">
             <h3 lang="ta" className="text-sm font-bold">
-              নাগরিক সংযোগ
+              குடிமக்கள் தொடர்புகள்
             </h3>
             <p lang="en" className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               Civic connection
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
               <span lang="ta">
-                বন্ধু হলে সরাসরি বার্তা পাঠাতে পারবেন এবং এলাকার রিপোর্ট শেয়ার করতে পারবেন।
+                நண்பர்களான பிறகு நேரடியாகச் செய்தி அனுப்பவும், பகுதி புகார்களைப் பகிரவும் முடியும்.
               </span>{" "}
               <span lang="en">
                 Once connected you can send direct messages and share area reports.
@@ -229,11 +229,11 @@ function PersonProfile() {
             </p>
             <div className="mt-4 flex gap-2">
               <Button asChild size="sm" variant="secondary">
-                <Link to="/friends">বন্ধুরা Friends</Link>
+                <Link to="/friends">நண்பர்கள் Friends</Link>
               </Button>
               <Button asChild size="sm" variant="secondary">
                 <Link to="/messages" search={{}}>
-                  বার্তা Messages
+                  செய்திகள் Messages
                 </Link>
               </Button>
             </div>
@@ -266,7 +266,7 @@ function PersonProfile() {
                   rows={4}
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="বার্তা লিখুন · Write a message…"
+                  placeholder="செய்தியை எழுதுங்கள் · Write a message…"
                   className="mt-4"
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey && draft.trim()) {
@@ -277,7 +277,7 @@ function PersonProfile() {
                 />
                 <div className="mt-4 flex justify-end gap-2">
                   <Button variant="ghost" onClick={() => setComposerOpen(false)}>
-                    বাতিল Cancel
+                    ரத்து செய் Cancel
                   </Button>
                   <Button
                     disabled={!draft.trim() || messageMutation.isPending}
@@ -288,7 +288,7 @@ function PersonProfile() {
                     ) : (
                       <MessageCircle className="size-4" />
                     )}
-                    পাঠান Send
+                    அனுப்பு Send
                   </Button>
                 </div>
               </div>

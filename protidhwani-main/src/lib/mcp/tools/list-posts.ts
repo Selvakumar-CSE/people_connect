@@ -18,7 +18,7 @@ export default defineTool({
   name: "list_community_posts",
   title: "List community posts",
   description:
-    "List posts from the Protidhwani community feed (বাংলা/English), optionally filtered by kind, district or a text search.",
+    "List posts from the Protidhwani community feed (Tamil/English), optionally filtered by kind, district or a text search.",
   inputSchema: {
     kind: z.enum(POST_KINDS).optional().describe("Filter by post kind."),
     district: z.string().optional().describe("Filter by district name."),

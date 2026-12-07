@@ -24,7 +24,7 @@ function readStored(): AreaScope | null {
 }
 
 /**
- * Area scope for the community feed: জেলা → উপজেলা → ইউনিয়ন/এলাকা.
+ * Area scope for the community feed: district → subdistrict → neighborhood.
  * Resolved from browser geolocation when permitted, otherwise chosen manually.
  * The choice is persisted so the reader lands in their own area next time.
  */

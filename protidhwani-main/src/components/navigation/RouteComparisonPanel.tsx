@@ -14,15 +14,15 @@ export interface RouteComparisonPanelProps {
 }
 
 const ROUTE_LABEL: Record<DemoRoute["id"], { bn: string; en: string }> = {
-  safest: { bn: "সবচেয়ে নিরাপদ", en: "Safest" },
-  balanced: { bn: "ভারসাম্যপূর্ণ", en: "Balanced" },
-  fastest: { bn: "সবচেয়ে দ্রুত", en: "Fastest" },
+  safest: { bn: "மிகவும் பாதுகாப்பானது", en: "Safest" },
+  balanced: { bn: "சமநிலையானது", en: "Balanced" },
+  fastest: { bn: "மிக விரைவானது", en: "Fastest" },
 };
 
 const DENSITY: Record<DemoRoute["incidentDensity"], { bn: string; en: string }> = {
-  low: { bn: "কম", en: "Low" },
-  medium: { bn: "মাঝারি", en: "Medium" },
-  high: { bn: "বেশি", en: "High" },
+  low: { bn: "குறைவு", en: "Low" },
+  medium: { bn: "மிதமானது", en: "Medium" },
+  high: { bn: "அதிகம்", en: "High" },
 };
 
 /** Static, pre-computed route comparison — no routing API is called. */
@@ -40,7 +40,7 @@ export function RouteComparisonPanel({
         <div className="flex items-start justify-between gap-2">
           <div>
             <h2 lang="ta" className="text-sm font-bold">
-              রুট তথ্য নেই
+              பாதைத் தகவல் இல்லை
             </h2>
             <p lang="en" className="text-[9px] uppercase tracking-wider text-muted-foreground">
               No route data available
@@ -48,7 +48,7 @@ export function RouteComparisonPanel({
           </div>
           <button
             onClick={onClose}
-            aria-label="বন্ধ করুন / Close"
+            aria-label="மூடு / Close"
             className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-secondary"
           >
             <X className="size-4" />
@@ -56,7 +56,7 @@ export function RouteComparisonPanel({
         </div>
         <p className="mt-3 rounded-2xl border border-dashed border-border bg-surface p-3">
           <span lang="ta" className="block text-xs font-bold">
-            {emptyFor.bn} এর জন্য এখনো ডেমো রুট যোগ করা হয়নি।
+            {emptyFor.bn}-க்கு இன்னும் மாதிரிப் பாதை சேர்க்கப்படவில்லை.
           </span>
           <span lang="en" className="mt-0.5 block text-[10px] text-muted-foreground">
             No demo route pair is seeded for {emptyFor.en} yet. Try Gulshan 2 from Mirpur 10.
@@ -71,7 +71,7 @@ export function RouteComparisonPanel({
       <div className="flex items-start justify-between gap-2">
         <div>
           <h2 lang="ta" className="text-sm font-bold">
-            নিরাপদ পথ তুলনা
+            பாதுகாப்பான பாதைகளை ஒப்பிடு
           </h2>
           <p lang="en" className="text-[9px] uppercase tracking-wider text-muted-foreground">
             Safe route comparison (demo data)
@@ -79,7 +79,7 @@ export function RouteComparisonPanel({
         </div>
         <button
           onClick={onClose}
-          aria-label="পথ তুলনা বন্ধ করুন / Close route comparison"
+          aria-label="பாதை ஒப்பீட்டை மூடு / Close route comparison"
           className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-secondary"
         >
           <X className="size-4" />
@@ -123,20 +123,20 @@ export function RouteComparisonPanel({
                   <span className="flex items-center gap-1">
                     <Clock className="size-3.5" aria-hidden />
                     <span lang="ta" className="font-semibold">
-                      {toBnNumber(route.travelTimeMin)} মিনিট
+                      {toBnNumber(route.travelTimeMin)} நிமிடங்கள்
                     </span>
                   </span>
                   <span className="flex items-center gap-1">
                     <ShieldCheck className="size-3.5" aria-hidden />
                     <span lang="ta" className="font-semibold">
-                      ঘটনা: {DENSITY[route.incidentDensity].bn}
+                      சம்பவங்கள்: {DENSITY[route.incidentDensity].bn}
                     </span>
                     <span lang="en">· {DENSITY[route.incidentDensity].en}</span>
                   </span>
                   <span className="flex items-center gap-1">
                     <Lamp className="size-3.5" aria-hidden />
                     <span lang="ta" className="font-semibold">
-                      {route.lightingAvailable ? "আলোকিত" : "অন্ধকার"}
+                      {route.lightingAvailable ? "விளக்குகள் உள்ளன" : "இருள்"}
                     </span>
                     <span lang="en">· {route.lightingAvailable ? "Lit" : "Unlit"}</span>
                   </span>

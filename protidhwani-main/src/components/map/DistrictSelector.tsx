@@ -47,7 +47,7 @@ export function DistrictSelector({ value, onChange }: DistrictSelectorProps) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        aria-label="জেলা নির্বাচন / Select district"
+        aria-label="மாவட்டத்தைத் தேர்ந்தெடு / Select district"
         className="flex w-full items-center gap-2 rounded-full border border-border bg-card/95 py-1.5 pl-1.5 pr-3 shadow-card backdrop-blur transition-transform active:scale-[0.99]"
       >
         <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-soft text-primary">
@@ -66,7 +66,7 @@ export function DistrictSelector({ value, onChange }: DistrictSelectorProps) {
             lang="ta"
             className="shrink-0 rounded-full bg-warning-soft px-2 py-0.5 text-[10px] font-bold text-warning"
           >
-            মাইক্রো তাপ নেই
+            நுண்ணிய வெப்பத் தரவு இல்லை
           </span>
         )}
         <ChevronDown
@@ -78,11 +78,11 @@ export function DistrictSelector({ value, onChange }: DistrictSelectorProps) {
       {open && (
         <div
           role="listbox"
-          aria-label="জেলা তালিকা / District list"
+          aria-label="மாவட்டப் பட்டியல் / District list"
           className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-40 max-h-[46dvh] overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card/98 p-1.5 shadow-lift backdrop-blur animate-scale-in"
         >
           <p className="px-2 py-1.5 text-[10px] font-semibold text-muted-foreground">
-            <span lang="ta">মাইক্রো তাপ কেবল ডেটা-সমৃদ্ধ জেলায়</span>{" "}
+            <span lang="ta">நுண்ணிய வெப்பத் தரவு, போதிய தரவுள்ள மாவட்டங்களுக்கு மட்டுமே</span>{" "}
             <span lang="en">/ Micro heat only in seeded districts</span>
           </p>
           {DISTRICTS.map((d) => {
@@ -119,7 +119,7 @@ export function DistrictSelector({ value, onChange }: DistrictSelectorProps) {
                     lang="ta"
                     className="shrink-0 rounded-full bg-warning-soft px-2 py-0.5 text-[10px] font-bold text-warning"
                   >
-                    তাপ নেই
+                    வெப்பத் தரவு இல்லை
                   </span>
                 )}
                 {selected && <Check className="size-4 shrink-0 text-primary" aria-hidden />}

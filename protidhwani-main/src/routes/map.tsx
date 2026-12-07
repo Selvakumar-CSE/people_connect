@@ -44,13 +44,13 @@ export const Route = createFileRoute("/map")({
   component: SafetyMapPage,
   head: () => ({
     meta: [
-      { title: "কমিউনিটি নিরাপত্তা মানচিত্র · Community Safety Map | Protidhwani" },
+      { title: "சமூகப் பாதுகாப்பு வரைபடம் · Community Safety Map | Protidhwani" },
       {
         name: "description",
         content:
           "Explore Tamil Nadu's community safety intelligence map — area safety scores, live layers, safer route comparison and citizen reports in Tamil and English.",
       },
-      { property: "og:title", content: "কমিউনিটি নিরাপত্তা মানচিত্র · Community Safety Map" },
+      { property: "og:title", content: "சமூகப் பாதுகாப்பு வரைபடம் · Community Safety Map" },
       {
         property: "og:description",
         content:
@@ -68,7 +68,7 @@ function MapFallback() {
       <span className="flex flex-col items-center gap-2 text-muted-foreground">
         <Loader2 className="size-6 animate-spin" aria-hidden />
         <span lang="ta" className="text-sm font-bold">
-          মানচিত্র লোড হচ্ছে…
+          வரைபடம் ஏற்றப்படுகிறது…
         </span>
         <span lang="en" className="text-[10px] uppercase tracking-wider">
           Loading map
@@ -166,13 +166,13 @@ function SafetyMapPage() {
           ? {
               id: Date.now(),
               tone: "success",
-              bn: `${next.nameBn} — এলাকা ও মাইক্রো তাপ দেখানো হচ্ছে।`,
+              bn: `${next.nameBn} — பகுதி மற்றும் நுண்ணிய வெப்பத் தரவு காட்டப்படுகிறது.`,
               en: `${next.nameEn} — area and micro heat available.`,
             }
           : {
               id: Date.now(),
               tone: "caution",
-              bn: `${next.nameBn}-এ এখনো সড়ক/পাড়া পর্যায়ের তাপ ডেটা নেই।`,
+              bn: `${next.nameBn}-இல் சாலை/பகுதி அளவிலான வெப்பத் தரவு இன்னும் இல்லை.`,
               en: `No street/para level heat data yet for ${next.nameEn}.`,
             },
       );
@@ -218,7 +218,7 @@ function SafetyMapPage() {
       setSheetOpen(false);
       if (!set) {
         setRouteSet(null);
-        setRouteEmptyFor(area ? { bn: area.nameBn, en: area.nameEn } : { bn: "এই এলাকা", en: "this area" });
+        setRouteEmptyFor(area ? { bn: area.nameBn, en: area.nameEn } : { bn: "இந்தப் பகுதி", en: "this area" });
         return;
       }
       setRouteEmptyFor(null);
@@ -266,7 +266,7 @@ function SafetyMapPage() {
       setAdvisory({
         id: Date.now(),
         tone: "caution",
-        bn: "অবস্থান পাওয়া যায়নি — ঢাকা কেন্দ্র দেখানো হচ্ছে।",
+        bn: "இருப்பிடத்தைக் கண்டறிய முடியவில்லை — டாக்கா மையம் காட்டப்படுகிறது.",
         en: "Location unavailable — showing central Dhaka instead.",
       });
     }
@@ -286,7 +286,7 @@ function SafetyMapPage() {
       setAdvisory({
         id: Date.now(),
         tone: "success",
-        bn: "ধন্যবাদ! আপনার রিপোর্ট মানচিত্রে যুক্ত হয়েছে।",
+        bn: "நன்றி! உங்கள் புகார் வரைபடத்தில் சேர்க்கப்பட்டது.",
         en: "Thank you — your report is now on the map.",
       });
     },
@@ -303,7 +303,7 @@ function SafetyMapPage() {
 
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-secondary">
-      <h1 className="sr-only">কমিউনিটি নিরাপত্তা মানচিত্র · Community Safety Intelligence Map</h1>
+      <h1 className="sr-only">சமூகப் பாதுகாப்பு வரைபடம் · Community Safety Intelligence Map</h1>
 
       <ClientOnly fallback={<MapFallback />}>
         <Suspense fallback={<MapFallback />}>
@@ -334,7 +334,7 @@ function SafetyMapPage() {
           <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
             <button
               onClick={() => router.history.back()}
-              aria-label="পেছনে যান / Go back"
+              aria-label="பின்னால் செல்லவும் / Go back"
               className="grid size-11 shrink-0 place-items-center rounded-full border border-border bg-card/95 text-foreground shadow-lift backdrop-blur transition-transform active:scale-95"
             >
               <ChevronLeft className="size-5" />
@@ -343,7 +343,7 @@ function SafetyMapPage() {
             <button
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
-              aria-label="মানচিত্র নিয়ন্ত্রণ / Map controls"
+              aria-label="வரைபடக் கட்டுப்பாடுகள் / Map controls"
               className={`grid size-11 shrink-0 place-items-center rounded-full border shadow-lift backdrop-blur transition-transform active:scale-95 ${
                 menuOpen
                   ? "border-primary bg-primary text-primary-foreground"
