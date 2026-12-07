@@ -68,7 +68,9 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 
 The service-role key is required for username sign-in and is server-only. Never prefix it with
 `VITE_`, expose it to browser code, commit its value, or share it in chat. Add it as a server
-environment variable in Vercel and in your local `.env`.
+environment variable in Vercel (**Settings → Environment Variables**, for Production and Preview
+as needed) and in your local `.env`, then redeploy/restart. Existing accounts can use their email
+and password while username sign-in is not configured.
 
 New accounts choose a unique username at signup and can use it with their password to sign in.
 Existing accounts can still sign in with their email until they set a username in their profile.

@@ -64,11 +64,23 @@ function LoginPage() {
     }
     setSubmitting(true);
     try {
-      const session = await signInWithUsername({ data: { username, password } });
-      const { error: sessionError } = await supabase.auth.setSession(session);
-      if (sessionError) {
-        setError(getErrorMessage(sessionError));
-        return;
+      const identifier = username.trim();
+      if (identifier.includes("@")) {
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+          email: identifier,
+          password,
+        });
+        if (signInError) {
+          setError(getErrorMessage(signInError));
+          return;
+        }
+      } else {
+        const session = await signInWithUsername({ data: { username: identifier, password } });
+        const { error: sessionError } = await supabase.auth.setSession(session);
+        if (sessionError) {
+          setError(getErrorMessage(sessionError));
+          return;
+        }
       }
       navigate({ to: destination, replace: true });
     } catch (signInError) {
