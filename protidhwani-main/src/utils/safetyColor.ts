@@ -17,14 +17,14 @@ export interface SafetyBand {
 }
 
 export function safetyBand(score: number): SafetyBand {
-  if (score >= 80) return { bn: "খুব নিরাপদ", en: "Very Safe", color: safetyColor(score) };
-  if (score >= 60) return { bn: "মাঝারি", en: "Moderate", color: safetyColor(score) };
-  if (score >= 40) return { bn: "নজর প্রয়োজন", en: "Needs Attention", color: safetyColor(score) };
-  if (score >= 20) return { bn: "উচ্চ ঝুঁকি", en: "High Risk", color: safetyColor(score) };
-  return { bn: "সংকটাপন্ন", en: "Critical", color: safetyColor(score) };
+  if (score >= 80) return { bn: "மிகவும் பாதுகாப்பானது", en: "Very Safe", color: safetyColor(score) };
+  if (score >= 60) return { bn: "மிதமானது", en: "Moderate", color: safetyColor(score) };
+  if (score >= 40) return { bn: "கவனம் தேவை", en: "Needs Attention", color: safetyColor(score) };
+  if (score >= 20) return { bn: "அதிக ஆபத்து", en: "High Risk", color: safetyColor(score) };
+  return { bn: "மிகவும் ஆபத்தானது", en: "Critical", color: safetyColor(score) };
 }
 
-/** Bangla numerals — the UI is Bangla-dominant, so numbers follow suit. */
+/** Tamil numerals for the Tamil-first UI. */
 export function toBnNumber(value: number): string {
-  return value.toLocaleString("bn-BD");
+  return value.toLocaleString("ta-IN");
 }

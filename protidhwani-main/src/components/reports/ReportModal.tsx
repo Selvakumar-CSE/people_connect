@@ -25,9 +25,9 @@ const REPORT_CATEGORIES: IncidentCategory[] = [
 ];
 
 const SEVERITIES: { value: Incident["severity"]; bn: string; en: string }[] = [
-  { value: 1, bn: "কম", en: "Low" },
-  { value: 3, bn: "মাঝারি", en: "Medium" },
-  { value: 5, bn: "গুরুতর", en: "Severe" },
+  { value: 1, bn: "குறைவு", en: "Low" },
+  { value: 3, bn: "மிதமானது", en: "Medium" },
+  { value: 5, bn: "கடுமையானது", en: "Severe" },
 ];
 
 export interface ReportModalProps {
@@ -101,7 +101,7 @@ export function ReportModal({
           <DialogTitle asChild>
             <div>
               <span lang="ta" className="block text-xl font-bold">
-                রিপোর্ট যুক্ত করুন
+                புகாரைச் சேர்
               </span>
               <span lang="en" className="block text-xs font-medium text-muted-foreground">
                 Add a community report
@@ -111,7 +111,7 @@ export function ReportModal({
           <DialogDescription asChild>
             <p>
               <span lang="ta" className="block text-xs">
-                এই ডেমোতে রিপোর্ট শুধু আপনার ব্রাউজারে থাকে।
+                இந்த மாதிரியில் புகார் உங்கள் உலாவியில் மட்டுமே சேமிக்கப்படும்.
               </span>
               <span lang="en" className="block text-[10px] text-muted-foreground">
                 In this demo, reports stay in your browser only.
@@ -133,7 +133,7 @@ export function ReportModal({
             )}
             <span>
               <span lang="ta" className="block text-xs font-bold">
-                আমার বর্তমান অবস্থান ব্যবহার করুন
+                எனது தற்போதைய இருப்பிடத்தைப் பயன்படுத்து
               </span>
               <span lang="en" className="block text-[9px] uppercase tracking-wider text-muted-foreground">
                 Use my current location
@@ -150,8 +150,8 @@ export function ReportModal({
             >
               <span lang="ta" className="block text-xs font-bold">
                 {locationNote === "fallback"
-                  ? "অবস্থান পাওয়া যায়নি — ঢাকা কেন্দ্র ব্যবহার করা হচ্ছে।"
-                  : "আপনার অবস্থান যুক্ত হয়েছে।"}
+                  ? "இருப்பிடத்தைக் கண்டறிய முடியவில்லை — டாக்கா மையம் பயன்படுத்தப்படுகிறது."
+                  : "உங்கள் இருப்பிடம் சேர்க்கப்பட்டது."}
               </span>
               <span lang="en" className="block text-[10px] opacity-80">
                 {locationNote === "fallback"
@@ -167,7 +167,7 @@ export function ReportModal({
 
         <fieldset className="space-y-2">
           <legend lang="ta" className="text-xs font-bold">
-            ধরন <span lang="en" className="font-normal text-muted-foreground">· Category</span>
+            வகை <span lang="en" className="font-normal text-muted-foreground">· Category</span>
           </legend>
           <div className="grid grid-cols-2 gap-2">
             {REPORT_CATEGORIES.map((c) => {
@@ -197,7 +197,7 @@ export function ReportModal({
 
         <fieldset className="space-y-2">
           <legend lang="ta" className="text-xs font-bold">
-            মাত্রা <span lang="en" className="font-normal text-muted-foreground">· Severity</span>
+            தீவிரம் <span lang="en" className="font-normal text-muted-foreground">· Severity</span>
           </legend>
           <div className="grid grid-cols-3 gap-2">
             {SEVERITIES.map((s) => (
@@ -232,7 +232,7 @@ export function ReportModal({
           />
           <span>
             <span lang="ta" className="block text-xs font-bold">
-              পরিচয় গোপন রাখুন
+              எனது அடையாளத்தை மறைக்கவும்
             </span>
             <span lang="en" className="block text-[9px] uppercase tracking-wider text-muted-foreground">
               Stay anonymous
@@ -245,7 +245,7 @@ export function ReportModal({
           className="min-h-12 w-full rounded-2xl bg-primary px-4 text-primary-foreground transition-transform active:scale-[0.98]"
         >
           <span lang="ta" className="block text-sm font-bold">
-            রিপোর্ট জমা দিন
+            புகாரைச் சமர்ப்பி
           </span>
           <span lang="en" className="block text-[9px] uppercase tracking-wider opacity-80">
             Submit report

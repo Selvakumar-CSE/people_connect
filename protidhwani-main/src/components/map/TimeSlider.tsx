@@ -21,7 +21,7 @@ export function TimeSlider({ value, onChange }: TimeSliderProps) {
     <div className="rounded-2xl border border-border bg-card/90 p-3 backdrop-blur">
       <div className="flex items-baseline justify-between">
         <span lang="ta" className="text-xs font-bold">
-          সময়সীমা
+          காலப்பகுதி
         </span>
         <span lang="en" className="text-[9px] uppercase tracking-wider text-muted-foreground">
           Time window
@@ -34,7 +34,7 @@ export function TimeSlider({ value, onChange }: TimeSliderProps) {
         max={TIME_WINDOWS.length - 1}
         step={1}
         value={index}
-        aria-label="সময়সীমা নির্বাচন / Select time window"
+        aria-label="காலப்பகுதியைத் தேர்ந்தெடு / Select time window"
         onChange={(e) => onChange(TIME_WINDOWS[Number(e.target.value)].id)}
         className="mt-2 h-11 w-full cursor-pointer accent-[var(--color-primary)]"
       />

@@ -15,7 +15,7 @@ export default defineMcp({
   title: "Civic Connect Bangladesh",
   version: "0.1.0",
   instructions:
-    "Tools for Protidhwani (প্রতিধ্বনি), a citizen-powered civic network for Bangladesh. Read and publish community posts, comment, support posts, file and track civic complaints, and read the signed-in citizen's profile. Content is bilingual: Bangla first, English second.",
+    "Tools for Protidhwani, a citizen-powered civic network. Read and publish community posts, comment, support posts, file and track civic complaints, and read the signed-in citizen's profile. Content is available in Tamil and English.",
   auth: auth.oauth.issuer({
     issuer: `https://${supabaseProjectRef()}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",

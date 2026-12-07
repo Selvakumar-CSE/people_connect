@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/explore/")({
   head: () => ({
     meta: [
-      { title: "অন্বেষণ · Explore — Protidhwani" },
+      { title: "ஆராயுங்கள் · Explore — Protidhwani" },
       { name: "description", content: "Explore verified civic reports, alerts and misinformation checks across Bangladesh." },
-      { property: "og:title", content: "অন্বেষণ · Explore — Protidhwani" },
+      { property: "og:title", content: "ஆராயுங்கள் · Explore — Protidhwani" },
       { property: "og:description", content: "Verified civic reports, nearby alerts and misinformation checks." },
     ],
   }),
@@ -20,12 +20,12 @@ export const Route = createFileRoute("/explore/")({
 });
 
 const chips = [
-  { bn: "সব", en: "All", match: () => true },
-  { bn: "যাচাইকৃত", en: "Verified", match: (p: Post) => p.status === "verified" },
-  { bn: "জরুরি", en: "Emergency", match: (p: Post) => p.kind === "emergency" },
-  { bn: "ভুল তথ্য", en: "Misinformation", match: (p: Post) => p.status !== "verified" },
-  { bn: "অধিকার", en: "Rights", match: (p: Post) => p.kind === "rights" },
-  { bn: "নিখোঁজ", en: "Missing", match: (p: Post) => p.kind === "missing" },
+  { bn: "அனைத்தும்", en: "All", match: () => true },
+  { bn: "சரிபார்க்கப்பட்டது", en: "Verified", match: (p: Post) => p.status === "verified" },
+  { bn: "அவசரம்", en: "Emergency", match: (p: Post) => p.kind === "emergency" },
+  { bn: "தவறான தகவல்", en: "Misinformation", match: (p: Post) => p.status !== "verified" },
+  { bn: "உரிமைகள்", en: "Rights", match: (p: Post) => p.kind === "rights" },
+  { bn: "காணவில்லை", en: "Missing", match: (p: Post) => p.kind === "missing" },
 ] as const;
 
 const PAGE_SIZE = 6;
@@ -124,13 +124,13 @@ function Explore() {
   }, [hasMore, loadMore, filterKey]);
 
   return (
-    <AppShell title={{ bn: "অন্বেষণ", en: "Explore" }}>
+    <AppShell title={{ bn: "ஆராயுங்கள்", en: "Explore" }}>
       <section className="mb-4 flex items-start gap-3 rounded-[1.75rem] border border-border bg-card p-4 shadow-card">
         <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-soft text-primary">
           <Globe2 className="size-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p lang="ta" className="text-sm font-bold">সারা দেশের ফিড</p>
+          <p lang="ta" className="text-sm font-bold">நாடு முழுவதும் பதிவுகள்</p>
           <p lang="en" className="text-[10px] uppercase tracking-wider text-muted-foreground">
             Nationwide · reports from every district
           </p>
@@ -141,7 +141,7 @@ function Explore() {
           className="flex shrink-0 items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-[11px] font-bold text-primary"
         >
           <MapPin className="size-3.5" />
-          <span lang="ta">আমার এলাকা</span>
+          <span lang="ta">எனது பகுதி</span>
         </Link>
       </section>
 
@@ -150,7 +150,7 @@ function Explore() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="খুঁজুন · Search reports, areas, tags"
+          placeholder="தேடுக · Search reports, areas, tags"
           className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
         />
       </label>
@@ -178,13 +178,13 @@ function Explore() {
 
 
       <section className="mt-5 rounded-[2rem] border border-border bg-card p-5 shadow-card">
-        <h2 lang="ta" className="text-base font-bold">কাছের সতর্কতা</h2>
+        <h2 lang="ta" className="text-base font-bold">அருகிலுள்ள எச்சரிக்கைகள்</h2>
         <p lang="en" className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Nearby Alerts</p>
         <div className="mt-4 space-y-3">
           {[
-            { bn: "ধানমন্ডিতে জলাবদ্ধতা", en: "Waterlogging in Dhanmondi", tone: "warning" },
-            { bn: "উত্তরায় ছিনতাইয়ের রিপোর্ট", en: "Snatching reported in Uttara", tone: "emergency" },
-            { bn: "সদরঘাটে যাচাইকৃত ত্রাণ কেন্দ্র", en: "Verified relief centre at Sadarghat", tone: "verified" },
+            { bn: "தான்மொண்டியில் நீர்த்தேக்கம்", en: "Waterlogging in Dhanmondi", tone: "warning" },
+            { bn: "உத்தராவில் வழிப்பறி புகார்", en: "Snatching reported in Uttara", tone: "emergency" },
+            { bn: "சதர்காட்டில் சரிபார்க்கப்பட்ட நிவாரண மையம்", en: "Verified relief centre at Sadarghat", tone: "verified" },
           ].map((a) => (
             <div key={a.en} className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-3">
               <span
@@ -213,12 +213,12 @@ function Explore() {
           <div ref={sentinelRef} className="py-2">
             {loadingMore ? (
               <p className="text-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                <span lang="ta" className="mr-2 text-xs normal-case tracking-normal">আরও পোস্ট লোড হচ্ছে…</span>
+                <span lang="ta" className="mr-2 text-xs normal-case tracking-normal">மேலும் பதிவுகள் ஏற்றப்படுகின்றன…</span>
                 Loading more posts
               </p>
             ) : (
               <div className="rounded-[2rem] border border-border bg-card px-6 py-6 text-center">
-                <p lang="ta" className="text-sm font-bold">আরও পোস্ট আছে</p>
+                <p lang="ta" className="text-sm font-bold">மேலும் பதிவுகள் உள்ளன</p>
                 <p lang="en" className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">
                   {matches.length - visible.length} more reports
                 </p>
@@ -227,7 +227,7 @@ function Explore() {
                   onClick={loadMore}
                   className="mt-4 rounded-full border border-border px-5 py-2 text-xs font-semibold transition-colors hover:border-primary/50"
                 >
-                  <span lang="ta">আরও দেখুন</span>
+                  <span lang="ta">மேலும் காண்க</span>
                   <span lang="en" className="ml-1.5 text-[10px] uppercase tracking-wider text-muted-foreground">Load more</span>
                 </button>
               </div>
@@ -236,13 +236,13 @@ function Explore() {
         )}
         {!hasMore && visible.length > 0 && (
           <p className="py-4 text-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-            <span lang="ta" className="mr-2 text-xs normal-case tracking-normal">সব পোস্ট দেখা হয়েছে</span>
+            <span lang="ta" className="mr-2 text-xs normal-case tracking-normal">அனைத்துப் பதிவுகளும் காட்டப்பட்டன</span>
             End of feed
           </p>
         )}
         {visible.length === 0 && (
           <div className="rounded-[2rem] border border-dashed border-border bg-card px-6 py-10 text-center">
-            <p lang="ta" className="text-sm font-bold">কোনো ফলাফল পাওয়া যায়নি</p>
+            <p lang="ta" className="text-sm font-bold">முடிவுகள் எதுவும் இல்லை</p>
             <p lang="en" className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">No matching reports</p>
           </div>
         )}

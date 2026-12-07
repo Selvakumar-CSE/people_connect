@@ -28,7 +28,7 @@ export function AuthorLink({
         "group/author rounded-2xl outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
-      aria-label="প্রোফাইল দেখুন · View profile"
+      aria-label="சுயவிவரத்தைப் பார் · View profile"
     >
       {children}
     </Link>

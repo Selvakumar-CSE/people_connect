@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { containsBengaliScript } from "@/lib/language";
 import {
   demoAddResponder,
   demoCreateAlert,
@@ -61,13 +62,13 @@ export interface NewAlertInput {
 export const BLOOD_GROUPS = ["A+", "A−", "B+", "B−", "AB+", "AB−", "O+", "O−"] as const;
 
 export const KIND_LABELS: Record<SosKind, { bn: string; en: string; icon: string }> = {
-  sos: { bn: "এসওএস", en: "SOS", icon: "🚨" },
-  medical: { bn: "মেডিকেল", en: "Medical", icon: "🚑" },
-  fire: { bn: "ফায়ার সার্ভিস", en: "Fire", icon: "🔥" },
-  police: { bn: "পুলিশ", en: "Police", icon: "🚓" },
-  missing: { bn: "নিখোঁজ ব্যক্তি", en: "Missing person", icon: "👤" },
-  blood: { bn: "রক্তের ডাক", en: "Blood alert", icon: "🩸" },
-  text: { bn: "জরুরি বার্তা", en: "Emergency text", icon: "✉️" },
+  sos: { bn: "அவசர உதவி", en: "SOS", icon: "🚨" },
+  medical: { bn: "மருத்துவம்", en: "Medical", icon: "🚑" },
+  fire: { bn: "தீயணைப்பு", en: "Fire", icon: "🔥" },
+  police: { bn: "காவல்துறை", en: "Police", icon: "🚓" },
+  missing: { bn: "காணாமல் போனவர்", en: "Missing person", icon: "👤" },
+  blood: { bn: "இரத்த உதவி", en: "Blood alert", icon: "🩸" },
+  text: { bn: "அவசர செய்தி", en: "Emergency text", icon: "✉️" },
 };
 
 /** True when supabase/emergency.sql has not been applied yet. */
@@ -89,11 +90,15 @@ type Row = Record<string, unknown> & {
 
 function mapRow(row: Row): SosAlert {
   const p = row.profile ?? null;
+  const tamilName =
+    p?.full_name_bn && !containsBengaliScript(p.full_name_bn)
+      ? p.full_name_bn
+      : p?.full_name || p?.username || "குடிமகன்";
   return {
     ...(row as unknown as SosAlert),
     author: p
       ? {
-          bn: p.full_name_bn || p.full_name || p.username || "একজন নাগরিক",
+          bn: tamilName,
           en: p.full_name || p.username || "A citizen",
         }
       : null,
@@ -225,7 +230,7 @@ export async function setAlertStatus(alert: SosAlert, status: SosStatus): Promis
   }
 }
 
-/** "আমি যাচ্ছি" — a neighbour acknowledges an alert. */
+/** A neighbour can acknowledge an alert. */
 export async function respondToAlert(alert: SosAlert, userId: string | null): Promise<void> {
   if (alert.is_demo || isDemoAlert(alert.id) || !userId) {
     demoAddResponder(alert.id);

@@ -17,12 +17,12 @@ export const Route = createFileRoute("/auth/forgot-password")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "পাসওয়ার্ড রিসেট Reset password — Protidhwani" },
+      { title: "Reset password — Protidhwani" },
       {
         name: "description",
         content: "Request a password reset link for your Protidhwani civic account.",
       },
-      { property: "og:title", content: "পাসওয়ার্ড রিসেট Reset password — Protidhwani" },
+      { property: "og:title", content: "Reset password — Protidhwani" },
       { property: "og:description", content: "Recover access to your Protidhwani account." },
     ],
   }),
@@ -56,22 +56,31 @@ function ForgotPasswordPage() {
 
   return (
     <AuthCard
-      bn="পাসওয়ার্ড ভুলে গেছেন?"
+      ta="கடவுச்சொல்லை மறந்துவிட்டீர்களா?"
       en="Forgot your password?"
-      subtitle="রিসেট লিংক ইমেইলে পাঠানো হবে"
+      subtitle={{
+        ta: "கடவுச்சொல் மீட்டமைப்பு இணைப்பு உங்கள் மின்னஞ்சலுக்கு அனுப்பப்படும்.",
+        en: "A password reset link will be sent to your email.",
+      }}
     >
       {error ? <FormAlert tone="error" message={error} /> : null}
       {sent ? (
         <FormAlert
           tone="success"
-          message="লিংক পাঠানো হয়েছে — If that email exists, a reset link is on its way."
+          message={
+            <>
+              <span lang="ta">மின்னஞ்சல் கணக்கில் இருந்தால், மீட்டமைப்பு இணைப்பு அனுப்பப்படும்.</span>
+              <span lang="en">If that email exists, a reset link is on its way.</span>
+            </>
+          }
         />
       ) : null}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <Label htmlFor="email">
-            <span lang="ta">ইমেইল</span> <span className="text-muted-foreground">Email</span>
+            <span lang="ta">மின்னஞ்சல்</span>
+            <span lang="en">Email</span>
           </Label>
           <Input
             id="email"
@@ -85,14 +94,15 @@ function ForgotPasswordPage() {
         </div>
         <Button type="submit" disabled={submitting} className="w-full">
           {submitting ? <Loader2 className="size-4 animate-spin" /> : null}
-          <span lang="ta">রিসেট লিংক পাঠান</span>{" "}
-          <span className="opacity-70">Send reset link</span>
+          <span lang="ta">மீட்டமைப்பு இணைப்பை அனுப்பவும்</span>
+          <span lang="en">Send reset link</span>
         </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
         <Link to="/auth/login" className="font-semibold text-primary hover:underline">
-          লগইনে ফিরে যান Back to login
+          <span lang="ta">உள்நுழைவுக்குத் திரும்பு</span>
+          <span lang="en">Back to login</span>
         </Link>
       </p>
     </AuthCard>

@@ -40,7 +40,7 @@ function seed(): SosAlert[] {
     {
       id: "demo-alert-blood-1",
       user_id: "demo-rumana",
-      author: { bn: "রুমানা হক", en: "Rumana Haque" },
+      author: { bn: "ருமானா ஹக்", en: "Rumana Haque" },
       kind: "blood",
       status: "responding",
       message: "சென்னை அரசு மருத்துவமனைக்கு அவசரமாக O− ரத்தம் தேவை · Urgent O− blood needed",

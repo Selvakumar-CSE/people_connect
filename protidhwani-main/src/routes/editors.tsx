@@ -5,13 +5,13 @@ import { AppShell } from "@/components/AppShell";
 export const Route = createFileRoute("/editors")({
   head: () => ({
     meta: [
-      { title: "সম্পাদক দল · Community Editors — Protidhwani" },
+      { title: "சமூகத் தொகுப்பாளர்கள் · Community Editors — Protidhwani" },
       {
         name: "description",
         content:
           "Meet the volunteer editors who verify reports on Protidhwani, learn the verification standard and apply to join the review team.",
       },
-      { property: "og:title", content: "সম্পাদক দল · Community Editors — Protidhwani" },
+      { property: "og:title", content: "சமூகத் தொகுப்பாளர்கள் · Community Editors — Protidhwani" },
       {
         property: "og:description",
         content: "How Protidhwani verifies civic reports, and how to join the volunteer editor team.",
@@ -24,25 +24,25 @@ export const Route = createFileRoute("/editors")({
 });
 
 const desks = [
-  { bn: "ঢাকা ডেস্ক", en: "Dhaka desk", members: 14, focus: "Traffic, utilities, harassment reports" },
-  { bn: "চট্টগ্রাম ডেস্ক", en: "Chattogram desk", members: 9, focus: "Port area, waterlogging, safety" },
-  { bn: "উত্তরাঞ্চল ডেস্ক", en: "Northern desk", members: 7, focus: "Flood, agriculture, local governance" },
-  { bn: "জাতীয় ফ্যাক্ট-চেক", en: "National fact-check", members: 11, focus: "Viral claims, images, official notices" },
+  { bn: "டாக்கா பிரிவு", en: "Dhaka desk", members: 14, focus: "Traffic, utilities, harassment reports" },
+  { bn: "சிட்டகாங் பிரிவு", en: "Chattogram desk", members: 9, focus: "Port area, waterlogging, safety" },
+  { bn: "வடக்கு பிரிவு", en: "Northern desk", members: 7, focus: "Flood, agriculture, local governance" },
+  { bn: "தேசிய உண்மைச் சரிபார்ப்பு", en: "National fact-check", members: 11, focus: "Viral claims, images, official notices" },
 ];
 
 const standard = [
-  { bn: "দুইটি স্বাধীন সূত্র", en: "Two independent sources", d: "Every verified label needs at least two independent confirmations." },
-  { bn: "মূল প্রমাণ", en: "Original evidence", d: "Photos and videos are checked for origin, date and location before publishing." },
-  { bn: "স্বার্থের দ্বন্দ্ব", en: "Conflict of interest", d: "Editors recuse themselves from reports involving their own ward or employer." },
-  { bn: "সংশোধন নীতি", en: "Corrections policy", d: "Mistakes are corrected publicly with a visible edit note, never silently deleted." },
+  { bn: "இரண்டு சுயாதீன ஆதாரங்கள்", en: "Two independent sources", d: "Every verified label needs at least two independent confirmations." },
+  { bn: "அசல் ஆதாரம்", en: "Original evidence", d: "Photos and videos are checked for origin, date and location before publishing." },
+  { bn: "நலன் முரண்பாடு", en: "Conflict of interest", d: "Editors recuse themselves from reports involving their own ward or employer." },
+  { bn: "திருத்தக் கொள்கை", en: "Corrections policy", d: "Mistakes are corrected publicly with a visible edit note, never silently deleted." },
 ];
 
 function EditorsPage() {
   return (
-    <AppShell title={{ bn: "সম্পাদক দল", en: "Community Editors" }} showBack>
+    <AppShell title={{ bn: "சமூகத் தொகுப்பாளர்கள்", en: "Community Editors" }} showBack>
       <section className="rounded-3xl border border-border bg-card p-6 shadow-card">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-verified/10 px-2.5 py-1 text-xs font-semibold text-verified">
-          <BadgeCheck className="size-3.5" /> যাচাই দল · Verification team
+          <BadgeCheck className="size-3.5" /> சரிபார்ப்புக் குழு · Verification team
         </span>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           Protidhwani has no newsroom. Reports are reviewed by volunteer editors from the same
@@ -75,7 +75,7 @@ function EditorsPage() {
           <ClipboardCheck className="size-5 text-primary" />
           <span>
             <span lang="ta" className="bn">
-              যাচাই মানদণ্ড
+              சரிபார்ப்பு அளவுகோல்கள்
             </span>{" "}
             <span className="text-muted-foreground">Verification standard</span>
           </span>
@@ -100,7 +100,7 @@ function EditorsPage() {
           <Eye className="size-5 text-primary" />
           <span>
             <span lang="ta" className="bn">
-              সম্পাদক হতে চান?
+              தொகுப்பாளராக விரும்புகிறீர்களா?
             </span>{" "}
             <span className="text-muted-foreground">Join the team</span>
           </span>
@@ -114,13 +114,13 @@ function EditorsPage() {
             href="mailto:ragibkuet@gmail.com?subject=Protidhwani%20editor%20application"
             className="rounded-2xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-transform active:scale-95"
           >
-            আবেদন করুন · Apply by email
+            மின்னஞ்சல் மூலம் விண்ணப்பிக்கவும் · Apply by email
           </a>
           <Link
             to="/trust-safety"
             className="rounded-2xl border border-border px-4 py-2.5 text-sm font-semibold transition-transform active:scale-95"
           >
-            ট্রাস্ট ও নিরাপত্তা · Trust &amp; safety
+            நம்பிக்கையும் பாதுகாப்பும் · Trust &amp; safety
           </Link>
         </div>
       </section>

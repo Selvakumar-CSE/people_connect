@@ -15,7 +15,7 @@ export function Composer() {
       >
         <PenLine className="size-5" />
         <span lang="ta" className="text-sm font-semibold">
-          পোস্ট করুন
+          பதிவிடு
         </span>
       </button>
 
@@ -31,7 +31,7 @@ export function Composer() {
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <h2 lang="ta" className="text-lg font-bold">
-                  কী জানাতে চান?
+                  என்ன பகிர விரும்புகிறீர்கள்?
                 </h2>
                 <p lang="en" className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                   Choose a civic post type

@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { containsBengaliScript } from "@/lib/language";
 import { isMissingSocialSchema, personName, type PersonCard } from "@/services/social";
 import {
   demoConversation,
@@ -67,7 +68,15 @@ export async function listThreads(meId: string): Promise<Thread[]> {
   if (realIds.length) {
     const { data, error } = await supabase.from("profiles").select(PERSON_SELECT).in("id", realIds);
     if (error) throw error;
-    for (const p of (data ?? []) as PersonCard[]) people.set(p.id, p);
+    for (const p of (data ?? []) as PersonCard[]) {
+      people.set(p.id, {
+        ...p,
+        full_name_bn:
+          p.full_name_bn && containsBengaliScript(p.full_name_bn)
+            ? p.full_name
+            : p.full_name_bn,
+      });
+    }
   }
 
   return ids
@@ -121,9 +130,9 @@ export async function sendMessage(
   body: string,
 ): Promise<DirectMessage> {
   const trimmed = body.trim();
-  if (!trimmed) throw new Error("বার্তা লিখুন · Write a message first");
+  if (!trimmed) throw new Error("முதலில் செய்தியை எழுதுங்கள் · Write a message first");
   if (trimmed.length > 4000) {
-    throw new Error("বার্তা ৪০০০ অক্ষরের কম হতে হবে · Message must be under 4000 characters");
+    throw new Error("செய்தி 4000 எழுத்துகளுக்குள் இருக்க வேண்டும் · Message must be under 4000 characters");
   }
   if (isDemoPerson(peerId)) return demoSendMessage(meId, peerId, trimmed);
   const { data, error } = await supabase

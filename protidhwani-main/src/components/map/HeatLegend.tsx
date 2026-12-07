@@ -4,11 +4,11 @@ import { ChevronDown, Info } from "lucide-react";
 import type { HeatMode } from "@/types/safety";
 import { toBnNumber } from "@/utils/bn";
 
-/** Segmented switch options — Bangla dominant, English secondary. */
+/** Segmented switch options — Tamil dominant, English secondary. */
 const MODES: { id: HeatMode; bn: string; en: string }[] = [
-  { id: "incident", bn: "ঘটনা", en: "Incident" },
-  { id: "ambient", bn: "পটভূমি", en: "Ambient" },
-  { id: "both", bn: "উভয়", en: "Both" },
+  { id: "incident", bn: "சம்பவம்", en: "Incident" },
+  { id: "ambient", bn: "சுற்றுப்புறம்", en: "Ambient" },
+  { id: "both", bn: "இரண்டும்", en: "Both" },
 ];
 
 export interface HeatLegendProps {
@@ -57,16 +57,16 @@ export function HeatLegend({
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label="তাপ মানচিত্রের ব্যাখ্যা / Heat map legend"
+        aria-label="வெப்ப வரைபட விளக்கம் / Heat map legend"
         className="flex w-full items-baseline justify-between gap-2 text-left"
       >
         <span lang="ta" className="flex items-center gap-1.5 text-[13px] font-bold leading-none">
           <Info className="size-3.5 shrink-0 text-primary" aria-hidden />
-          তাপমাত্রা
+          வெப்ப வரைபடம்
         </span>
         <span className="flex items-center gap-1">
           <span lang="ta" className="text-[10px] font-semibold text-primary">
-            {open ? "ব্যাখ্যা লুকান" : "তাপ মানে কী?"}
+            {open ? "விளக்கத்தை மறை" : "வெப்பம் என்றால் என்ன?"}
           </span>
           <ChevronDown
             aria-hidden
@@ -89,10 +89,10 @@ export function HeatLegend({
 
       <div className="mt-1.5 flex items-center justify-between">
         <span lang="ta" className="text-[11px] font-semibold text-muted-foreground">
-          নিরাপদ
+          பாதுகாப்பானது
         </span>
         <span lang="ta" className="text-[11px] font-semibold text-emergency">
-          সংকট
+          ஆபத்து
         </span>
       </div>
 
@@ -100,7 +100,7 @@ export function HeatLegend({
       {(layer || timeWindow) && (
         <div className="mt-2.5 rounded-xl bg-secondary/70 p-2">
           <p lang="ta" className="text-[10px] font-semibold leading-none text-muted-foreground">
-            এখন দেখাচ্ছে{" "}
+            தற்போது காட்டுவது{" "}
             <span lang="en" className="font-medium">
               Showing now
             </span>
@@ -135,7 +135,7 @@ export function HeatLegend({
       {/* Heat source switch: incident only / ambient only / both. */}
       <div
         role="group"
-        aria-label="তাপের উৎস / Heat source"
+        aria-label="வெப்பத்தின் மூலம் / Heat source"
         className="mt-2.5 grid grid-cols-3 gap-1 rounded-full bg-secondary p-1"
       >
         {MODES.map((m) => {
@@ -172,7 +172,7 @@ export function HeatLegend({
             lang="ta"
             className="text-[11px] font-bold leading-none"
           >
-            স্বচ্ছতা{" "}
+            ஒளிபுகும் அளவு{" "}
             <span lang="en" className="font-medium text-muted-foreground">
               Opacity
             </span>
@@ -189,7 +189,7 @@ export function HeatLegend({
           step={5}
           value={Math.round(opacity * 100)}
           onChange={(e) => onOpacityChange(Number(e.target.value) / 100)}
-          aria-label="তাপের স্বচ্ছতা / Heat opacity"
+          aria-label="வெப்பத்தின் ஒளிபுகும் அளவு / Heat opacity"
           className="mt-1.5 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-secondary accent-primary"
         />
       </div>
@@ -199,7 +199,7 @@ export function HeatLegend({
       <div className="mt-2.5">
         <div className="flex items-baseline justify-between gap-2">
           <label htmlFor="area-opacity" lang="ta" className="text-[11px] font-bold leading-none">
-            এলাকা স্তর{" "}
+            பகுதி அடுக்கு{" "}
             <span lang="en" className="font-medium text-muted-foreground">
               Area overlay
             </span>
@@ -216,7 +216,7 @@ export function HeatLegend({
           step={5}
           value={Math.round(areaOpacity * 100)}
           onChange={(e) => onAreaOpacityChange(Number(e.target.value) / 100)}
-          aria-label="এলাকা স্তরের স্বচ্ছতা / Area overlay opacity"
+          aria-label="பகுதி அடுக்கின் ஒளிபுகும் அளவு / Area overlay opacity"
           className="mt-1.5 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-secondary accent-primary"
         />
       </div>
@@ -234,13 +234,13 @@ export function HeatLegend({
             />
             <div className="min-w-0">
               <dt lang="ta" className="text-[12px] font-bold leading-tight">
-                ঘটনার তাপ{" "}
+                சம்பவ வெப்பம்{" "}
                 <span lang="en" className="font-medium text-muted-foreground">
                   Incident heat
                 </span>
               </dt>
               <dd lang="ta" className="text-[11px] leading-snug text-muted-foreground">
-                নির্বাচিত সময়ে জমা পড়া রিপোর্টের ঘনত্ব
+                தேர்ந்தெடுத்த காலப்பகுதியில் பதிவான புகார்களின் அடர்த்தி
                 <span lang="en" className="block">
                   Density of reports in the selected time window
                 </span>
@@ -256,13 +256,13 @@ export function HeatLegend({
             />
             <div className="min-w-0">
               <dt lang="ta" className="text-[12px] font-bold leading-tight">
-                পটভূমি তাপ{" "}
+                சுற்றுப்புற வெப்பம்{" "}
                 <span lang="en" className="font-medium text-muted-foreground">
                   Ambient heat
                 </span>
               </dt>
               <dd lang="ta" className="text-[11px] leading-snug text-muted-foreground">
-                সড়ক ও পাড়ার নিরাপত্তা স্কোর থেকে তৈরি স্থায়ী ঝুঁকি স্তর
+                சாலை மற்றும் குடியிருப்புப் பகுதிகளின் பாதுகாப்பு மதிப்பெண்களிலிருந்து உருவாக்கப்பட்ட நிலையான அபாய அடுக்கு
                 <span lang="en" className="block">
                   Baseline risk from street & para safety scores
                 </span>

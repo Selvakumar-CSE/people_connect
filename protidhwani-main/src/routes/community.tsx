@@ -59,13 +59,13 @@ export const Route = createFileRoute("/community")({
   }),
   head: () => ({
     meta: [
-      { title: "কমিউনিটি · Community — Protidhwani" },
+      { title: "சமூகம் · Community — Protidhwani" },
       {
         name: "description",
         content:
           "Live community feed of civic reports, emergencies, discussions and verified information from citizens across Bangladesh.",
       },
-      { property: "og:title", content: "কমিউনিটি · Community — Protidhwani" },
+      { property: "og:title", content: "சமூகம் · Community — Protidhwani" },
       {
         property: "og:description",
         content: "Reports, discussions, polls and events from citizens across Bangladesh.",
@@ -78,16 +78,16 @@ export const Route = createFileRoute("/community")({
 });
 
 const SORTS: { value: FeedSort; bn: string; en: string }[] = [
-  { value: "recent", bn: "সাম্প্রতিক", en: "Recent" },
-  { value: "top", bn: "সর্বাধিক সমর্থিত", en: "Top" },
-  { value: "discussed", bn: "আলোচিত", en: "Discussed" },
+  { value: "recent", bn: "சமீபத்தியவை", en: "Recent" },
+  { value: "top", bn: "அதிக ஆதரவு பெற்றவை", en: "Top" },
+  { value: "discussed", bn: "அதிகம் பேசப்பட்டவை", en: "Discussed" },
 ];
 
 const FLAG_REASONS = [
-  { value: "misinformation", bn: "ভুল তথ্য", en: "Misinformation" },
-  { value: "spam", bn: "স্প্যাম", en: "Spam" },
-  { value: "harassment", bn: "হয়রানি", en: "Harassment" },
-  { value: "other", bn: "অন্যান্য", en: "Other" },
+  { value: "misinformation", bn: "தவறான தகவல்", en: "Misinformation" },
+  { value: "spam", bn: "தேவையற்ற செய்தி", en: "Spam" },
+  { value: "harassment", bn: "துன்புறுத்தல்", en: "Harassment" },
+  { value: "other", bn: "மற்றவை", en: "Other" },
 ];
 
 function Community() {
@@ -130,10 +130,10 @@ function Community() {
   const handleDetect = useCallback(async () => {
     const next = await detect();
     if (next) {
-      toast.success("আপনার এলাকা শনাক্ত হয়েছে", { description: "Area detected from your location" });
+      toast.success("உங்கள் பகுதி கண்டறியப்பட்டது", { description: "Area detected from your location" });
       setAreaSheetOpen(false);
     } else {
-      toast.error("অবস্থান পাওয়া যায়নি", {
+      toast.error("இருப்பிடத்தைக் கண்டறிய முடியவில்லை", {
         description: "Location unavailable or denied — choose your area manually",
       });
       setAreaSheetOpen(true);
@@ -217,7 +217,7 @@ function Community() {
       toast.error(message, {
         description: "Sign in to continue",
         action: {
-          label: "সাইন ইন",
+          label: "உள்நுழை",
           onClick: () => navigate({ to: "/auth/login", search: { redirect: "/community" } }),
         },
       });
@@ -274,7 +274,7 @@ function Community() {
       return editing ? updatePost(editing.id, payload) : createPost(user!.id, payload);
     },
     onSuccess: () => {
-      toast.success(editing ? "পোস্ট হালনাগাদ হয়েছে" : "পোস্ট প্রকাশিত হয়েছে", {
+      toast.success(editing ? "பதிவு புதுப்பிக்கப்பட்டது" : "பதிவு வெளியிடப்பட்டது", {
         description: editing ? "Post updated" : "Your post is live",
       });
       uploadedRef.current = new Map();
@@ -289,7 +289,7 @@ function Community() {
   const removePost = useMutation({
     mutationFn: (post: PostWithAuthor) => deletePost(post.id),
     onSuccess: () => {
-      toast.success("পোস্ট মুছে ফেলা হয়েছে", { description: "Post deleted" });
+      toast.success("பதிவு நீக்கப்பட்டது", { description: "Post deleted" });
       setDeleteFor(null);
       invalidateFeed();
     },
@@ -300,7 +300,7 @@ function Community() {
     mutationFn: (post: PostWithAuthor) => toggleSupport(post.id, user!.id),
     onMutate: (post) => setBusyPostId(post.id),
     onSuccess: (result) => {
-      toast.success(result === "added" ? "সমর্থন যোগ হয়েছে" : "সমর্থন প্রত্যাহার হয়েছে", {
+      toast.success(result === "added" ? "ஆதரவு சேர்க்கப்பட்டது" : "ஆதரவு திரும்பப் பெறப்பட்டது", {
         description: result === "added" ? "Support added" : "Support removed",
       });
       queryClient.invalidateQueries({ queryKey: ["community", "supports", user?.id] });
@@ -331,7 +331,7 @@ function Community() {
   const submitFlag = useMutation({
     mutationFn: () => flagPost(flagFor!.id, user!.id, flagReason),
     onSuccess: () => {
-      toast.success("রিপোর্ট পাঠানো হয়েছে", { description: "Thanks — moderators will review it" });
+      toast.success("புகார் அனுப்பப்பட்டது", { description: "Thanks — moderators will review it" });
       setFlagFor(null);
       queryClient.invalidateQueries({ queryKey: ["community", "flags", user?.id] });
     },
@@ -346,14 +346,14 @@ function Community() {
         return;
       }
       await navigator.clipboard.writeText(url);
-      toast.success("লিংক কপি হয়েছে", { description: "Link copied to clipboard" });
+      toast.success("இணைப்பு நகலெடுக்கப்பட்டது", { description: "Link copied to clipboard" });
     } catch {
       /* user cancelled the share sheet */
     }
   };
 
   const openComposer = (nextKind: CommunityPostKind) => {
-    if (!requireAuth("পোস্ট করতে সাইন ইন করুন")) return;
+    if (!requireAuth("பதிவிட உள்நுழைக")) return;
     setEditing(null);
     setComposerKind(nextKind);
     setComposerOpen(true);
@@ -381,7 +381,7 @@ function Community() {
         p.id === post.id ? { ...p, support_count: p.support_count + (on ? -1 : 1) } : p,
       ),
     );
-    toast.success(on ? "সমর্থন প্রত্যাহার হয়েছে" : "সমর্থন যোগ হয়েছে", {
+    toast.success(on ? "ஆதரவு திரும்பப் பெறப்பட்டது" : "ஆதரவு சேர்க்கப்பட்டது", {
       description: on ? "Support removed (demo)" : "Support added (demo)",
     });
   };
@@ -396,7 +396,7 @@ function Community() {
       author: {
         id: user?.id ?? "demo-guest",
         full_name: "You",
-        full_name_bn: "আপনি",
+        full_name_bn: "நீங்கள்",
         username: "you",
         avatar_url: null,
       },
@@ -405,7 +405,7 @@ function Community() {
     setDemoPosts((prev) =>
       prev.map((p) => (p.id === post.id ? { ...p, comment_count: p.comment_count + 1 } : p)),
     );
-    toast.success("মন্তব্য যোগ হয়েছে", { description: "Comment added (demo)" });
+    toast.success("கருத்து சேர்க்கப்பட்டது", { description: "Comment added (demo)" });
   };
 
 
@@ -425,7 +425,7 @@ function Community() {
 
   return (
     <AppShell
-      title={{ bn: "কমিউনিটি", en: "Community" }}
+      title={{ bn: "சமூகம்", en: "Community" }}
       subtitle={
         feed.isLoading
           ? undefined
@@ -461,7 +461,7 @@ function Community() {
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
           <div className="min-w-0">
             <h2 lang="ta" className="text-base font-bold">
-              নাগরিক কম্পোজার
+              குடிமக்கள் பதிவு
             </h2>
             <p lang="en" className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               Civic Composer
@@ -472,7 +472,7 @@ function Community() {
             className="flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition-transform hover:-translate-y-0.5 active:scale-95"
           >
             <PenLine className="size-4" />
-            <span lang="ta">নতুন পোস্ট</span>
+            <span lang="ta">புதிய பதிவு</span>
           </button>
         </div>
         <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-8">
@@ -502,14 +502,14 @@ function Community() {
             ref={searchRef}
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="খুঁজুন · Search reports, areas, tags"
-            aria-label="খুঁজুন / Search the community feed"
+            placeholder="தேடுக · Search reports, areas, tags"
+            aria-label="சமூகப் பதிவுகளில் தேடு / Search the community feed"
             className="w-full rounded-full border border-border bg-card py-3 pl-11 pr-11 text-sm outline-none transition-colors focus:border-primary/60"
           />
           {searchInput && (
             <button
               onClick={() => setSearchInput("")}
-              aria-label="মুছুন / Clear search"
+              aria-label="தேடலை அழி / Clear search"
               className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-surface"
             >
               <X className="size-4" />
@@ -518,7 +518,7 @@ function Community() {
         </div>
 
         <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
-          <FilterChip active={kind === "all"} onClick={() => setKind("all")} bn="সব" en="All" />
+          <FilterChip active={kind === "all"} onClick={() => setKind("all")} bn="அனைத்தும்" en="All" />
           {POST_KINDS.map((o) => (
             <FilterChip
               key={o.kind}
@@ -535,14 +535,14 @@ function Community() {
           <select
             value={district}
             onChange={(e) => setDistrict(e.target.value)}
-            aria-label="জেলা / District"
+            aria-label="மாவட்டம் / District"
             hidden={Boolean(scope)}
             className={cn(
               "rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold outline-none",
               scope && "hidden",
             )}
           >
-            <option value="">সব জেলা · All districts</option>
+            <option value="">அனைத்து மாவட்டங்களும் · All districts</option>
             {DISTRICTS.map((d) => (
               <option key={d.en} value={d.en}>
                 {d.bn} · {d.en}
@@ -552,7 +552,7 @@ function Community() {
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as FeedSort)}
-            aria-label="সাজান / Sort"
+            aria-label="வரிசைப்படுத்து / Sort"
             className="rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold outline-none"
           >
             {SORTS.map((s) => (
@@ -563,7 +563,7 @@ function Community() {
           </select>
           <button
             onClick={() => {
-              if (!requireAuth("নিজের পোস্ট দেখতে সাইন ইন করুন")) return;
+              if (!requireAuth("உங்கள் பதிவுகளைப் பார்க்க உள்நுழைக")) return;
               setMineOnly((v) => !v);
             }}
             aria-pressed={mineOnly}
@@ -572,14 +572,14 @@ function Community() {
               mineOnly ? "border-transparent bg-brand-soft text-primary" : "bg-card",
             )}
           >
-            <span lang="ta">আমার পোস্ট</span>{" "}
+            <span lang="ta">எனது பதிவுகள்</span>{" "}
             <span lang="en" className="text-[10px] text-muted-foreground">
               Mine
             </span>
           </button>
           <button
             onClick={() => feed.refetch()}
-            aria-label="রিফ্রেশ / Refresh"
+            aria-label="புதுப்பி / Refresh"
             className="grid size-9 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-primary"
           >
             <RefreshCw className={cn("size-4", feed.isFetching && "animate-spin")} />
@@ -593,7 +593,7 @@ function Community() {
               }}
               className="rounded-full px-3 py-2 text-xs font-semibold text-muted-foreground underline-offset-4 hover:underline"
             >
-              <span lang="ta">ফিল্টার মুছুন</span> · <span lang="en">Clear</span>
+              <span lang="ta">வடிகட்டிகளை அழி</span> · <span lang="en">Clear</span>
             </button>
           )}
         </div>
@@ -605,7 +605,7 @@ function Community() {
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p lang="ta" className="text-sm font-bold text-warning">
-                ডেমো পোস্ট দেখানো হচ্ছে
+                மாதிரி பதிவுகள் காட்டப்படுகின்றன
               </p>
               <p lang="en" className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-warning/80">
                 Demo mode · Sample posts with photos
@@ -615,11 +615,11 @@ function Community() {
               onClick={() => setShowDemo(false)}
               className="shrink-0 rounded-full bg-warning px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-warning-foreground"
             >
-              লুকান · Hide demo
+              மறை · Hide demo
             </button>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            <span lang="ta">ছবিসহ নমুনা পোস্টগুলো ফিডের শেষে দেখানো হচ্ছে; সমর্থন ও মন্তব্য এই সেশনেই সংরক্ষিত থাকে।</span>{" "}
+            <span lang="ta">படங்களுடன் கூடிய மாதிரிப் பதிவுகள் ஊட்டத்தின் முடிவில் காட்டப்படுகின்றன; ஆதரவும் கருத்துகளும் இந்த அமர்வில் சேமிக்கப்படும்.</span>{" "}
             <span lang="en">
               Sample posts appear after live posts. Supports and comments on them are kept for this
               session only.
@@ -640,7 +640,7 @@ function Community() {
 
           <div role="alert" className="rounded-[1.75rem] border border-emergency/30 bg-emergency-soft p-6">
             <p lang="ta" className="text-sm font-bold text-emergency">
-              ফিড লোড করা যায়নি
+              பதிவுகளை ஏற்ற முடியவில்லை
             </p>
             <p lang="en" className="mt-1 text-xs text-emergency/80">
               {getErrorMessage(feed.error)}
@@ -649,13 +649,13 @@ function Community() {
               onClick={() => feed.refetch()}
               className="mt-4 rounded-full bg-emergency px-4 py-2 text-xs font-bold text-emergency-foreground"
             >
-              আবার চেষ্টা করুন · Retry
+              மீண்டும் முயற்சி · Retry
             </button>
           </div>
         ) : posts.length === 0 ? (
           <div className="rounded-[1.75rem] border border-dashed border-border bg-card p-10 text-center">
             <p lang="ta" className="text-base font-bold">
-              এখনও কোনো পোস্ট নেই
+              இதுவரை பதிவுகள் இல்லை
             </p>
             <p lang="en" className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
               {scope ? "No posts in this area yet" : "No posts match this view"}
@@ -665,7 +665,7 @@ function Community() {
                 onClick={() => setAreaSheetOpen(true)}
                 className="mx-auto mt-3 block rounded-full border border-border px-4 py-2 text-xs font-semibold text-muted-foreground"
               >
-                <span lang="ta">অন্য এলাকা দেখুন</span> · <span lang="en">Change area</span>
+                <span lang="ta">வேறு பகுதியைப் பார்</span> · <span lang="en">Change area</span>
               </button>
             )}
             <button
@@ -673,7 +673,7 @@ function Community() {
               className="mx-auto mt-5 flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
             >
               <Plus className="size-4" />
-              <span lang="ta">প্রথম পোস্টটি করুন</span>
+              <span lang="ta">முதல் பதிவை உருவாக்குங்கள்</span>
             </button>
           </div>
         ) : (
@@ -681,7 +681,7 @@ function Community() {
             <div key={post.id} className="space-y-1.5">
               {isDemoPost(post.id) && (
                 <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-warning-soft px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-warning">
-                  <span lang="ta">ডেমো</span> · Demo
+                  <span lang="ta">மாதிரி</span> · Demo
                 </span>
               )}
             <CommunityPostCard
@@ -697,19 +697,19 @@ function Community() {
                   toggleDemoSupport(p);
                   return;
                 }
-                if (!requireAuth("সমর্থন করতে সাইন ইন করুন")) return;
+                if (!requireAuth("ஆதரவளிக்க உள்நுழைக")) return;
                 support.mutate(p);
               }}
               onComment={setCommentsFor}
               onShare={handleShare}
               onFlag={(p) => {
                 if (isDemoPost(p.id)) {
-                  toast.success("রিপোর্ট পাঠানো হয়েছে", {
+                  toast.success("புகார் அனுப்பப்பட்டது", {
                     description: "Flag recorded in demo mode",
                   });
                   return;
                 }
-                if (!requireAuth("রিপোর্ট করতে সাইন ইন করুন")) return;
+                if (!requireAuth("புகாரளிக்க உள்நுழைக")) return;
                 setFlagReason("misinformation");
                 setFlagFor(p);
               }}
@@ -725,7 +725,7 @@ function Community() {
         )}
         {feed.isFetching && !feed.isLoading && (
           <p className="flex items-center justify-center gap-2 py-2 text-xs text-muted-foreground">
-            <Loader2 className="size-3.5 animate-spin" /> হালনাগাদ হচ্ছে · Updating
+            <Loader2 className="size-3.5 animate-spin" /> புதுப்பிக்கிறது · Updating
           </p>
         )}
       </div>
@@ -733,7 +733,7 @@ function Community() {
       {/* Floating composer button */}
       <button
         onClick={() => openComposer("report")}
-        aria-label="নতুন পোস্ট / New post"
+        aria-label="புதிய பதிவு / New post"
         className="fixed bottom-40 right-4 z-40 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lift transition-transform hover:scale-105 active:scale-95 lg:bottom-24"
       >
         <PenLine className="size-5" />
@@ -810,7 +810,7 @@ function Community() {
             <DialogTitle asChild>
               <span className="block">
                 <span lang="ta" className="block text-base font-bold">
-                  ভুল তথ্য রিপোর্ট করুন
+                  தவறான தகவலைப் புகாரளி
                 </span>
                 <span lang="en" className="block text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                   Report this post
@@ -844,7 +844,7 @@ function Community() {
             className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-emergency px-4 py-3 text-sm font-bold text-emergency-foreground disabled:opacity-60"
           >
             {submitFlag.isPending && <Loader2 className="size-4 animate-spin" />}
-            <span lang="ta">রিপোর্ট পাঠান</span>
+            <span lang="ta">புகாரை அனுப்பு</span>
             <span lang="en" className="text-[10px] uppercase tracking-wider opacity-80">
               Submit report
             </span>
@@ -856,18 +856,18 @@ function Community() {
       <AlertDialog open={Boolean(deleteFor)} onOpenChange={(open) => !open && setDeleteFor(null)}>
         <AlertDialogContent className="rounded-[1.75rem]">
           <AlertDialogHeader>
-            <AlertDialogTitle lang="ta">পোস্টটি মুছে ফেলবেন?</AlertDialogTitle>
+            <AlertDialogTitle lang="ta">பதிவை நீக்கவா?</AlertDialogTitle>
             <AlertDialogDescription lang="en">
               This permanently deletes the post along with its supports and comments.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>বাতিল · Cancel</AlertDialogCancel>
+            <AlertDialogCancel>ரத்து செய் · Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => deleteFor && removePost.mutate(deleteFor)}
               className="bg-emergency text-emergency-foreground hover:bg-emergency/90"
             >
-              মুছে ফেলুন · Delete
+              நீக்கு · Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

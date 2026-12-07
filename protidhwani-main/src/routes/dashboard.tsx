@@ -16,7 +16,7 @@ export const Route = createFileRoute("/dashboard")({
         content:
           "Report incidents, verify information, request emergency help and protect rights with Protidhwani, a citizen-powered civic network for Tamil Nadu.",
       },
-      { property: "og:title", content: "প্রতিধ্বনি · Protidhwani" },
+      { property: "og:title", content: "பிரதித்வனி · Protidhwani" },
       {
         property: "og:description",
         content: "A citizen-powered civic network for Tamil Nadu — report, verify, organise, stay safe.",
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/dashboard")({
 
 function Home() {
   return (
-    <AppShell title={{ bn: "প্রতিধ্বনি", en: "Protidhwani" }} showSearch={false}>
+    <AppShell title={{ bn: "பிரதித்வனி", en: "Protidhwani" }} showSearch={false}>
       <section className="rounded-[2rem] border border-border bg-card p-6 shadow-card">
         <p lang="ta" className="text-2xl font-bold tracking-tight">
           இனிய காலை, குடிமகன்
@@ -49,9 +49,9 @@ function Home() {
 
         <div className="mt-5 grid grid-cols-3 gap-3">
           {[
-            { bn: "আজকের রিপোর্ট", en: "Reports today", v: "১,২৪৮" },
-            { bn: "যাচাইকৃত", en: "Verified", v: "৮৯%" },
-            { bn: "সক্রিয় সতর্কতা", en: "Active alerts", v: "১৭" },
+            { bn: "இன்றைய புகார்கள்", en: "Reports today", v: "1,248" },
+            { bn: "சரிபார்க்கப்பட்டது", en: "Verified", v: "89%" },
+            { bn: "செயலில் உள்ள எச்சரிக்கைகள்", en: "Active alerts", v: "17" },
           ].map((s) => (
             <div key={s.en} className="rounded-2xl bg-surface px-3 py-3 text-center">
               <span lang="ta" className="block text-lg font-bold text-primary tabular-nums">
@@ -75,14 +75,14 @@ function Home() {
       <section className="mt-8">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <div className="min-w-0">
-            <h2 lang="ta" className="text-base font-bold">কমিউনিটি ফিড</h2>
+            <h2 lang="ta" className="text-base font-bold">சமூகப் பதிவுகள்</h2>
             <p lang="en" className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               Community Feed
             </p>
           </div>
           <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-[11px] font-semibold text-primary">
             <TrendingUp className="size-3.5" />
-            <span lang="ta">সরাসরি</span>
+            <span lang="ta">நேரலை</span>
           </span>
         </div>
 

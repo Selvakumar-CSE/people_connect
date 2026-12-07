@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { containsBengaliScript } from "@/lib/language";
 
 type Props = {
   bn: string;
@@ -10,21 +11,13 @@ type Props = {
 };
 
 /** Tamil-dominant bilingual text block used throughout Protidhwani. */
-export function BiText({
-  bn,
-  en,
-  className,
-  bnClassName,
-  enClassName,
-  as: Tag = "div",
-}: Props) {
+export function BiText({ bn, en, className, bnClassName, enClassName, as: Tag = "div" }: Props) {
+  const tamilText = containsBengaliScript(bn) ? en : bn;
+
   return (
     <Tag className={cn("leading-tight", className)}>
-      <span
-        lang="ta"
-        className={cn("block font-semibold tracking-tight", bnClassName)}
-      >
-        {bn}
+      <span lang="ta" className={cn("block font-semibold tracking-tight", bnClassName)}>
+        {tamilText}
       </span>
       <span
         lang="en"

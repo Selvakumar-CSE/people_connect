@@ -42,7 +42,7 @@ function mapRow(row: VehicleRow, reports: ReportRow[]): VehicleRecord {
     plate: row.plate,
     registered: row.registered ?? false,
     ownerVerified: row.owner_verified ?? false,
-    typeBn: row.type_bn ?? "অজানা",
+    typeBn: row.type_bn ?? "தெரியவில்லை",
     typeEn: row.type_en ?? "Unknown",
     modelBn: row.model_bn ?? "—",
     modelEn: row.model_en ?? "—",

@@ -7,9 +7,9 @@ import type { District, HeatMode, SafetyLayerId, TimeWindow } from "@/types/safe
 import { toBnNumber } from "@/utils/bn";
 
 const MODES: { id: HeatMode; bn: string; en: string }[] = [
-  { id: "incident", bn: "ঘটনা", en: "Incident" },
-  { id: "ambient", bn: "পটভূমি", en: "Ambient" },
-  { id: "both", bn: "উভয়", en: "Both" },
+  { id: "incident", bn: "சம்பவம்", en: "Incident" },
+  { id: "ambient", bn: "சுற்றுப்புறம்", en: "Ambient" },
+  { id: "both", bn: "இரண்டும்", en: "Both" },
 ];
 
 export interface MapMenuProps {
@@ -117,7 +117,7 @@ export function MapMenu({
       <div className="mb-3 flex items-center justify-between gap-3">
         <p className="min-w-0">
           <span lang="ta" className="block truncate text-[15px] font-bold leading-tight">
-            মানচিত্র নিয়ন্ত্রণ
+            வரைபடக் கட்டுப்பாடுகள்
           </span>
           <span lang="en" className="block text-[11px] leading-tight text-muted-foreground">
             Map controls
@@ -125,7 +125,7 @@ export function MapMenu({
         </p>
         <button
           onClick={onClose}
-          aria-label="বন্ধ করুন / Close menu"
+          aria-label="மூடு / Close menu"
           className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-muted-foreground transition-colors hover:text-foreground active:scale-95"
         >
           <X className="size-4" />
@@ -133,14 +133,14 @@ export function MapMenu({
       </div>
 
       <div className="space-y-4">
-        <Section bn="জেলা" en="District">
+        <Section bn="மாவட்டம்" en="District">
           <DistrictSelector value={districtId} onChange={onDistrictChange} />
           {!districtCovered && (
             <div className="flex items-start gap-2 rounded-2xl border border-warning/40 bg-warning-soft px-3 py-2">
               <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
               <p className="min-w-0">
                 <span lang="ta" className="block text-[12px] font-bold leading-snug">
-                  {districtName.bn}-এ সড়ক/পাড়া তাপ এখনো নেই।
+                  {districtName.bn}-இல் சாலை/பகுதி வெப்பத் தரவு இன்னும் இல்லை.
                 </span>
                 <span lang="en" className="block text-[10px] leading-snug text-muted-foreground">
                   No street-level heat for {districtName.en} yet.
@@ -150,18 +150,18 @@ export function MapMenu({
           )}
         </Section>
 
-        <Section bn="স্তর" en="Layer">
+        <Section bn="அடுக்கு" en="Layer">
           <SafetyLayerToggle value={layerId} onChange={onLayerChange} />
         </Section>
 
-        <Section bn="সময়" en="Time window">
+        <Section bn="காலப்பகுதி" en="Time window">
           <TimeWindowChips value={timeWindow} onChange={onTimeWindowChange} />
         </Section>
 
-        <Section bn="তাপের উৎস" en="Heat source">
+        <Section bn="வெப்பத்தின் மூலம்" en="Heat source">
           <div
             role="group"
-            aria-label="তাপের উৎস / Heat source"
+            aria-label="வெப்பத்தின் மூலம் / Heat source"
             className="grid grid-cols-3 gap-1 rounded-full bg-secondary p-1"
           >
             {MODES.map((m) => {
@@ -189,24 +189,24 @@ export function MapMenu({
             })}
           </div>
           <p lang="ta" className="text-[11px] leading-snug text-muted-foreground">
-            ঘটনার তাপ = জমা পড়া রিপোর্টের ঘনত্ব; পটভূমি তাপ = এলাকার সাধারণ ঝুঁকি।
+            சம்பவ வெப்பம் = பதிவான புகார்களின் அடர்த்தி; சுற்றுப்புற வெப்பம் = பகுதியின் பொதுவான அபாய நிலை.
             <span lang="en" className="block">
               Incident heat = reported density. Ambient heat = baseline area risk.
             </span>
           </p>
         </Section>
 
-        <Section bn="স্বচ্ছতা" en="Opacity">
+        <Section bn="ஒளிபுகும் அளவு" en="Opacity">
           <Slider
             id="heat-opacity"
-            bn="তাপ"
+            bn="வெப்பம்"
             en="Heat"
             value={heatOpacity}
             onChange={onHeatOpacityChange}
           />
           <Slider
             id="area-opacity"
-            bn="এলাকা স্তর"
+            bn="பகுதி அடுக்கு"
             en="Area layer"
             value={areaOpacity}
             onChange={onAreaOpacityChange}

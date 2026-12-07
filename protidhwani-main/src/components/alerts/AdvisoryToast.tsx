@@ -55,7 +55,7 @@ export function AdvisoryToast({ advisory, onDismiss, duration = 4500 }: Advisory
       </span>
       <button
         onClick={onDismiss}
-        aria-label="বন্ধ করুন / Dismiss"
+        aria-label="நீக்கு / Dismiss"
         className="grid size-6 shrink-0 place-items-center rounded-full hover:bg-black/5"
       >
         <X className="size-3.5" />

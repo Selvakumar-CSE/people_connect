@@ -1,32 +1,32 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export function AuthCard({
-  bn,
+  ta,
   en,
   subtitle,
   children,
   footer,
-  englishOnly = false,
 }: {
-  bn: string;
+  ta: string;
   en: string;
-  subtitle?: string;
+  subtitle?: { ta: string; en: string };
   children: ReactNode;
   footer?: ReactNode;
-  englishOnly?: boolean;
 }) {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-md">
+        <div className="mb-4 flex justify-end">
+          <LanguageSwitcher />
+        </div>
         <Link to="/" className="mb-6 flex flex-col items-center gap-2">
           <BrandLogo size={64} />
-          {!englishOnly ? (
-            <span lang="bn" className="text-2xl font-bold tracking-tight text-primary">
-              প্রতিধ্বনি
-            </span>
-          ) : null}
+          <span lang="ta" className="text-2xl font-bold tracking-tight text-primary">
+            பிரதித்வனி
+          </span>
           <span lang="en" className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
             Protidhwani
           </span>
@@ -34,21 +34,22 @@ export function AuthCard({
 
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
           <header className="mb-6 text-center">
-            {englishOnly ? (
-              <h1 lang="en" className="text-xl font-bold text-foreground">
-                {en}
-              </h1>
-            ) : (
+            <h1 lang="ta" className="text-xl font-bold text-foreground">
+              {ta}
+            </h1>
+            <p lang="en" className="mt-1 text-sm text-muted-foreground">
+              {en}
+            </p>
+            {subtitle ? (
               <>
-                <h1 lang="bn" className="text-xl font-bold text-foreground">
-                  {bn}
-                </h1>
-                <p lang="en" className="mt-1 text-sm text-muted-foreground">
-                  {en}
+                <p lang="ta" className="mt-3 text-xs text-muted-foreground">
+                  {subtitle.ta}
+                </p>
+                <p lang="en" className="mt-3 text-xs text-muted-foreground">
+                  {subtitle.en}
                 </p>
               </>
-            )}
-            {subtitle ? <p className="mt-3 text-xs text-muted-foreground">{subtitle}</p> : null}
+            ) : null}
           </header>
           {children}
         </div>
@@ -68,7 +69,7 @@ export function FieldError({ message }: { message?: string | null }) {
   );
 }
 
-export function FormAlert({ tone, message }: { tone: "error" | "success"; message: string }) {
+export function FormAlert({ tone, message }: { tone: "error" | "success"; message: ReactNode }) {
   return (
     <div
       role="alert"

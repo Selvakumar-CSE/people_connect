@@ -61,7 +61,7 @@ export async function uploadAvatar(
 
   const { data: sessionData } = await supabase.auth.getSession();
   const token = sessionData.session?.access_token;
-  if (!token) throw new Error("লগইন প্রয়োজন · You must be signed in to upload");
+  if (!token) throw new Error("பதிவேற்ற உள்நுழைய வேண்டும் · You must be signed in to upload");
 
   const baseUrl = import.meta.env.VITE_SUPABASE_URL as string;
   const apiKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
@@ -83,7 +83,7 @@ export async function uploadAvatar(
           }
         };
         xhr.onerror = () =>
-          reject(new Error("নেটওয়ার্ক সমস্যা · Network error while uploading"));
+          reject(new Error("பதிவேற்றும்போது பிணையப் பிழை · Network error while uploading"));
         xhr.onload = () => {
           if (xhr.status >= 200 && xhr.status < 300) return resolve();
           let message = `Upload failed (${xhr.status})`;

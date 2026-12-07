@@ -21,7 +21,7 @@ interface Props {
   onSubmit: (draft: BloodDraft) => void;
 }
 
-/** রক্তের জরুরি ডাক — blood alert composer. */
+/** Blood alert composer. */
 export function BloodAlertModal({ open, areaLabel, submitting, onClose, onSubmit }: Props) {
   const [group, setGroup] = useState<string>("O+");
   const [units, setUnits] = useState(1);
@@ -39,7 +39,7 @@ export function BloodAlertModal({ open, areaLabel, submitting, onClose, onSubmit
             <Droplet className="size-5" />
           </span>
           <span>
-            <span lang="ta" className="block text-lg font-bold">রক্তের জরুরি ডাক</span>
+            <span lang="ta" className="block text-lg font-bold">அவசர ரத்த அழைப்பு</span>
             <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">
               Blood alert
             </span>
@@ -47,7 +47,7 @@ export function BloodAlertModal({ open, areaLabel, submitting, onClose, onSubmit
         </DialogTitle>
 
         <div className="mt-2">
-          <p lang="ta" className="text-xs font-bold">রক্তের গ্রুপ</p>
+          <p lang="ta" className="text-xs font-bold">ரத்த வகை</p>
           <p lang="en" className="text-[10px] uppercase tracking-wider text-muted-foreground">Blood group</p>
           <div className="mt-2 grid grid-cols-4 gap-2">
             {BLOOD_GROUPS.map((g) => (
@@ -70,7 +70,7 @@ export function BloodAlertModal({ open, areaLabel, submitting, onClose, onSubmit
         </div>
 
         <div className="mt-4">
-          <p lang="ta" className="text-xs font-bold">কত ব্যাগ · Units needed</p>
+          <p lang="ta" className="text-xs font-bold">தேவையான அலகுகள் · Units needed</p>
           <div className="mt-2 flex items-center gap-3">
             <button
               type="button"
@@ -91,19 +91,19 @@ export function BloodAlertModal({ open, areaLabel, submitting, onClose, onSubmit
         </div>
 
         <label className="mt-4 block">
-          <span lang="ta" className="text-xs font-bold">হাসপাতাল / ঠিকানা</span>
+          <span lang="ta" className="text-xs font-bold">மருத்துவமனை / முகவரி</span>
           <span lang="en" className="ml-1 text-[10px] uppercase tracking-wider text-muted-foreground">Hospital</span>
           <input
             data-testid="blood-hospital"
             value={hospital}
             onChange={(e) => setHospital(e.target.value)}
-            placeholder="ঢাকা মেডিকেল কলেজ হাসপাতাল"
+            placeholder="டாக்கா மருத்துவக் கல்லூரி மருத்துவமனை"
             className="mt-1.5 w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm outline-none focus:border-emergency"
           />
         </label>
 
         <label className="mt-3 block">
-          <span lang="ta" className="text-xs font-bold">যোগাযোগ নম্বর</span>
+          <span lang="ta" className="text-xs font-bold">தொடர்பு எண்</span>
           <span lang="en" className="ml-1 text-[10px] uppercase tracking-wider text-muted-foreground">Contact</span>
           <input
             data-testid="blood-phone"
@@ -116,20 +116,20 @@ export function BloodAlertModal({ open, areaLabel, submitting, onClose, onSubmit
         </label>
 
         <label className="mt-3 block">
-          <span lang="ta" className="text-xs font-bold">বিস্তারিত</span>
+          <span lang="ta" className="text-xs font-bold">விவரங்கள்</span>
           <span lang="en" className="ml-1 text-[10px] uppercase tracking-wider text-muted-foreground">Details</span>
           <textarea
             data-testid="blood-note"
             value={note}
             onChange={(e) => setNote(e.target.value)}
             rows={2}
-            placeholder="রোগীর অবস্থা, কখন প্রয়োজন…"
+            placeholder="நோயாளியின் நிலை, எப்போது தேவை…"
             className="mt-1.5 w-full resize-none rounded-2xl border border-border bg-surface px-4 py-3 text-sm outline-none focus:border-emergency"
           />
         </label>
 
         <p className="mt-3 rounded-2xl bg-surface px-4 py-3 text-[11px] text-muted-foreground">
-          <span lang="ta">এই ডাক পাবে · </span>
+          <span lang="ta">இந்த அழைப்பு இவர்களைச் சென்றடையும் · </span>
           <span lang="ta" className="font-bold text-foreground">{areaLabel.bn}</span>
           <span lang="en"> · {areaLabel.en}</span>
         </p>
@@ -142,7 +142,7 @@ export function BloodAlertModal({ open, areaLabel, submitting, onClose, onSubmit
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-emergency px-4 py-4 text-sm font-bold text-emergency-foreground disabled:opacity-50 active:scale-95"
         >
           {submitting ? <Loader2 className="size-4 animate-spin" /> : <Droplet className="size-4" />}
-          <span lang="ta">রক্তের ডাক পাঠান</span>
+          <span lang="ta">ரத்த உதவி கோரிக்கையை அனுப்பு</span>
           <span lang="en" className="text-[10px] uppercase tracking-wider opacity-80">Broadcast blood alert</span>
         </button>
       </DialogContent>

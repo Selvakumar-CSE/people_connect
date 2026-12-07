@@ -17,7 +17,7 @@ interface Props {
   onClear: () => void;
 }
 
-/** জেলা → উপজেলা → ইউনিয়ন cascade with a "use my location" shortcut. */
+/** District → subdistrict → neighborhood cascade with a location shortcut. */
 export function AreaScopeSheet({
   open,
   onOpenChange,
@@ -48,7 +48,7 @@ export function AreaScopeSheet({
         <DialogHeader className="border-b border-border px-5 py-4 text-left">
           <DialogTitle>
             <span lang="ta" className="block text-lg font-bold">
-              আপনার এলাকা নির্বাচন করুন
+              உங்கள் பகுதியைத் தேர்ந்தெடுக்கவும்
             </span>
             <span lang="en" className="block text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               Choose your area · District → Upazila → Union
@@ -70,7 +70,7 @@ export function AreaScopeSheet({
             )}
             <span className="min-w-0">
               <span lang="ta" className="block text-sm font-bold">
-                আমার অবস্থান ব্যবহার করুন
+                எனது இருப்பிடத்தைப் பயன்படுத்து
               </span>
               <span lang="en" className="block text-[10px] uppercase tracking-wider opacity-80">
                 Use my location · needs permission
@@ -81,7 +81,7 @@ export function AreaScopeSheet({
           {status === "denied" && (
             <p className="rounded-2xl bg-emergency-soft px-4 py-3 text-xs text-emergency">
               <span lang="ta" className="font-bold">
-                অবস্থানের অনুমতি দেওয়া হয়নি।
+                இருப்பிட அனுமதி வழங்கப்படவில்லை.
               </span>{" "}
               <span lang="en">
                 Location permission was denied — pick your area manually below, or enable location
@@ -92,7 +92,7 @@ export function AreaScopeSheet({
           {status === "unavailable" && (
             <p className="rounded-2xl bg-warning-soft px-4 py-3 text-xs text-warning">
               <span lang="ta" className="font-bold">
-                অবস্থান পাওয়া যায়নি।
+                இருப்பிடத்தைக் கண்டறிய முடியவில்லை.
               </span>{" "}
               <span lang="en">Location unavailable — select your area manually.</span>
             </p>
@@ -100,7 +100,7 @@ export function AreaScopeSheet({
           {status === "granted" && scope?.source === "gps" && (
             <p className="rounded-2xl bg-verified-soft px-4 py-3 text-xs text-verified">
               <span lang="ta" className="font-bold">
-                আপনার নিকটতম এলাকা: {scopeLabel(scope).bn}
+                உங்களுக்கு அருகிலுள்ள பகுதி: {scopeLabel(scope).bn}
               </span>{" "}
               <span lang="en">
                 Nearest area {scopeLabel(scope).en}
@@ -110,7 +110,7 @@ export function AreaScopeSheet({
           )}
 
           <div className="space-y-2">
-            <Label bn="জেলা" en="District" />
+            <Label bn="மாவட்டம்" en="District" />
             <div className="grid grid-cols-2 gap-2">
               {DISTRICT_TREE.map((d) => (
                 <Choice
@@ -130,7 +130,7 @@ export function AreaScopeSheet({
 
           {districtNode && (
             <div className="space-y-2">
-              <Label bn="উপজেলা / থানা" en="Upazila / Thana" />
+              <Label bn="உபஜிலா / காவல் நிலையம்" en="Upazila / Thana" />
               <div className="grid grid-cols-2 gap-2">
                 {districtNode.upazilas.map((x) => (
                   <Choice
@@ -150,7 +150,7 @@ export function AreaScopeSheet({
 
           {upazilaNode && (
             <div className="space-y-2">
-              <Label bn="ইউনিয়ন / এলাকা" en="Union / Area" />
+              <Label bn="ஒன்றியம் / பகுதி" en="Union / Area" />
               <div className="grid grid-cols-2 gap-2">
                 {upazilaNode.unions.map((x) => (
                   <Choice
@@ -175,7 +175,7 @@ export function AreaScopeSheet({
             }}
             className="rounded-full border border-border px-4 py-2.5 text-xs font-semibold text-muted-foreground"
           >
-            <span lang="ta">সারা দেশ</span> · <span lang="en">Nationwide</span>
+            <span lang="ta">நாடு முழுவதும்</span> · <span lang="en">Nationwide</span>
           </button>
           <button
             type="button"
@@ -187,7 +187,7 @@ export function AreaScopeSheet({
             className="ml-auto flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground disabled:opacity-50"
           >
             <MapPin className="size-4" />
-            <span lang="ta">এই এলাকা দেখুন</span>
+            <span lang="ta">இந்தப் பகுதியைக் காட்டு</span>
           </button>
         </div>
       </DialogContent>
@@ -273,7 +273,7 @@ export function AreaScopeBar({
           ) : (
             <>
               <p lang="ta" className="text-sm font-bold">
-                এলাকা নির্বাচন করুন
+                பகுதியைத் தேர்ந்தெடுக்கவும்
               </p>
               <p lang="en" className="text-[10px] uppercase tracking-wider text-muted-foreground">
                 Community is area-based · pick your union/upazila
@@ -285,7 +285,7 @@ export function AreaScopeBar({
           <button
             type="button"
             onClick={onDetect}
-            aria-label="আমার অবস্থান / Use my location"
+            aria-label="எனது இருப்பிடம் / Use my location"
             className="grid size-9 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:text-primary"
           >
             {status === "locating" ? (
@@ -299,14 +299,14 @@ export function AreaScopeBar({
             onClick={onOpen}
             className="rounded-full bg-primary px-3.5 py-2 text-[11px] font-bold text-primary-foreground"
           >
-            <span lang="ta">{scope ? "বদলান" : "নির্বাচন"}</span>
+            <span lang="ta">{scope ? "மாற்று" : "தேர்ந்தெடு"}</span>
           </button>
         </div>
       </div>
       {scope && (
         <p className="mt-2 flex items-center gap-1.5 text-[11px] text-muted-foreground">
           <X className="size-3" />
-          <span lang="ta">শুধু এই এলাকার পোস্ট দেখানো হচ্ছে</span>
+          <span lang="ta">இந்தப் பகுதியின் பதிவுகள் மட்டும் காட்டப்படுகின்றன</span>
           <span lang="en" className="uppercase tracking-wider">
             · Area-scoped feed
           </span>

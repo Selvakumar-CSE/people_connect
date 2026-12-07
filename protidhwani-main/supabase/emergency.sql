@@ -1,6 +1,6 @@
 -- ============================================================
 -- Protidhwani — Emergency SOS + Blood alerts
--- জরুরি সহায়তা · SOS broadcast, blood requests, live tracking
+-- அவசர உதவி · SOS broadcast, blood requests, live tracking
 -- Run AFTER supabase/schema.sql in Supabase Dashboard → SQL Editor
 -- ============================================================
 
@@ -123,10 +123,10 @@ begin
   insert into public.notifications (user_id, title, body, link)
   select p.id,
          case new.kind
-           when 'blood' then 'রক্তের জরুরি ডাক · Blood alert'
-           else 'জরুরি এসওএস · Emergency SOS'
+           when 'blood' then 'இரத்த அவசர அறிவிப்பு · Blood alert'
+           else 'அவசர SOS · Emergency SOS'
          end,
-         coalesce(new.message, 'আপনার এলাকায় জরুরি সহায়তা প্রয়োজন · Help needed in your area'),
+         coalesce(new.message, 'உங்கள் பகுதியில் அவசர உதவி தேவைப்படுகிறது · Help needed in your area'),
          '/emergency?alert=' || new.id::text
   from public.profiles p
   where p.id <> new.user_id

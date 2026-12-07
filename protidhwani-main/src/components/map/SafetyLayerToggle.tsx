@@ -17,7 +17,7 @@ export function SafetyLayerToggle({ value, onChange }: SafetyLayerToggleProps) {
   return (
     <div
       role="tablist"
-      aria-label="মানচিত্রের স্তর / Map layers"
+      aria-label="வரைபட அடுக்குகள் / Map layers"
       // Wraps instead of scrolling horizontally so every layer stays reachable
       // inside the narrow menu panel.
       className="grid grid-cols-1 gap-2 sm:grid-cols-2"

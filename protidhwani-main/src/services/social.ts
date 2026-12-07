@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { containsBengaliScript } from "@/lib/language";
 import {
   DEMO_PEOPLE,
   demoFindLink,
@@ -57,9 +58,10 @@ export function isMissingSocialSchema(error: unknown): boolean {
 }
 
 export function personName(p: PersonCard | null | undefined): { bn: string; en: string } {
-  if (!p) return { bn: "অজানা", en: "Unknown" };
+  if (!p) return { bn: "அறியப்படாதவர்", en: "Unknown" };
   const en = p.full_name ?? (p.username ? `@${p.username}` : "Protidhwani user");
-  return { bn: p.full_name_bn ?? en, en };
+  const tamilName = p.full_name_bn && !containsBengaliScript(p.full_name_bn) ? p.full_name_bn : en;
+  return { bn: tamilName, en };
 }
 
 export function stateFor(link: FriendLink | null, meId: string): LinkState {

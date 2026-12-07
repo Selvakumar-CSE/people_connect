@@ -14,16 +14,16 @@ import { toBnNumber } from "@/utils/bn";
 export const Route = createFileRoute("/vehicle")({
   head: () => ({
     meta: [
-      { title: "যানবাহন যাচাই · Verify Vehicle — Protidhwani" },
+      { title: "வாகனத்தைச் சரிபார் · Verify Vehicle — Protidhwani" },
       { name: "description", content: "Check registration status, public safety reports and ownership verification for any vehicle number." },
-      { property: "og:title", content: "যানবাহন যাচাই · Verify Vehicle" },
+      { property: "og:title", content: "வாகனத்தைச் சரிபார் · Verify Vehicle" },
       { property: "og:description", content: "Registration, status, reports and history for any Tamil Nadu vehicle number." },
     ],
   }),
   component: Vehicle,
 });
 
-const DEFAULT_PLATE = "ঢাকা মেট্রো-গ ১১-২৩৪৫";
+const DEFAULT_PLATE = "டாக்கா மெட்ரோ-க 11-2345";
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -64,9 +64,9 @@ function Vehicle() {
     input.trim() !== plate.trim() && (suggestions.data?.length ?? 0) > 0;
 
   return (
-    <AppShell title={{ bn: "যানবাহন যাচাই", en: "Verify Vehicle" }} showSearch={false}>
+    <AppShell title={{ bn: "வாகனத்தைச் சரிபார்", en: "Verify Vehicle" }} showSearch={false}>
       <form onSubmit={onSubmit} className="rounded-[2rem] border border-border bg-card p-6 shadow-card">
-        <h2 lang="ta" className="text-lg font-bold">গাড়ির নম্বর লিখুন</h2>
+        <h2 lang="ta" className="text-lg font-bold">வாகன எண்ணை உள்ளிடுங்கள்</h2>
         <p lang="en" className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Enter vehicle number</p>
         <label className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-border bg-surface px-4 py-4 focus-within:border-primary">
           <Search className="size-5 shrink-0 text-muted-foreground" />
@@ -74,15 +74,15 @@ function Vehicle() {
             lang="ta"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="ঢাকা মেট্রো-গ ১১-২৩৪৫"
-            aria-label="গাড়ির নম্বর / Vehicle number"
+            placeholder="டாக்கா மெட்ரோ-க 11-2345"
+            aria-label="வாகன எண் / Vehicle number"
             className="min-w-0 flex-1 bg-transparent text-lg font-semibold outline-none"
           />
           {input ? (
             <button
               type="button"
               onClick={() => setInput("")}
-              aria-label="মুছুন / Clear"
+              aria-label="அழி / Clear"
               className="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-secondary"
             >
               <X className="size-4" />
@@ -117,7 +117,7 @@ function Vehicle() {
         >
           {lookup.isFetching ? <Loader2 className="size-4 animate-spin" /> : null}
           <span>
-            <span lang="ta" className="block text-base font-bold">যাচাই করুন</span>
+            <span lang="ta" className="block text-base font-bold">சரிபார்</span>
             <span lang="en" className="block text-[10px] uppercase tracking-[0.16em] opacity-80">Verify now</span>
           </span>
         </button>
@@ -126,7 +126,7 @@ function Vehicle() {
       <section className="mt-4 rounded-[2rem] border border-dashed border-border bg-surface p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h3 lang="ta" className="text-sm font-bold">ডেমো নম্বরসমূহ</h3>
+            <h3 lang="ta" className="text-sm font-bold">மாதிரி வாகன எண்கள்</h3>
             <p lang="en" className="text-[9px] uppercase tracking-wider text-muted-foreground">
               Demo plates — tap to verify
             </p>
@@ -160,7 +160,7 @@ function Vehicle() {
         {source !== "live" ? (
           <p className="mt-3">
             <span lang="ta" className="block text-[11px] font-semibold text-muted-foreground">
-              লাইভ রেজিস্ট্রি চালু নেই — বীজ করা ডেমো তথ্য দেখানো হচ্ছে।
+              நேரடி பதிவேடு அமைக்கப்படவில்லை — மாதிரி பதிவுகள் காட்டப்படுகின்றன.
             </span>
             <span lang="en" className="block text-[9px] uppercase tracking-wider text-muted-foreground/70">
               Live registry not provisioned — showing seeded demo records
@@ -179,7 +179,7 @@ function Vehicle() {
       {!lookup.isLoading && !vehicle && plate ? (
         <section className="mt-5 rounded-[2rem] border border-dashed border-border bg-card p-6 text-center shadow-card">
           <ShieldAlert className="mx-auto size-6 text-muted-foreground" />
-          <h3 lang="ta" className="mt-2 text-base font-bold">এই নম্বরের কোনো তথ্য পাওয়া যায়নি</h3>
+          <h3 lang="ta" className="mt-2 text-base font-bold">இந்த எண்ணுக்கான பதிவு எதுவும் இல்லை</h3>
           <p lang="en" className="text-[10px] uppercase tracking-wider text-muted-foreground">
             No record found for this plate
           </p>
@@ -187,7 +187,7 @@ function Vehicle() {
             onClick={() => setReportOpen(true)}
             className="mt-4 rounded-2xl border-2 border-border px-5 py-3 text-sm font-bold"
           >
-            <span lang="ta">রিপোর্ট করুন</span>
+            <span lang="ta">புகாரளி</span>
             <span lang="en" className="ml-2 text-[10px] uppercase tracking-wider text-muted-foreground">Report</span>
           </button>
         </section>
@@ -208,16 +208,16 @@ function Vehicle() {
               }`}
             >
               <BadgeCheck className="size-3.5" />
-              <span lang="ta">{vehicle.registered ? "নিবন্ধিত" : "অনিবন্ধিত"}</span>
+              <span lang="ta">{vehicle.registered ? "பதிவுசெய்யப்பட்டது" : "பதிவுசெய்யப்படவில்லை"}</span>
             </span>
           </div>
 
           <dl className="mt-5 grid grid-cols-2 gap-3">
             {[
-              { bn: "নিবন্ধন", en: "Registration", v: vehicle.registered ? `সক্রিয় · ${toBnNumber(vehicle.registrationExpiry)}` : "মেয়াদোত্তীর্ণ" },
-              { bn: "ফিটনেস", en: "Fitness", v: vehicle.fitnessValid ? "বৈধ" : "অবৈধ" },
-              { bn: "মালিক যাচাই", en: "Owner verified", v: vehicle.ownerVerified ? "হ্যাঁ" : "না" },
-              { bn: "জননিরাপত্তা রিপোর্ট", en: "Safety reports", v: `${toBnNumber(vehicle.reports.length)}টি` },
+              { bn: "பதிவு", en: "Registration", v: vehicle.registered ? `செயலில் · ${toBnNumber(vehicle.registrationExpiry)}` : "காலாவதியானது" },
+              { bn: "தகுதி", en: "Fitness", v: vehicle.fitnessValid ? "செல்லுபடியாகும்" : "செல்லாது" },
+              { bn: "உரிமையாளர் சரிபார்ப்பு", en: "Owner verified", v: vehicle.ownerVerified ? "ஆம்" : "இல்லை" },
+              { bn: "பொதுப் பாதுகாப்புப் புகார்கள்", en: "Safety reports", v: `${toBnNumber(vehicle.reports.length)}` },
             ].map((d) => (
               <div key={d.en} className="rounded-2xl bg-surface px-4 py-3">
                 <dt>
@@ -234,7 +234,7 @@ function Vehicle() {
               <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
               <span className="min-w-0">
                 <span lang="ta" className="block text-xs font-bold text-warning">
-                  {toBnNumber(vehicle.reports.length)}টি জননিরাপত্তা রিপোর্ট রয়েছে
+                  {toBnNumber(vehicle.reports.length)} பொதுப் பாதுகாப்புப் புகார்கள் பதிவாகியுள்ளன
                 </span>
                 <span lang="en" className="block text-[10px] uppercase tracking-wider text-warning/80">
                   {vehicle.reports.length} public safety reports on record
@@ -244,7 +244,7 @@ function Vehicle() {
           ) : null}
 
           <div className="mt-6 flex items-center justify-between gap-3">
-            <h4 lang="ta" className="text-sm font-bold">ইতিহাস</h4>
+            <h4 lang="ta" className="text-sm font-bold">வரலாறு</h4>
             <span lang="en" className="text-[9px] uppercase tracking-wider text-muted-foreground">
               {source === "live" ? "Live registry" : "Demo registry"}
             </span>
@@ -252,7 +252,7 @@ function Vehicle() {
           <ol className="mt-3 space-y-3">
             {vehicle.reports.length === 0 ? (
               <li className="rounded-2xl bg-surface px-4 py-3">
-                <span lang="ta" className="block text-sm font-semibold">কোনো রিপোর্ট নেই</span>
+                <span lang="ta" className="block text-sm font-semibold">புகார்கள் எதுவும் இல்லை</span>
                 <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">No reports yet</span>
               </li>
             ) : (
@@ -276,7 +276,7 @@ function Vehicle() {
             onClick={() => setReportOpen(true)}
             className="mt-5 w-full rounded-2xl border-2 border-border px-6 py-3.5 transition-colors hover:border-emergency hover:text-emergency"
           >
-            <span lang="ta" className="block text-sm font-bold">এই গাড়ির বিরুদ্ধে রিপোর্ট করুন</span>
+            <span lang="ta" className="block text-sm font-bold">இந்த வாகனத்தைப் புகாரளி</span>
             <span lang="en" className="block text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               File a public safety report
             </span>
@@ -316,7 +316,7 @@ function ReportDialog({
   const mutation = useMutation({
     mutationFn: () => submitVehicleReport({ plate, kind, noteBn: note }, userId),
     onSuccess: (result) => {
-      toast.success("রিপোর্ট জমা হয়েছে", {
+      toast.success("புகார் சமர்ப்பிக்கப்பட்டது", {
         description: result.stored === "live" ? "Report submitted" : "Saved in demo mode (this session)",
       });
       onDone();
@@ -329,12 +329,12 @@ function ReportDialog({
       <div className="w-full max-w-md rounded-t-[2rem] border border-border bg-card p-6 shadow-lift sm:rounded-[2rem]">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 lang="ta" className="text-base font-bold">রিপোর্ট করুন</h3>
+            <h3 lang="ta" className="text-base font-bold">புகாரளி</h3>
             <p lang="en" className="truncate text-[10px] uppercase tracking-wider text-muted-foreground">
               Report · {plate}
             </p>
           </div>
-          <button onClick={onClose} aria-label="বন্ধ করুন / Close" className="grid size-9 place-items-center rounded-full hover:bg-secondary">
+          <button onClick={onClose} aria-label="மூடு / Close" className="grid size-9 place-items-center rounded-full hover:bg-secondary">
             <X className="size-4" />
           </button>
         </div>
@@ -359,15 +359,15 @@ function ReportDialog({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           rows={4}
-          placeholder="কী ঘটেছে সংক্ষেপে লিখুন…"
-          aria-label="বিবরণ / Description"
+          placeholder="என்ன நடந்தது என்பதைச் சுருக்கமாக எழுதுங்கள்…"
+          aria-label="விவரம் / Description"
           className="mt-4 w-full rounded-2xl border-2 border-border bg-surface px-4 py-3 text-sm outline-none focus:border-primary"
         />
 
         {!userId ? (
           <p className="mt-3 rounded-2xl bg-warning-soft px-4 py-3">
             <span lang="ta" className="block text-xs font-bold text-warning">
-              সাইন ইন ছাড়া রিপোর্টটি শুধু এই সেশনে ডেমো হিসেবে থাকবে
+              உள்நுழையாவிட்டால் இந்த அமர்வில் மட்டும் புகார் மாதிரியாகச் சேமிக்கப்படும்
             </span>
             <span lang="en" className="block text-[10px] uppercase tracking-wider text-warning/80">
               Not signed in — the report is kept as a demo for this session
@@ -382,7 +382,7 @@ function ReportDialog({
         >
           {mutation.isPending ? <Loader2 className="size-4 animate-spin" /> : null}
           <span>
-            <span lang="ta" className="block text-sm font-bold">জমা দিন</span>
+            <span lang="ta" className="block text-sm font-bold">சமர்ப்பி</span>
             <span lang="en" className="block text-[10px] uppercase tracking-[0.16em] opacity-80">Submit report</span>
           </span>
         </button>

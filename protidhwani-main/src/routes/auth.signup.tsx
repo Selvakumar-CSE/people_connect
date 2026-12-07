@@ -12,6 +12,7 @@ import {
   SUPABASE_CONFIG_ERROR,
   supabase,
 } from "@/integrations/supabase/client";
+import { isValidUsername, normalizeUsername } from "@/lib/username";
 
 export const Route = createFileRoute("/auth/signup")({
   ssr: false,
@@ -35,20 +36,26 @@ export const Route = createFileRoute("/auth/signup")({
 
 function SignUpPage() {
   const navigate = useNavigate();
+  const [username, setUsername] = useState("");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
-    setNotice(null);
     if (password !== confirm) {
-      setError("Passwords do not match.");
+      setError("Passwords do not match · கடவுச்சொற்கள் பொருந்தவில்லை.");
+      return;
+    }
+    const normalizedUsername = normalizeUsername(username);
+    if (!isValidUsername(normalizedUsername)) {
+      setError(
+        "Username must be 3–30 characters using letters, numbers, dots, underscores or hyphens · பயனர்பெயர் 3–30 எழுத்துகள் இருக்க வேண்டும்.",
+      );
       return;
     }
     if (!isSupabaseConfigured) {
@@ -56,52 +63,96 @@ function SignUpPage() {
       return;
     }
     setSubmitting(true);
-    const { data, error: signUpError } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: window.location.origin,
-        data: { full_name: fullName },
-      },
-    });
+    try {
+      const { data: existingUser, error: usernameCheckError } = await supabase
+        .from("profiles")
+        .select("id")
+        .eq("username", normalizedUsername)
+        .maybeSingle();
 
-    if (signUpError) {
+      if (usernameCheckError) {
+        setError("Could not check username availability. Please try again.");
+        return;
+      }
+      if (existingUser) {
+        setError("That username is already taken · இந்தப் பயனர்பெயர் ஏற்கனவே பயன்படுத்தப்படுகிறது.");
+        return;
+      }
+
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: window.location.origin,
+          data: { full_name: fullName, username: normalizedUsername },
+        },
+      });
+
+      if (signUpError) {
+        setError(getErrorMessage(signUpError));
+        return;
+      }
+      if (data.session) {
+        navigate({ to: "/account", replace: true });
+        return;
+      }
+
+      const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (signInData?.session) {
+        navigate({ to: "/account", replace: true });
+        return;
+      }
+      setError(
+        getErrorMessage(signInError) ??
+          "Sign up could not be completed. Please try again · பதிவு செய்ய முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+      );
+    } catch (signupError) {
+      setError(getErrorMessage(signupError));
+    } finally {
       setSubmitting(false);
-      setError(getErrorMessage(signUpError));
-      return;
     }
-    if (data.session) {
-      setSubmitting(false);
-      navigate({ to: "/account", replace: true });
-      return;
-    }
-
-    // Demo app: no email verification step — sign the user straight in.
-    const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-    setSubmitting(false);
-
-    if (signInData?.session) {
-      navigate({ to: "/account", replace: true });
-      return;
-    }
-    setError(getErrorMessage(signInError) ?? "Sign up could not be completed. Please try again.");
   }
 
   return (
     <AuthCard
-      bn="অ্যাকাউন্ট খুলুন"
+      ta="கணக்கை உருவாக்கவும்"
       en="Create your account"
-      subtitle="Join the civic network."
-      englishOnly
+      subtitle={{
+        ta: "குடிமக்கள் வலையமைப்பில் இணையுங்கள்.",
+        en: "Join the civic network.",
+      }}
     >
       {error ? <FormAlert tone="error" message={error} /> : null}
-      {notice ? <FormAlert tone="success" message={notice} /> : null}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <Label htmlFor="fullName">Full name</Label>
+          <Label htmlFor="username">
+            <span lang="ta">பயனர்பெயர்</span>
+            <span lang="en">Username</span>
+          </Label>
+          <Input
+            id="username"
+            autoComplete="username"
+            required
+            minLength={3}
+            maxLength={30}
+            value={username}
+            onChange={(e) => setUsername(e.target.value.toLowerCase())}
+            className="mt-1.5"
+          />
+          <p className="mt-1 text-xs text-muted-foreground">
+            <span lang="ta">உள்நுழைய இதைப் பயன்படுத்துவீர்கள்.</span>
+            <span lang="en">You will use this to sign in.</span>
+          </p>
+        </div>
+        <div>
+          <Label htmlFor="fullName">
+            <span lang="ta">முழுப் பெயர்</span>
+            <span lang="en">Full name</span>
+          </Label>
           <Input
             id="fullName"
             required
@@ -111,7 +162,10 @@ function SignUpPage() {
           />
         </div>
         <div>
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">
+            <span lang="ta">மின்னஞ்சல்</span>
+            <span lang="en">Email</span>
+          </Label>
           <Input
             id="email"
             type="email"
@@ -121,9 +175,16 @@ function SignUpPage() {
             onChange={(e) => setEmail(e.target.value)}
             className="mt-1.5"
           />
+          <p className="mt-1 text-xs text-muted-foreground">
+            <span lang="ta">கணக்கு மீட்புக்குத் தேவை.</span>
+            <span lang="en">Required for account recovery.</span>
+          </p>
         </div>
         <div>
-          <Label htmlFor="password">Password</Label>
+          <Label htmlFor="password">
+            <span lang="ta">கடவுச்சொல்</span>
+            <span lang="en">Password</span>
+          </Label>
           <Input
             id="password"
             type="password"
@@ -134,10 +195,16 @@ function SignUpPage() {
             onChange={(e) => setPassword(e.target.value)}
             className="mt-1.5"
           />
-          <p className="mt-1 text-xs text-muted-foreground">Minimum 8 characters</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            <span lang="ta">குறைந்தது 8 எழுத்துகள்.</span>
+            <span lang="en">Minimum 8 characters.</span>
+          </p>
         </div>
         <div>
-          <Label htmlFor="confirm">Confirm password</Label>
+          <Label htmlFor="confirm">
+            <span lang="ta">கடவுச்சொல்லை உறுதிப்படுத்தவும்</span>
+            <span lang="en">Confirm password</span>
+          </Label>
           <Input
             id="confirm"
             type="password"
@@ -151,14 +218,16 @@ function SignUpPage() {
         </div>
         <Button type="submit" disabled={submitting} className="w-full">
           {submitting ? <Loader2 className="size-4 animate-spin" /> : null}
-          Sign up
+          <span lang="ta">பதிவு செய்க</span>
+          <span lang="en">Sign up</span>
         </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
-        Already registered?{" "}
+        <span lang="ta">ஏற்கனவே கணக்கு உள்ளதா?</span> <span lang="en">Already registered?</span>{" "}
         <Link to="/auth/login" className="font-semibold text-primary hover:underline">
-          Log in
+          <span lang="ta">உள்நுழைக</span>
+          <span lang="en">Log in</span>
         </Link>
       </p>
     </AuthCard>

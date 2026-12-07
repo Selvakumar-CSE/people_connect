@@ -407,7 +407,7 @@ export default function MapView({
         />
       </Source>
 
-      {/* Per-area report count badges (Bangla numerals), as in the reference UI. */}
+      {/* Per-area report count badges use Tamil numerals, as in the reference UI. */}
       {areaCounts.map(({ area, count }) => (
         <Marker
           key={area.id}
@@ -417,7 +417,7 @@ export default function MapView({
           onClick={() => onSelectArea(area.id)}
         >
           <button
-            aria-label={`${area.nameBn} — ${count} রিপোর্ট`}
+            aria-label={`${area.nameBn} — ${count} புகார்கள்`}
             className="grid min-w-9 place-items-center rounded-full border-2 border-white bg-warning px-2 py-1 text-[12px] font-bold tabular-nums text-white shadow-lift transition-transform hover:scale-110"
           >
             <span lang="ta">{toBnNumber(count)}</span>

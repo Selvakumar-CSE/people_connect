@@ -41,7 +41,7 @@ export function AppShell({
           <div className="mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3">
             {showBack ? (
               <button
-                aria-label="ফিরে যান / Go back"
+                aria-label="பின்னால் செல்லவும் / Go back"
                 onClick={() => router.history.back()}
                 className="grid size-11 place-items-center rounded-2xl border border-border bg-card text-muted-foreground transition-colors hover:text-primary"
               >
@@ -66,7 +66,7 @@ export function AppShell({
               <LanguageSwitcher />
               {showSearch && (
                 <button
-                  aria-label="খুঁজুন / Search"
+                  aria-label="தேடுக / Search"
                   onClick={onSearchClick}
                   className="grid size-11 place-items-center rounded-2xl border border-border bg-card text-muted-foreground transition-colors hover:text-primary"
                 >
@@ -76,14 +76,14 @@ export function AppShell({
               <Link
                 to="/messages"
                 search={{}}
-                aria-label="বার্তা / Messages"
+                aria-label="செய்திகள் / Messages"
                 className="grid size-11 place-items-center rounded-2xl border border-border bg-card text-muted-foreground transition-colors hover:text-primary"
               >
                 <MessageCircle className="size-5" />
               </Link>
               <NotificationsBell />
               <button
-                aria-label="আরও / More"
+                aria-label="மேலும் / More"
                 onClick={() => setMenuOpen(true)}
                 className="grid size-11 place-items-center rounded-2xl border border-border bg-card text-muted-foreground transition-colors hover:text-primary lg:hidden"
               >
@@ -120,7 +120,7 @@ export function AppShell({
             <div className="mb-4 flex items-start justify-between">
               <div>
                 <h2 lang="ta" className="text-lg font-bold">
-                  নাগরিক সেবা
+                  குடிமக்கள் சேவைகள்
                 </h2>
                 <p lang="en" className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                   Civic tools
@@ -162,7 +162,7 @@ export function AppShell({
                   }}
                   className="w-full rounded-2xl border border-border px-4 py-3 text-sm font-semibold"
                 >
-                  সাইন আউট · Sign out
+                  வெளியேறு · Sign out
                 </button>
               ) : (
                 <Link
@@ -170,7 +170,7 @@ export function AppShell({
                   onClick={() => setMenuOpen(false)}
                   className="block w-full rounded-2xl bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
                 >
-                  সাইন ইন · Sign in
+                  உள்நுழை · Sign in
                 </Link>
               )}
             </div>

@@ -5,13 +5,13 @@ import { AppShell } from "@/components/AppShell";
 export const Route = createFileRoute("/trust-safety")({
   head: () => ({
     meta: [
-      { title: "ট্রাস্ট ও নিরাপত্তা · Trust & Safety — Protidhwani" },
+      { title: "நம்பிக்கையும் பாதுகாப்பும் · Trust & Safety — Protidhwani" },
       {
         name: "description",
         content:
           "How Protidhwani protects reporters: anonymity, data handling, moderation rules, emergency escalation and how to report abuse.",
       },
-      { property: "og:title", content: "ট্রাস্ট ও নিরাপত্তা · Trust & Safety — Protidhwani" },
+      { property: "og:title", content: "நம்பிக்கையும் பாதுகாப்பும் · Trust & Safety — Protidhwani" },
       {
         property: "og:description",
         content: "Safety, privacy and moderation policies for citizens reporting on Protidhwani.",
@@ -25,25 +25,25 @@ export const Route = createFileRoute("/trust-safety")({
 
 const pillars = [
   {
-    bn: "পরিচয় সুরক্ষা",
+    bn: "அடையாளப் பாதுகாப்பு",
     en: "Reporter protection",
     icon: UserX,
     d: "You can post incidents anonymously. Your name and exact location are never attached to a public report unless you choose to add them.",
   },
   {
-    bn: "তথ্য নিরাপত্তা",
+    bn: "தகவல் பாதுகாப்பு",
     en: "Data security",
     icon: Lock,
     d: "Accounts, posts and SOS records are stored with row-level access rules so only you — and the responders you alert — can see your private details.",
   },
   {
-    bn: "যাচাই ও লেবেল",
+    bn: "சரிபார்ப்பும் குறியீடுகளும்",
     en: "Verification labels",
     icon: ShieldCheck,
     d: "Content is labelled verified, disputed or unverified. Labels come from community editors, never from automated scoring alone.",
   },
   {
-    bn: "জরুরি এসকেলেশন",
+    bn: "அவசர முன்னெடுப்பு",
     en: "Emergency escalation",
     icon: AlertTriangle,
     d: "SOS and blood alerts notify your area plus the relevant hotlines. Live location sharing stops the moment you mark yourself safe.",
@@ -51,15 +51,15 @@ const pillars = [
 ];
 
 const rules = [
-  "কোনো হয়রানি নয় — no harassment, doxxing or threats against any person.",
-  "গুজব ছড়ানো নিষিদ্ধ — unverified claims must not be presented as confirmed facts.",
-  "শিশু ও ভুক্তভোগীর পরিচয় গোপন — never publish identities of minors or survivors.",
-  "ভুয়া জরুরি কল নয় — false SOS or blood alerts result in immediate suspension.",
+  "துன்புறுத்தல் கூடாது — no harassment, doxxing or threats against any person.",
+  "வதந்திகளைப் பரப்பக்கூடாது — unverified claims must not be presented as confirmed facts.",
+  "குழந்தைகள் மற்றும் பாதிக்கப்பட்டவர்களின் அடையாளங்களை வெளியிட வேண்டாம் — never publish identities of minors or survivors.",
+  "போலியான அவசர அழைப்புகள் கூடாது — false SOS or blood alerts result in immediate suspension.",
 ];
 
 function TrustSafetyPage() {
   return (
-    <AppShell title={{ bn: "ট্রাস্ট ও নিরাপত্তা", en: "Trust & Safety" }} showBack>
+    <AppShell title={{ bn: "நம்பிக்கையும் பாதுகாப்பும்", en: "Trust & Safety" }} showBack>
       <section className="rounded-3xl border border-border bg-card p-6 shadow-card">
         <p className="text-sm leading-relaxed text-muted-foreground">
           Civic reporting carries real risk. These are the protections and rules that keep
@@ -87,7 +87,7 @@ function TrustSafetyPage() {
       <section className="mt-4 rounded-3xl border border-border bg-card p-6 shadow-card">
         <h2 className="text-lg font-bold">
           <span lang="ta" className="bn">
-            কমিউনিটি নিয়ম
+            சமூக விதிகள்
           </span>{" "}
           <span className="text-muted-foreground">Community rules</span>
         </h2>
@@ -104,7 +104,7 @@ function TrustSafetyPage() {
       <section className="mt-4 rounded-3xl border border-emergency/30 bg-emergency-soft p-6">
         <h2 className="text-lg font-bold text-emergency">
           <span lang="ta" className="bn">
-            অপব্যবহার জানান
+            தவறான பயன்பாட்டைப் புகாரளி
           </span>{" "}
           <span className="opacity-80">Report abuse</span>
         </h2>
@@ -117,13 +117,13 @@ function TrustSafetyPage() {
             href="mailto:ragibkuet@gmail.com?subject=Protidhwani%20abuse%20report"
             className="rounded-2xl bg-emergency px-4 py-2.5 text-sm font-semibold text-white transition-transform active:scale-95"
           >
-            ইমেইল করুন · Email the team
+            குழுவிற்கு மின்னஞ்சல் அனுப்புங்கள் · Email the team
           </a>
           <Link
             to="/emergency"
             className="rounded-2xl border border-border bg-card px-4 py-2.5 text-sm font-semibold transition-transform active:scale-95"
           >
-            জরুরি সহায়তা · Emergency
+            அவசர உதவி · Emergency
           </Link>
         </div>
       </section>

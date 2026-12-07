@@ -25,12 +25,12 @@ import {
 export const Route = createFileRoute("/_authenticated/complaints")({
   head: () => ({
     meta: [
-      { title: "অভিযোগ Complaints — Protidhwani" },
+      { title: "புகார்கள் Complaints — Protidhwani" },
       {
         name: "description",
         content: "Report civic issues with photos, and upvote complaints raised by your neighbours.",
       },
-      { property: "og:title", content: "অভিযোগ Complaints — Protidhwani" },
+      { property: "og:title", content: "புகார்கள் Complaints — Protidhwani" },
       {
         property: "og:description",
         content: "Citizen complaints, verified and prioritised by community votes.",
@@ -80,7 +80,7 @@ function ComplaintsPage() {
         image_url: form.image_url || null,
       }),
     onSuccess: () => {
-      toast.success("অভিযোগ জমা হয়েছে — Complaint submitted");
+      toast.success("புகார் சமர்ப்பிக்கப்பட்டது — Complaint submitted");
       setForm(EMPTY);
       refresh();
     },
@@ -96,7 +96,7 @@ function ComplaintsPage() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => deleteComplaint(id),
     onSuccess: () => {
-      toast.success("মুছে ফেলা হয়েছে — Deleted");
+      toast.success("நீக்கப்பட்டது — Deleted");
       refresh();
     },
     onError: (error) => toast.error(getErrorMessage(error)),
@@ -109,7 +109,7 @@ function ComplaintsPage() {
     try {
       const url = await uploadComplaintImage(userId, file);
       setForm((prev) => ({ ...prev, image_url: url }));
-      toast.success("ছবি যুক্ত হয়েছে — Photo attached");
+      toast.success("புகைப்படம் இணைக்கப்பட்டது — Photo attached");
     } catch (error) {
       toast.error(getErrorMessage(error));
     } finally {
@@ -122,7 +122,7 @@ function ComplaintsPage() {
 
   return (
     <AppShell
-      title={{ bn: "নাগরিক অভিযোগ", en: "Citizen complaints" }}
+      title={{ bn: "குடிமக்கள் புகார்கள்", en: "Citizen complaints" }}
       showSearch={false}
       hideComposer
       showBack
@@ -131,7 +131,7 @@ function ComplaintsPage() {
         <p lang="en" className="text-sm text-muted-foreground">
           Citizen complaints ·{" "}
           <Link to="/account" className="text-primary hover:underline">
-            প্রোফাইল Profile
+            சுயவிவரம் Profile
           </Link>
         </p>
       </header>
@@ -145,7 +145,7 @@ function ComplaintsPage() {
       >
         <div>
           <Label htmlFor="title">
-            <span lang="ta">শিরোনাম</span> <span className="text-muted-foreground">Title</span>
+            <span lang="ta">தலைப்பு</span> <span className="text-muted-foreground">Title</span>
           </Label>
           <Input
             id="title"
@@ -157,7 +157,7 @@ function ComplaintsPage() {
         </div>
         <div>
           <Label htmlFor="description">
-            <span lang="ta">বিবরণ</span> <span className="text-muted-foreground">Description</span>
+            <span lang="ta">விளக்கம்</span> <span className="text-muted-foreground">Description</span>
           </Label>
           <Textarea
             id="description"
@@ -171,7 +171,7 @@ function ComplaintsPage() {
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <Label htmlFor="category">
-              <span lang="ta">শ্রেণি</span> <span className="text-muted-foreground">Category</span>
+              <span lang="ta">வகை</span> <span className="text-muted-foreground">Category</span>
             </Label>
             <select
               id="category"
@@ -179,7 +179,7 @@ function ComplaintsPage() {
               onChange={(e) => setForm({ ...form, category_id: e.target.value })}
               className="mt-1.5 h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
             >
-              <option value="">— নির্বাচন করুন Select —</option>
+              <option value="">— தேர்ந்தெடுக்கவும் Select —</option>
               {(categoriesQuery.data ?? []).map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name_bn} {c.name_en}
@@ -189,7 +189,7 @@ function ComplaintsPage() {
           </div>
           <div>
             <Label htmlFor="location">
-              <span lang="ta">এলাকা</span> <span className="text-muted-foreground">Location</span>
+              <span lang="ta">பகுதி</span> <span className="text-muted-foreground">Location</span>
             </Label>
             <Input
               id="location"
@@ -200,7 +200,7 @@ function ComplaintsPage() {
           </div>
           <div>
             <Label htmlFor="district">
-              <span lang="ta">জেলা</span> <span className="text-muted-foreground">District</span>
+              <span lang="ta">மாவட்டம்</span> <span className="text-muted-foreground">District</span>
             </Label>
             <Input
               id="district"
@@ -214,7 +214,7 @@ function ComplaintsPage() {
         <div className="flex flex-wrap items-center gap-3">
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-secondary">
             {uploading ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
-            <span lang="ta">ছবি যোগ করুন</span> <span className="opacity-70">Add photo</span>
+            <span lang="ta">புகைப்படம் சேர்</span> <span className="opacity-70">Add photo</span>
             <input
               type="file"
               accept="image/*"
@@ -233,14 +233,14 @@ function ComplaintsPage() {
           ) : null}
           <Button type="submit" disabled={createMutation.isPending} className="ml-auto">
             {createMutation.isPending ? <Loader2 className="size-4 animate-spin" /> : null}
-            <span lang="ta">জমা দিন</span> <span className="opacity-70">Submit</span>
+            <span lang="ta">சமர்ப்பி</span> <span className="opacity-70">Submit</span>
           </Button>
         </div>
       </form>
 
       {complaintsQuery.isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" /> লোড হচ্ছে — Loading complaints…
+          <Loader2 className="size-4 animate-spin" /> ஏற்றுகிறது — Loading complaints…
         </div>
       ) : complaintsQuery.isError ? (
         <div
@@ -251,7 +251,7 @@ function ComplaintsPage() {
         </div>
       ) : (complaintsQuery.data ?? []).length === 0 ? (
         <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-          <span lang="ta">এখনো কোনো অভিযোগ নেই</span> — No complaints yet.
+          <span lang="ta">இதுவரை புகார்கள் இல்லை</span> — No complaints yet.
         </p>
       ) : (
         <ul className="space-y-3">

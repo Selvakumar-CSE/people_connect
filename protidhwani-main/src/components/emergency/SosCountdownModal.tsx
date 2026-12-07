@@ -13,7 +13,7 @@ interface Props {
   onFire: () => void;
 }
 
-/** Five second hold before an SOS broadcasts — cancellable, Bangla dominant. */
+/** Five second hold before an SOS broadcasts — cancellable, Tamil dominant. */
 export function SosCountdownModal({
   open,
   seconds = 5,
@@ -51,12 +51,12 @@ export function SosCountdownModal({
         className="max-w-sm gap-0 overflow-hidden rounded-[2rem] border-none bg-emergency p-0 text-emergency-foreground"
         data-testid="sos-countdown"
       >
-        <DialogTitle className="sr-only">এসওএস পাঠানো হচ্ছে · Sending SOS</DialogTitle>
+        <DialogTitle className="sr-only">எஸ்ஓஎஸ் அனுப்பப்படுகிறது · Sending SOS</DialogTitle>
         <div className="grid place-items-center gap-3 px-6 py-8 text-center">
           <span className="grid size-24 place-items-center rounded-full bg-emergency-foreground/15 pulse-ring text-4xl font-black">
             {toBnNumber(left)}
           </span>
-          <p lang="ta" className="mt-2 text-2xl font-bold">এসওএস পাঠানো হচ্ছে</p>
+          <p lang="ta" className="mt-2 text-2xl font-bold">எஸ்ஓஎஸ் அனுப்பப்படுகிறது</p>
           <p lang="en" className="text-[11px] font-semibold uppercase tracking-[0.2em] opacity-80">
             Broadcasting SOS to your community
           </p>
@@ -67,7 +67,7 @@ export function SosCountdownModal({
           </p>
           <p className="mt-1 flex items-center gap-1.5 text-[11px] opacity-85">
             <ShieldAlert className="size-3.5" />
-            <span lang="ta">লাইভ লোকেশন শেয়ার হবে</span>
+            <span lang="ta">இருப்பிடம் நேரலையில் பகிரப்படும்</span>
             <span lang="en">· live location will be shared</span>
           </p>
           <button
@@ -76,7 +76,7 @@ export function SosCountdownModal({
             className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-emergency-foreground px-4 py-3.5 text-sm font-bold text-emergency active:scale-95"
           >
             <X className="size-4" />
-            <span lang="ta">বাতিল করুন</span>
+            <span lang="ta">ரத்து செய்</span>
             <span lang="en" className="text-[10px] uppercase tracking-wider opacity-70">Cancel</span>
           </button>
         </div>

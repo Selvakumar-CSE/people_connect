@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { containsBengaliScript } from "@/lib/language";
 import {
   demoCreateUpdate,
   demoListUpdates,
@@ -42,11 +43,11 @@ export interface NewProtestUpdate {
 }
 
 export const PROTEST_KINDS: Record<ProtestKind, { bn: string; en: string }> = {
-  route: { bn: "নিরাপদ রুট", en: "Safe route" },
-  crowd: { bn: "জনসমাগম", en: "Crowd update" },
-  announcement: { bn: "ঘোষণা", en: "Announcement" },
-  firstaid: { bn: "প্রাথমিক চিকিৎসা", en: "First aid" },
-  legal: { bn: "আইনি সহায়তা", en: "Legal help" },
+  route: { bn: "பாதுகாப்பான வழி", en: "Safe route" },
+  crowd: { bn: "கூட்ட நிலவரம்", en: "Crowd update" },
+  announcement: { bn: "அறிவிப்பு", en: "Announcement" },
+  firstaid: { bn: "முதலுதவி", en: "First aid" },
+  legal: { bn: "சட்ட உதவி", en: "Legal help" },
 };
 
 /** True when supabase/protest.sql has not been applied yet. */
@@ -68,11 +69,15 @@ type Row = Record<string, unknown> & {
 
 function mapRow(row: Row): ProtestUpdate {
   const p = row.profile ?? null;
+  const tamilName =
+    p?.full_name_bn && !containsBengaliScript(p.full_name_bn)
+      ? p.full_name_bn
+      : p?.full_name || p?.username || "குடிமகன்";
   return {
     ...(row as unknown as ProtestUpdate),
     author: p
       ? {
-          bn: p.full_name_bn || p.full_name || p.username || "একজন নাগরিক",
+          bn: tamilName,
           en: p.full_name || p.username || "A citizen",
         }
       : null,
@@ -143,7 +148,7 @@ export async function listMyConfirmations(userId: string | null): Promise<Set<st
   }
 }
 
-/** "আমিও দেখেছি" — three independent confirmations mark an update verified. */
+/** Three independent confirmations mark an update as verified. */
 export async function toggleConfirmation(
   update: ProtestUpdate,
   userId: string | null,

@@ -6,12 +6,12 @@ import type { SearchEntry } from "@/types/safety";
 
 /**
  * Bilingual group labels for the fixed result order:
- * area (১) → street/para (২) → service (৩).
+ * area (1) → street/para (2) → service (3).
  */
 const KIND_LABELS: Record<SearchEntry["kind"], { bn: string; en: string; step: string }> = {
-  area: { bn: "এলাকা", en: "Area", step: "১" },
-  street: { bn: "সড়ক / পাড়া", en: "Street / Para", step: "২" },
-  service: { bn: "সেবা", en: "Service", step: "৩" },
+  area: { bn: "பகுதி", en: "Area", step: "1" },
+  street: { bn: "சாலை / குடியிருப்புப் பகுதி", en: "Street / Para", step: "2" },
+  service: { bn: "சேவை", en: "Service", step: "3" },
 };
 
 export interface SearchBarProps {
@@ -55,14 +55,14 @@ export function SearchBar({ onSelect, onFilter }: SearchBarProps) {
           onBlur={() => {
             blurTimer.current = setTimeout(() => setFocused(false), 120);
           }}
-          placeholder="জেলা, এলাকা, থানা…"
-          aria-label="এলাকা বা সেবা খুঁজুন / Search area or service"
+          placeholder="மாவட்டம், பகுதி, காவல் நிலையம்…"
+          aria-label="பகுதி அல்லது சேவையைத் தேடு / Search area or service"
           className="min-h-14 w-full bg-transparent text-[15px] font-semibold outline-none placeholder:font-normal placeholder:text-muted-foreground"
         />
         {query ? (
           <button
             onClick={() => setQuery("")}
-            aria-label="খোঁজ মুছুন / Clear search"
+            aria-label="தேடலை அழி / Clear search"
             className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-secondary"
           >
             <X className="size-4" />
@@ -71,7 +71,7 @@ export function SearchBar({ onSelect, onFilter }: SearchBarProps) {
           onFilter && (
             <button
               onClick={onFilter}
-              aria-label="ফিল্টার দেখান বা লুকান / Toggle filters"
+              aria-label="வடிகட்டிகளைக் காட்டு அல்லது மறை / Toggle filters"
               className="grid size-9 shrink-0 place-items-center rounded-full text-foreground hover:bg-secondary"
             >
               <SlidersHorizontal className="size-5" />
@@ -87,7 +87,7 @@ export function SearchBar({ onSelect, onFilter }: SearchBarProps) {
             /* Explicit sort disclosure so users know why results are ordered this way. */
             <p className="flex flex-wrap items-center gap-1 border-b border-border bg-secondary/60 px-4 py-2">
               <span lang="ta" className="text-[11px] font-bold">
-                ক্রম: এলাকা → সড়ক/পাড়া → সেবা
+                வரிசை: பகுதி → சாலை/குடியிருப்புப் பகுதி → சேவை
               </span>
               <span lang="en" className="text-[10px] text-muted-foreground">
                 Sorted: Area → Street/Para → Service

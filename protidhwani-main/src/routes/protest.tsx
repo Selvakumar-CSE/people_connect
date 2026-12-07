@@ -41,13 +41,13 @@ import {
 export const Route = createFileRoute("/protest")({
   head: () => ({
     meta: [
-      { title: "প্রতিবাদ মোড · Protest Mode — Protidhwani" },
+      { title: "போராட்ட முறை · Protest Mode — Protidhwani" },
       {
         name: "description",
         content:
           "Live safe routes, crowd updates and verified announcements during demonstrations, with an offline queue that sends when you reconnect.",
       },
-      { property: "og:title", content: "প্রতিবাদ মোড · Protest Mode" },
+      { property: "og:title", content: "போராட்ட முறை · Protest Mode" },
       { property: "og:description", content: "Safe routes, crowd updates and verified-only announcements with offline queue." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -65,6 +65,13 @@ const KIND_ICON: Record<ProtestKind, typeof RouteIcon> = {
 };
 
 const KIND_ORDER: ProtestKind[] = ["route", "crowd", "announcement", "firstaid", "legal"];
+const KIND_LABEL_TA: Record<ProtestKind, string> = {
+  route: "பாதுகாப்பான பாதை",
+  crowd: "கூட்டம் குறித்த புதுப்பிப்பு",
+  announcement: "அறிவிப்பு",
+  firstaid: "முதலுதவி",
+  legal: "சட்ட உதவி",
+};
 
 function Protest() {
   const { user } = useAuth();
@@ -85,7 +92,7 @@ function Protest() {
       bn:
         (user?.user_metadata?.full_name_bn as string) ||
         (user?.user_metadata?.full_name as string) ||
-        "একজন নাগরিক",
+        "ஒரு குடிமகன்",
       en: (user?.user_metadata?.full_name as string) || user?.email || "A citizen",
     }),
     [user],
@@ -102,7 +109,7 @@ function Protest() {
       setUpdates(rows);
       setConfirmed(mine);
     } catch (error) {
-      toast.error("আপডেট লোড হয়নি · Could not load updates", {
+      toast.error("புதுப்பிப்புகளை ஏற்ற முடியவில்லை · Could not load updates", {
         description: (error as Error).message,
       });
     } finally {
@@ -125,7 +132,7 @@ function Protest() {
       const sent = await flushQueue(user?.id ?? null, identity);
       setQueued(readQueue().length);
       if (sent > 0) {
-        toast.success(`${toBnNumber(sent)}টি সারিবদ্ধ আপডেট পাঠানো হয়েছে`, {
+        toast.success(`${toBnNumber(sent)} வரிசைப்படுத்தப்பட்ட புதுப்பிப்புகள் அனுப்பப்பட்டன`, {
           description: `${sent} queued update${sent > 1 ? "s" : ""} delivered`,
         });
         void load();
@@ -181,7 +188,7 @@ function Protest() {
       await toggleConfirmation(update, user?.id ?? null, on);
       void load();
     } catch (error) {
-      toast.error("নিশ্চিতকরণ ব্যর্থ · Confirmation failed", {
+      toast.error("உறுதிப்படுத்தல் தோல்வியடைந்தது · Confirmation failed", {
         description: (error as Error).message,
       });
       void load();
@@ -210,7 +217,7 @@ function Protest() {
       enqueueUpdate(input);
       setQueued(readQueue().length);
       setComposerOpen(false);
-      toast("অফলাইন — আপডেট সারিতে রাখা হয়েছে", {
+      toast("இணைப்பில்லா நிலை — புதுப்பிப்பு வரிசையில் சேர்க்கப்பட்டது", {
         description: "Offline — update queued and will send when you reconnect",
       });
       return;
@@ -218,20 +225,20 @@ function Protest() {
     try {
       await postUpdate(user?.id ?? null, identity, input);
       setComposerOpen(false);
-      toast.success("আপডেট প্রকাশিত হয়েছে", { description: "Update published to your community" });
+      toast.success("புதுப்பிப்பு வெளியிடப்பட்டது", { description: "Update published to your community" });
       void load();
     } catch (error) {
       enqueueUpdate(input);
       setQueued(readQueue().length);
       setComposerOpen(false);
-      toast.error("পাঠানো যায়নি — সারিতে রাখা হলো", {
+      toast.error("அனுப்ப முடியவில்லை — வரிசையில் சேர்க்கப்பட்டது", {
         description: `Could not send, queued instead · ${(error as Error).message}`,
       });
     }
   };
 
   return (
-    <AppShell title={{ bn: "প্রতিবাদ মোড", en: "Protest Mode" }} showSearch={false} hideComposer>
+    <AppShell title={{ bn: "போராட்ட முறை", en: "Protest Mode" }} showSearch={false} hideComposer>
       <section className="rounded-[2rem] border border-warning/40 bg-card p-6 shadow-card">
         <button
           onClick={() => setVerifiedOnly((v) => !v)}
@@ -241,9 +248,9 @@ function Protest() {
           )}
         >
           <span className={cn("size-2 rounded-full", verifiedOnly ? "bg-verified" : "bg-warning")} />
-          <span lang="ta">{verifiedOnly ? "কেবল যাচাইকৃত আপডেট" : "সব আপডেট দেখছেন"}</span>
+          <span lang="ta">{verifiedOnly ? "சரிபார்க்கப்பட்ட புதுப்பிப்புகள் மட்டும்" : "அனைத்து புதுப்பிப்புகளையும் பார்க்கிறீர்கள்"}</span>
         </button>
-        <h2 lang="ta" className="mt-3 text-xl font-bold">নিরাপদ থাকুন, সংগঠিত থাকুন</h2>
+        <h2 lang="ta" className="mt-3 text-xl font-bold">பாதுகாப்பாக இருங்கள், ஒருங்கிணைந்து செயல்படுங்கள்</h2>
         <p lang="en" className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
           Stay safe, stay organised
         </p>
@@ -263,7 +270,7 @@ function Protest() {
             to="/emergency"
             className="inline-flex items-center gap-2 rounded-full bg-emergency px-3 py-2 text-xs font-bold text-emergency-foreground"
           >
-            <span lang="ta">জরুরি সহায়তা</span>
+            <span lang="ta">அவசர உதவி</span>
             <span lang="en" className="text-[10px] uppercase tracking-wider opacity-80">SOS</span>
           </Link>
         </div>
@@ -272,7 +279,7 @@ function Protest() {
           <WifiOff className={cn("size-4 shrink-0", online ? "text-muted-foreground" : "text-warning")} />
           <span>
             <span lang="ta" className="block text-xs font-bold">
-              {online ? "অনলাইন · বার্তা সরাসরি যাচ্ছে" : "অফলাইন বার্তা কিউ সক্রিয়"}
+              {online ? "இணைப்பில் · செய்திகள் உடனடியாக அனுப்பப்படுகின்றன" : "இணைப்பில்லா செய்தி வரிசை செயல்பாட்டில் உள்ளது"}
             </span>
             <span lang="en" className="block text-[10px] uppercase tracking-wider text-muted-foreground">
               {online ? "Online · sending live" : "Offline message queue active"} ·{" "}
@@ -284,9 +291,9 @@ function Protest() {
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {([
-          { key: "route" as const, bn: "নিরাপদ রুট", en: "Safe routes", icon: RouteIcon, v: counts.route },
-          { key: "crowd" as const, bn: "জনসমাগম", en: "Crowd updates", icon: Users, v: counts.crowd },
-          { key: "announcement" as const, bn: "ঘোষণা", en: "Announcements", icon: Megaphone, v: counts.announcement },
+          { key: "route" as const, bn: "பாதுகாப்பான பாதைகள்", en: "Safe routes", icon: RouteIcon, v: counts.route },
+          { key: "crowd" as const, bn: "கூட்டம் குறித்த புதுப்பிப்புகள்", en: "Crowd updates", icon: Users, v: counts.crowd },
+          { key: "announcement" as const, bn: "அறிவிப்புகள்", en: "Announcements", icon: Megaphone, v: counts.announcement },
         ]).map((c) => (
           <button
             key={c.en}
@@ -307,13 +314,13 @@ function Protest() {
       </div>
 
       <div className="mt-4 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none]">
-        <FilterChip active={filter === "all"} onClick={() => setFilter("all")} bn="সব" en="All" />
+        <FilterChip active={filter === "all"} onClick={() => setFilter("all")} bn="அனைத்தும்" en="All" />
         {KIND_ORDER.map((k) => (
           <FilterChip
             key={k}
             active={filter === k}
             onClick={() => setFilter(k)}
-            bn={PROTEST_KINDS[k].bn}
+            bn={KIND_LABEL_TA[k]}
             en={PROTEST_KINDS[k].en}
           />
         ))}
@@ -326,7 +333,7 @@ function Protest() {
           </div>
         ) : visible.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-border bg-card p-8 text-center">
-            <p lang="ta" className="text-sm font-bold">এই ফিল্টারে কোনো আপডেট নেই</p>
+            <p lang="ta" className="text-sm font-bold">இந்த வடிகட்டியில் புதுப்பிப்புகள் இல்லை</p>
             <p lang="en" className="text-xs text-muted-foreground">No updates match this filter yet</p>
           </div>
         ) : (
@@ -339,7 +346,7 @@ function Protest() {
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-[10px] font-bold text-primary">
                     <Icon className="size-3.5" />
-                    <span lang="ta">{PROTEST_KINDS[u.kind].bn}</span>
+                    <span lang="ta">{KIND_LABEL_TA[u.kind]}</span>
                   </span>
                   {u.verified ? (
                     <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-verified">
@@ -376,10 +383,10 @@ function Protest() {
                     )}
                   >
                     <Check className="size-3.5" />
-                    <span lang="ta">{mine ? "নিশ্চিত করেছেন" : "আমিও দেখেছি"}</span>
+                    <span lang="ta">{mine ? "உறுதிப்படுத்தியுள்ளீர்கள்" : "நானும் பார்த்தேன்"}</span>
                   </button>
                   <span className="text-[11px] text-muted-foreground">
-                    <span lang="ta">{toBnNumber(u.confirmations)} জন নিশ্চিত করেছেন</span>
+                    <span lang="ta">{toBnNumber(u.confirmations)} பேர் உறுதிப்படுத்தியுள்ளனர்</span>
                     <span lang="en"> · {u.confirmations} confirmations</span>
                   </span>
                 </div>
@@ -391,11 +398,11 @@ function Protest() {
 
       <button
         onClick={() => setComposerOpen(true)}
-        aria-label="নতুন আপডেট / Post update"
+        aria-label="புதிய புதுப்பிப்பு / Post update"
         className="fixed bottom-24 right-20 z-40 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 font-bold text-primary-foreground shadow-lg lg:bottom-8"
       >
         <Plus className="size-5" />
-        <span lang="ta" className="text-sm">আপডেট দিন</span>
+        <span lang="ta" className="text-sm">புதுப்பிப்பைப் பகிர்</span>
         <span lang="en" className="text-[10px] uppercase tracking-wider opacity-80">Post update</span>
       </button>
 
@@ -466,7 +473,7 @@ function UpdateComposer({
 
   const submit = async () => {
     if (!titleBn.trim()) {
-      toast.error("বাংলা শিরোনাম দিন · Bangla headline required");
+      toast.error("தமிழ்த் தலைப்பை உள்ளிடவும் · Tamil headline required");
       return;
     }
     setSending(true);
@@ -482,12 +489,12 @@ function UpdateComposer({
       <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] border border-border bg-card p-6 shadow-xl sm:rounded-[2rem]">
         <div className="flex items-start justify-between">
           <div>
-            <h3 lang="ta" className="text-lg font-bold">প্রতিবাদ আপডেট দিন</h3>
+            <h3 lang="ta" className="text-lg font-bold">போராட்டப் புதுப்பிப்பைப் பகிருங்கள்</h3>
             <p lang="en" className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               Post a protest update · {areaBn}
             </p>
           </div>
-          <button onClick={onClose} aria-label="বন্ধ / Close" className="rounded-full p-2 text-muted-foreground">
+          <button onClick={onClose} aria-label="மூடு / Close" className="rounded-full p-2 text-muted-foreground">
             <X className="size-5" />
           </button>
         </div>
@@ -502,17 +509,17 @@ function UpdateComposer({
                 kind === k ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground",
               )}
             >
-              <span lang="ta">{PROTEST_KINDS[k].bn}</span>
+              <span lang="ta">{KIND_LABEL_TA[k]}</span>
             </button>
           ))}
         </div>
 
         <label className="mt-4 block">
-          <span lang="ta" className="text-xs font-bold">বাংলা শিরোনাম *</span>
+          <span lang="ta" className="text-xs font-bold">தமிழ்த் தலைப்பு *</span>
           <input
             value={titleBn}
             onChange={(e) => setTitleBn(e.target.value)}
-            placeholder="যেমন: শাহবাগে বিকল্প নিরাপদ রুট"
+            placeholder="எடுத்துக்காட்டு: ஷாஹ்பாக் வழியாக மாற்றுப் பாதுகாப்பான பாதை"
             className="mt-1 w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm outline-none focus:border-primary"
           />
         </label>
@@ -528,7 +535,7 @@ function UpdateComposer({
           />
         </label>
         <label className="mt-3 block">
-          <span lang="ta" className="text-xs font-bold">বিস্তারিত · Details</span>
+          <span lang="ta" className="text-xs font-bold">விவரங்கள் · Details</span>
           <textarea
             value={body}
             onChange={(e) => setBody(e.target.value)}
@@ -537,11 +544,11 @@ function UpdateComposer({
           />
         </label>
         <label className="mt-3 block">
-          <span lang="ta" className="text-xs font-bold">স্থান · Place</span>
+          <span lang="ta" className="text-xs font-bold">இடம் · Place</span>
           <input
             value={place}
             onChange={(e) => setPlace(e.target.value)}
-            placeholder="শাহবাগ · Shahbagh"
+            placeholder="ஷாஹ்பாக் · Shahbagh"
             className="mt-1 w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm outline-none focus:border-primary"
           />
         </label>
@@ -552,7 +559,7 @@ function UpdateComposer({
           className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-4 font-bold text-primary-foreground disabled:opacity-60"
         >
           {sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
-          <span lang="ta">প্রকাশ করুন</span>
+          <span lang="ta">வெளியிடு</span>
           <span lang="en" className="text-[11px] uppercase tracking-wider opacity-80">Publish</span>
         </button>
       </div>
