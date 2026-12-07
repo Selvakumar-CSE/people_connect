@@ -1,1 +1,0 @@
-var e=[`௦`,`௧`,`௨`,`௩`,`௪`,`௫`,`௬`,`௭`,`௮`,`௯`];function t(t){return String(t).replace(/\d/g,t=>e[Number(t)])}export{t};

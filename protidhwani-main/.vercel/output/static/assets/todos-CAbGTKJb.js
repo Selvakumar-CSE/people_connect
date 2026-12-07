@@ -1,1 +1,0 @@
-import{t as e}from"./AppShell-CLGWo3uo.js";import{t}from"./TodosPanel-BQB_oIus.js";import{tt as n}from"./index-Kx--exZB.js";var r=n();function i(){return(0,r.jsx)(e,{title:{bn:`பணிகள்`,en:`Todos`},showSearch:!1,children:(0,r.jsx)(t,{})})}export{i as component};

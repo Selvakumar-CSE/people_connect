@@ -37,4 +37,5 @@ dist-ssr
 
 # Build artifacts
 .output
+.vercel/
 *.tsbuildinfo
