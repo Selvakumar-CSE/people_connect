@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "dev": "npm --prefix protidhwani-main run dev"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}
