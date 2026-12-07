@@ -1,0 +1,1 @@
+import{q as e,tt as t}from"./index-Kx--exZB.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as component};
